@@ -1,0 +1,20 @@
+name: ps2
+on:
+  push:
+    paths: ['ps2.py', '.github/workflows/ps2.yml']
+permissions:
+  contents: write
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          git clone -q https://github.com/${{ github.repository }}.git lab
+          pip install -q pyautogui pyperclip pygetwindow pillow
+          python -X utf8 lab/ps2.py
