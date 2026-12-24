@@ -1,0 +1,20 @@
+sh('taskkill /f /im mintty.exe')
+def term(cols=92,rows=30,fs=13):
+    Path(HOME,'.minttyrc').write_text('FontHeight=%d\nColumns=%d\nRows=%d\nFont=Consolas\n'%(fs,cols,rows))
+    subprocess.Popen([GB+r'\git-bash.exe','--cd-to-home']);time.sleep(5)
+for w in gw.getAllWindows():
+    if 'hosted-compute-agent' in w.title:w.minimize()
+s=open(LAB+'\\cmds\\01.py',encoding='utf8').read()
+exec(s[s.index('term(92'):],globals())
+cmd('clear');cmd('git init');cmd('mv gitignore.txt .gitignore');cmd('git status');shot('t_init','MINGW64')
+NAME='Пекарня «Колосок»'
+ed('README.md','Назва закладу',NAME)
+cmd('clear');cmd('git add .gitignore README.md');cmd('git commit -m "Додати .gitignore і README"')
+ed('index.html','Назва закладу',NAME,'Назва закладу',NAME,'Позиція 1</h2>\n        <p class="card__note">Опис і ціна','Житній хліб</h2>\n        <p class="card__note">На заквасці · 42 ₴','Позиція 2</h2>\n        <p class="card__note">Опис і ціна','Булочка з маком</h2>\n        <p class="card__note">Свіжа щоранку · 25 ₴','Позиція 3</h2>\n        <p class="card__note">Опис і ціна','Яблучний пиріг</h2>\n        <p class="card__note">Шматок · 55 ₴')
+ed('css/style.css','#2F80ED','#9A4D0F')
+cmd('git add index.html');cmd('git commit -m "Додати сторінку пекарні"')
+cmd('git add css/style.css');cmd('git commit -m "Додати стилі пекарні"');cmd('git log --oneline');cmd('git status')
+shot('t_commits','MINGW64')
+cmd('clear');cmd('echo test > test.log');cmd('git status');cmd('git check-ignore -v test.log');cmd('rm test.log');shot('t_ignore','MINGW64')
+focus('File Explorer');time.sleep(1);shot('e_repo','File Explorer')
+edge((P/'index.html').as_uri(),'Колосок','b_local')
