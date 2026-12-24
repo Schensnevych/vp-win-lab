@@ -1,0 +1,20 @@
+name: ps
+on:
+  push:
+    paths: ['ps.py', '.github/workflows/ps.yml']
+permissions:
+  contents: write
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          git clone -q https://github.com/${{ github.repository }}.git lab
+          pip install -q pyautogui pyperclip pygetwindow pillow
+          python -X utf8 lab/ps.py
