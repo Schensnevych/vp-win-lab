@@ -1,0 +1,52 @@
+name: lr15
+on:
+  push:
+    paths: ['.github/workflows/lr15.yml']
+permissions:
+  contents: write
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - shell: powershell
+        run: |
+          Get-Content -Raw -Encoding UTF8 lr15\test.ps1 | Set-Content -Encoding UTF8 $env:RUNNER_TEMP\t.ps1
+          mkdir out -Force | Out-Null
+          powershell -NoProfile -ExecutionPolicy Bypass -File $env:RUNNER_TEMP\t.ps1 *>&1 | Out-File -Encoding utf8 out\log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out
+          path: out
+          include-hidden-files: false
+  lin:
+    needs: win
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: out
+          path: out
+      - run: |
+          cd out
+          echo "=== ubuntu npm ci with the lock file made on Windows" >> log.txt
+          (npm ci && npm test) >> log.txt 2>&1
+          echo "[exit=$?]" >> log.txt
+          cp log.txt ../log.txt
+        shell: bash {0}
+      - run: |
+          git config user.name test
+          git config user.email test@example.com
+          git checkout --orphan results-lr15
+          git rm -rfq --cached .
+          git add -f log.txt
+          git commit -qm log
+          git push -f origin results-lr15
