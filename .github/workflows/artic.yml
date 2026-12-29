@@ -1,0 +1,25 @@
+name: artic
+on:
+  push:
+    paths: ['.github/workflows/artic.yml']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - shell: bash
+        run: |
+          for q in zzzqqqxxx qxzvkwjq zzzzzzzzzzzzzzzz "xqzj%20vkqw" "%22zzzqqqxxx%22"; do
+            echo "== $q" >> log.txt
+            curl -s -m 20 "https://api.artic.edu/api/v1/artworks/search?q=$q&limit=10&fields=id,title" | head -c 300 >> log.txt
+            echo >> log.txt
+          done
+          git config user.name test
+          git config user.email test@example.com
+          git checkout --orphan results-artic
+          git rm -rfq --cached .
+          git add -f log.txt
+          git commit -qm log
+          git push -f origin results-artic
