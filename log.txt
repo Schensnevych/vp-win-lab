@@ -1,0 +1,43 @@
+PS> npx.cmd --yes prettier@3 --write index.html
+index.html 23ms
+[exit=0]
+PS> where.exe java
+INFO: Could not find files for the given pattern(s).
+[exit=1]
+=== A: no Java, user folder without spaces
+PS> npx.cmd --yes vnu-jar@latest index.html
+"file:/D:/a/_temp/p/index.html":4.5-4.28: info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+"file:/D:/a/_temp/p/index.html":5.5-5.76: info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+"file:/D:/a/_temp/p/index.html":7.5-7.50: info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+"file:/D:/a/_temp/p/index.html":12.7-12.54: info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+[exit=0]
+PS> npx.cmd --yes vnu-jar@latest index.html
+"file:/D:/a/_temp/p/index.html":4.5-4.28: info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+"file:/D:/a/_temp/p/index.html":5.5-5.76: info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+"file:/D:/a/_temp/p/index.html":7.5-7.50: info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+"file:/D:/a/_temp/p/index.html":12.7-12.54: info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+[exit=0]
+PS> npx.cmd --yes vnu-jar@latest --filterpattern ".*Trailing slash.*" index.html
+[exit=0]
+PS> npx.cmd --yes vnu-jar@latest --filterpattern ".*Trailing slash.*" bad.html
+"file:/D:/a/_temp/p/bad.html":1.121-1.125: error: Element “div” not allowed as child of element “ul” in this context. (Suppressing further errors from this subtree.)
+"file:/D:/a/_temp/p/bad.html":1.137-1.155: error: An “img” element must have an “alt” attribute, except under certain conditions. For details, consult guidance on providing text alternatives for images.
+"file:/D:/a/_temp/p/bad.html":1.156-1.164: info warning: Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed.
+"file:/D:/a/_temp/p/bad.html":1.107-1.110: error: The heading “h3” (with computed level 3) follows the heading “h1” (with computed level 1), skipping 1 heading level.
+[exit=1]
+=== B: table 11 fallback still catches real errors
+PS> npx.cmd --yes html-validate@latest --preset recommended,prettier index.html
+[exit=0]
+PS> npx.cmd --yes html-validate@latest --preset recommended,prettier bad.html
+
+D:\a\_temp\p\bad.html
+  1:122  error  <div> element is not permitted as content under <ul>  element-permitted-content
+  1:138  error  <img> is missing required "alt" attribute             wcag/h37
+
+? 2 problems (2 errors, 0 warnings)
+
+More information:
+  https://html-validate.org/rules/element-permitted-content.html
+  https://html-validate.org/rules/wcag/h37.html
+
+[exit=1]
