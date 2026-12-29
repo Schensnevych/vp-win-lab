@@ -1,0 +1,52 @@
+name: lr12b
+on:
+  push:
+    paths: ['.github/workflows/lr12b.yml']
+permissions:
+  contents: write
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+      - shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = "$env:RUNNER_TEMP\log.txt"
+          function Run($c) {
+            Add-Content $log "PS> $c"
+            $global:LASTEXITCODE = 0
+            Invoke-Expression "$c 2>&1" | ForEach-Object { Add-Content $log "$_" }
+            Add-Content $log "[exit=$LASTEXITCODE]"
+          }
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\p" | Out-Null
+          Set-Location "$env:RUNNER_TEMP\p"
+          Set-Content index.html '<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>t</title><link rel="stylesheet" href="css/style.css"></head><body><main><h1>a</h1><img src="a.png" alt="a" width="1" height="1"></main></body></html>'
+          Set-Content bad.html '<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8" /><title>x</title></head><body><main><h1>a</h1><h3>b</h3><ul><div></div></ul><img src="a.png" /><section><p>c</p></section></main></body></html>'
+          Run 'npx.cmd --yes prettier@3 --write index.html'
+          $env:PATH = (($env:PATH -split ';') | Where-Object { $_ -and -not (Test-Path (Join-Path $_ 'java.exe')) }) -join ';'
+          $env:JAVA_HOME = ''
+          Run 'where.exe java'
+          Add-Content $log '=== A: no Java, user folder without spaces'
+          $env:npm_config_cache = "$env:RUNNER_TEMP\olena\npm-cache"
+          Run 'npx.cmd --yes vnu-jar@latest index.html'
+          Run 'npx.cmd --yes vnu-jar@latest index.html'
+          Run 'npx.cmd --yes vnu-jar@latest --filterpattern ".*Trailing slash.*" index.html'
+          Run 'npx.cmd --yes vnu-jar@latest --filterpattern ".*Trailing slash.*" bad.html'
+          Add-Content $log '=== B: table 11 fallback still catches real errors'
+          Run 'npx.cmd --yes html-validate@latest --preset recommended,prettier index.html'
+          Run 'npx.cmd --yes html-validate@latest --preset recommended,prettier bad.html'
+          exit 0
+      - if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          git init -q out && cp log.txt out/ && cd out
+          git add log.txt
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm log
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/results-lr12b
