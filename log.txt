@@ -1,0 +1,297 @@
+﻿
+=== environment
+PS> $PSVersionTable.PSVersion.ToString()
+5.1.26100.34029
+[exit=0]
+PS> git --version
+git version 2.56.1.windows.2
+[exit=0]
+
+=== materials in vp (sec 2.2)
+
+=== step 6-8
+PS> mkdir $HOME\vp\vp-app -Force
+C:\Users\runneradmin\vp\vp-app
+[exit=0]
+PS> cd $HOME\vp\vp-app
+[exit=0]
+PS> Get-ChildItem -Force -Name
+css
+images
+gitignore.txt
+README.md
+[exit=0]
+
+=== step 9
+PS> git init
+Initialized empty Git repository in C:/Users/runneradmin/vp/vp-app/.git/
+[exit=0]
+PS> mv gitignore.txt .gitignore
+[exit=0]
+PS> git add .gitignore css images
+[exit=0]
+PS> git commit -m "Додати стилі та зображення"
+[master (root-commit) b2120d2] Додати стилі та зображення
+ 5 files changed, 8 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 css/style.css
+ create mode 100644 images/atlas.png
+ create mode 100644 images/detective.png
+ create mode 100644 images/tales.png
+[exit=0]
+PS> git branch -M main
+[exit=0]
+PS> git remote add origin https://github.com/olena-dev/vp-app.git
+[exit=0]
+PS> git push -u origin main
+To D:/a/_temp/remote.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+[exit=0]
+PS> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+[exit=0]
+
+=== steps 10-12 (Emmet skeleton + student code), then Format On Save = Prettier
+PS> npx.cmd --yes prettier@3 --write index.html details.html
+index.html 43ms
+details.html 8ms
+[exit=0]
+PS> Get-Content index.html -TotalCount 9 -Encoding UTF8
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Бібліотека: головна</title>
+    <meta name="description" content="Навчальна сторінка бібліотеки." />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+[exit=0]
+
+=== step 15 and 22
+PS> git add index.html
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+[exit=0]
+PS> git commit -m "Додати головну сторінку з картками"
+[main d0f0540] Додати головну сторінку з картками
+ 1 file changed, 45 insertions(+)
+ create mode 100644 index.html
+[exit=0]
+PS> git push
+To D:/a/_temp/remote.git
+   b2120d2..d0f0540  main -> main
+[exit=0]
+PS> git add details.html images
+warning: in the working copy of 'details.html', LF will be replaced by CRLF the next time Git touches it
+[exit=0]
+PS> git commit -m "Додати сторінку Details"
+[main 5e1ba8a] Додати сторінку Details
+ 1 file changed, 54 insertions(+)
+ create mode 100644 details.html
+[exit=0]
+PS> git push
+To D:/a/_temp/remote.git
+   d0f0540..5e1ba8a  main -> main
+[exit=0]
+
+=== step 23: clean student PC - no Java, Windows user name with a space
+PS> node --version
+v26.15.1
+[exit=0]
+PS> npm.cmd --version
+11.21.3
+[exit=0]
+PS> where.exe java
+INFO: Could not find files for the given pattern(s).
+[exit=1]
+
+=== 23a: first run as written (--yes replaces the y answer)
+PS> npx.cmd --yes vnu-jar@latest index.html details.html
+Downloading a Java runtime from https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.17+10/OpenJDK17U-jre_x64_windows_hotspot_17.0.17_10.zip ...
+Extracting ZIP archive ...
+Expand-Archive : A positional parameter cannot be found that accepts argument 'D:\a\_temp\Olena'.
+At line:1 char:1
++ Expand-Archive -Force D:\a\_temp\Olena Petrenko\npm-cache\_npx\0bcb80 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Expand-Archive], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Expand-Archive
+ 
+Failed to extract the Java archive.
+[exit=1]
+
+=== 23b: second run as written
+PS> npx.cmd --yes vnu-jar@latest index.html details.html
+Downloading a Java runtime from https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.17+10/OpenJDK17U-jre_x64_windows_hotspot_17.0.17_10.zip ...
+Extracting ZIP archive ...
+Expand-Archive : A positional parameter cannot be found that accepts argument 'D:\a\_temp\Olena'.
+At line:1 char:1
++ Expand-Archive -Force D:\a\_temp\Olena Petrenko\npm-cache\_npx\0bcb80 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Expand-Archive], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Expand-Archive
+ 
+Failed to extract the Java archive.
+[exit=1]
+
+=== 23c: proposed fix
+PS> npx.cmd --yes vnu-jar@latest --filterpattern ".*Trailing slash.*" index.html details.html
+Downloading a Java runtime from https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.17+10/OpenJDK17U-jre_x64_windows_hotspot_17.0.17_10.zip ...
+Extracting ZIP archive ...
+Expand-Archive : A positional parameter cannot be found that accepts argument 'D:\a\_temp\Olena'.
+At line:1 char:1
++ Expand-Archive -Force D:\a\_temp\Olena Petrenko\npm-cache\_npx\0bcb80 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Expand-Archive], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Expand-Archive
+ 
+Failed to extract the Java archive.
+[exit=1]
+
+=== 23d: fix still reports real errors
+PS> npx.cmd --yes vnu-jar@latest --filterpattern ".*Trailing slash.*" bad.html
+Downloading a Java runtime from https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.17+10/OpenJDK17U-jre_x64_windows_hotspot_17.0.17_10.zip ...
+Extracting ZIP archive ...
+Expand-Archive : A positional parameter cannot be found that accepts argument 'D:\a\_temp\Olena'.
+At line:1 char:1
++ Expand-Archive -Force D:\a\_temp\Olena Petrenko\npm-cache\_npx\0bcb80 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Expand-Archive], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Expand-Archive
+ 
+Failed to extract the Java archive.
+[exit=1]
+
+=== table 11 fallback html-validate
+PS> npx.cmd --yes html-validate@latest index.html details.html
+
+C:\Users\runneradmin\vp\vp-app\details.html
+   1:1   error  DOCTYPE should be uppercase                                              doctype-style
+   4:27  error  Expected omitted end tag <meta> instead of self-closing element <meta/>  void-style
+   5:75  error  Expected omitted end tag <meta> instead of self-closing element <meta/>  void-style
+   7:71  error  Expected omitted end tag <meta> instead of self-closing element <meta/>  void-style
+   8:49  error  Expected omitted end tag <link> instead of self-closing element <link/>  void-style
+  35:9   error  Expected omitted end tag <img> instead of self-closing element <img/>    void-style
+
+C:\Users\runneradmin\vp\vp-app\index.html
+  1:1   error  DOCTYPE should be uppercase                                              doctype-style
+  4:27  error  Expected omitted end tag <meta> instead of self-closing element <meta/>  void-style
+  5:75  error  Expected omitted end tag <meta> instead of self-closing element <meta/>  void-style
+  7:71  error  Expected omitted end tag <meta> instead of self-closing element <meta/>  void-style
+  8:49  error  Expected omitted end tag <link> instead of self-closing element <link/>  void-style
+
+✖ 11 problems (11 errors, 0 warnings)
+  2 errors and 0 warnings potentially fixable with the `--fix` option.
+
+More information:
+  https://html-validate.org/rules/doctype-style.html
+  https://html-validate.org/rules/void-style.html
+
+[exit=1]
+PS> npx.cmd --yes html-validate@latest --preset recommended,prettier index.html details.html
+[exit=0]
+PS> npx.cmd --yes html-validate@latest --preset "recommended,prettier" index.html details.html
+[exit=0]
+
+=== npx under default execution policy
+PS> powershell -NoProfile -ExecutionPolicy Restricted -Command "npx --version"
+npx : File C:\hostedtoolcache\windows\node\26.15.1\x64\npx.ps1 cannot be loaded because running scripts is disabled on 
+this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:1
++ npx --version
++ ~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+[exit=1]
+PS> powershell -NoProfile -ExecutionPolicy Restricted -Command "npx.cmd --version"
+11.21.3
+[exit=0]
+
+=== step 24 fix in index.html, then steps 26-27 as written
+PS> git add README.md
+[exit=0]
+PS> git commit -m "Оформити README"
+[main 23c9f32] Оформити README
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+[exit=0]
+PS> git push
+To D:/a/_temp/remote.git
+   5e1ba8a..23c9f32  main -> main
+[exit=0]
+PS> git log --oneline
+23c9f32 Оформити README
+5e1ba8a Додати сторінку Details
+d0f0540 Додати головну сторінку з картками
+b2120d2 Додати стилі та зображення
+[exit=0]
+PS> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[exit=0]
+
+=== proposed step 27
+PS> git add README.md index.html details.html css
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+[exit=0]
+PS> git commit -m "Оформити README і виправити зауваження"
+[main 05ca274] Оформити README і виправити зауваження
+ 1 file changed, 1 insertion(+)
+[exit=0]
+PS> git push
+To D:/a/_temp/remote.git
+   23c9f32..05ca274  main -> main
+[exit=0]
+PS> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+[exit=0]
+PS> git log --oneline
+05ca274 Оформити README і виправити зауваження
+23c9f32 Оформити README
+5e1ba8a Додати сторінку Details
+d0f0540 Додати головну сторінку з картками
+b2120d2 Додати стилі та зображення
+[exit=0]
+
+=== second class (sec 2.2)
+PS> mkdir $HOME\vp -Force
+C:\Users\runneradmin\vp
+[exit=0]
+PS> cd $HOME\vp
+[exit=0]
+PS> git clone https://github.com/olena-dev/vp-app.git
+Cloning into 'vp-app'...
+done.
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+[exit=0]
+
+=== steps 13-14: sizes of all 10 variants in Chrome 390x844, Windows fonts
+PS> node measure.js
+v1 cards 358x72 358x72 358x72 list 240 title 34 (table 72/240) scrollWidth 390
+v2 cards 358x68 358x68 358x68 list 220 title 34 (table 68/220) scrollWidth 390
+v3 cards 358x82 358x82 358x82 list 278 title 34 (table 82/278) scrollWidth 390
+v4 cards 358x72 358x72 358x72 list 256 title 34 (table 72/256) scrollWidth 390
+v5 cards 358x68 358x68 358x68 list 228 title 34 (table 68/228) scrollWidth 390
+v6 cards 358x82 358x82 358x82 list 262 title 34 (table 82/262) scrollWidth 390
+v7 cards 358x72 358x72 358x72 list 248 title 34 (table 72/248) scrollWidth 390
+v8 cards 358x68 358x68 358x68 list 244 title 34 (table 68/244) scrollWidth 390
+v9 cards 358x82 358x82 358x82 list 270 title 34 (table 82/270) scrollWidth 390
+v10 cards 358x72 358x72 358x72 list 232 title 34 (table 72/232) scrollWidth 390
+[exit=0]
