@@ -1,0 +1,805 @@
+﻿PS 5.1.26100.34029
+git version 2.56.1.windows.2
+v24.24.0
+11.21.3
+
+=== LAB 14-15, fix=False
+
+> git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+[ok=True exit=0]
+
+> git pull
+Already up to date.
+[ok=True exit=0]
+
+> git switch -c tool
+Switched to a new branch 'tool'
+[ok=True exit=0]
+
+> npm.cmd init -y
+Wrote to D:\a\_temp\vp0\vp-app\package.json:
+
+{
+  "name": "vp-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "D:/a/_temp/vp0/remote.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
+
+
+[ok=True exit=0]
+
+> npm.cmd pkg set
+[ok=True exit=0]
+
+> npm.cmd install -D vitest
+
+added 36 packages, and audited 37 packages in 5s
+
+12 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+[ok=True exit=0]
+
+> Add-Content
+[ok=True exit=0]
+
+> mkdir tests -Force
+[ok=True exit=0]
+Thumbs.db
+node_modules/
+{
+  "name": "vp-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "D:/a/_temp/vp0/remote.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
+
+> npm.cmd test (no tests)
+
+> vp-app@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mD:/a/_temp/vp0/vp-app[39m
+
+[31mNo test files found, exiting with code 1
+[39m
+[2minclude: [22m[33m**/*.{test,spec}.?(c|m)[jt]s?(x)[39m
+[2mexclude:  [22m[33m**/node_modules/**[2m, [22m**/.git/**[39m
+System.Management.Automation.RemoteException
+[ok=True exit=1]
+
+> git status
+ M .gitignore
+?? AGENTS.md
+?? TASK.md
+?? package-lock.json
+?? package.json
+?? tests/
+[ok=True exit=0]
+
+> npm.cmd test (no calc.js)
+
+> vp-app@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mD:/a/_temp/vp0/vp-app[39m
+
+ [31m❯[39m tests/calc.test.js [2m([22m[2m0 test[22m[2m)[22m
+System.Management.Automation.RemoteException
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+System.Management.Automation.RemoteException
+[41m[1m FAIL [22m[49m tests/calc.test.js[2m [ tests/calc.test.js ][22m
+[31m[1mError[22m: Cannot find module '../js/calc.js' imported from D:/a/_temp/vp0/vp-app/tests/calc.test.js[39m
+[36m [2m❯[22m tests/calc.test.js:[2m3:1[22m[39m
+    [90m  1|[39m [35mimport[39m { expect[33m,[39m test } [35mfrom[39m [32m"vitest"[39m[33m;[39m
+    [90m  2|[39m [35mimport[39m { menu } [35mfrom[39m [32m"./menu.fixture.js"[39m[33m;[39m
+    [90m  3|[39m [35mimport[39m { f } [35mfrom[39m [32m"../js/calc.js"[39m[33m;[39m
+    [90m   |[39m [31m^[39m
+    [90m  4|[39m [34mtest[39m([32m"sum"[39m[33m,[39m () [33m=>[39m [34mexpect[39m([34mf[39m(menu))[33m.[39m[34mtoBe[39m([34m100[39m))[33m;[39m
+    [90m  5|[39m
+System.Management.Automation.RemoteException
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+System.Management.Automation.RemoteException
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 19:46:36
+[2m   Duration [22m 210ms[2m (worker 95%, environment 5%)[22m
+
+
+::error file=D%3A/a/_temp/vp0/vp-app/tests/calc.test.js,title=tests/calc.test.js,line=3,column=1::Error: Cannot find module '../js/calc.js' imported from D:/a/_temp/vp0/vp-app/tests/calc.test.js%0A ❯ tests/calc.test.js:3:1%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { code: 'ERR_MODULE_NOT_FOUND' }%0A
+[ok=True exit=1]
+
+> step 8 git add
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'TASK.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/calc.test.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/menu.fixture.js', LF will be replaced by CRLF the next time Git touches it
+[ok=True exit=0]
+
+> step 8 commit
+[tool 2a78976] task and tests
+ 7 files changed, 1219 insertions(+), 1 deletion(-)
+ create mode 100644 AGENTS.md
+ create mode 100644 TASK.md
+ create mode 100644 package-lock.json
+ create mode 100644 package.json
+ create mode 100644 tests/calc.test.js
+ create mode 100644 tests/menu.fixture.js
+[ok=True exit=0]
+
+> npm.cmd test (pass)
+
+> vp-app@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mD:/a/_temp/vp0/vp-app[39m
+
+ [32m✓[39m tests/calc.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 19:46:37
+[2m   Duration [22m 153ms[2m (transform 64%, import 22%, worker 9%, tests 6%)[22m
+
+[ok=True exit=0]
+
+> git diff HEAD -- tests package.json
+[ok=True exit=0]
+
+> step 13 git add js/calc.js
+warning: in the working copy of 'js/calc.js', LF will be replaced by CRLF the next time Git touches it
+[ok=True exit=0]
+
+> step 13 commit
+[tool aabb5b8] function
+ 1 file changed, 1 insertion(+)
+ create mode 100644 js/calc.js
+[ok=True exit=0]
+
+> npm.cmd test (broken)
+
+> vp-app@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mD:/a/_temp/vp0/vp-app[39m
+
+ [31m❯[39m tests/calc.test.js [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 6[2mms[22m[39m
+[31m   [31m×[31m sum[39m[32m 5[2mms[22m[39m
+System.Management.Automation.RemoteException
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+System.Management.Automation.RemoteException
+[41m[1m FAIL [22m[49m tests/calc.test.js[2m > [22msum
+[31m[1mAssertionError[22m: expected +0 to be 100 // Object.is equality[39m
+System.Management.Automation.RemoteException
+[32m- Expected[39m
+[31m+ Received[39m
+System.Management.Automation.RemoteException
+[32m- 100[39m
+[31m+ 0[39m
+System.Management.Automation.RemoteException
+[36m [2m❯[22m tests/calc.test.js:[2m4:35[22m[39m
+    [90m  2|[39m [35mimport[39m { menu } [35mfrom[39m [32m"./menu.fixture.js"[39m[33m;[39m
+    [90m  3|[39m [35mimport[39m { f } [35mfrom[39m [32m"../js/calc.js"[39m[33m;[39m
+    [90m  4|[39m [34mtest[39m([32m"sum"[39m[33m,[39m () [33m=>[39m [34mexpect[39m([34mf[39m(menu))[33m.[39m[34mtoBe[39m([34m100[39m))[33m;[39m
+    [90m   |[39m                                   [31m^[39m
+    [90m  5|[39m
+System.Management.Automation.RemoteException
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+System.Management.Automation.RemoteException
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 19:46:37
+[2m   Duration [22m 185ms[2m (transform 58%, import 20%, tests 14%, worker 8%)[22m
+
+
+::error file=D%3A/a/_temp/vp0/vp-app/tests/calc.test.js,title=tests/calc.test.js > sum,line=4,column=35::AssertionError: expected +0 to be 100 // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- 100%0A+ 0%0A%0A ❯ tests/calc.test.js:4:35%0A%0A
+[ok=True exit=1]
+
+> git restore js/calc.js
+[ok=True exit=0]
+
+> step 16 git add tests
+warning: in the working copy of 'tests/calc.test.js', LF will be replaced by CRLF the next time Git touches it
+[ok=True exit=0]
+
+> step 16 commit
+[tool f296a26] edge
+ 1 file changed, 1 insertion(+)
+[ok=True exit=0]
+
+> step 16 git status (doc: clean)
+On branch tool
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   TASK.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[ok=True exit=0]
+
+> step 21 git add
+warning: in the working copy of 'js/tool.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tool.html', LF will be replaced by CRLF the next time Git touches it
+[ok=True exit=0]
+
+> step 21 commit
+[tool e7c0af5] page
+ 2 files changed, 2 insertions(+)
+ create mode 100644 js/tool.js
+ create mode 100644 tool.html
+[ok=True exit=0]
+
+> git grep innerHTML
+[ok=True exit=1]
+
+> step 23 mkdir
+[ok=True exit=1]
+
+> step 23 git add .github
+warning: in the working copy of '.github/workflows/test.yml', LF will be replaced by CRLF the next time Git touches it
+[ok=True exit=0]
+
+> step 23 commit
+[tool aa87fa4] ci
+ 1 file changed, 2 insertions(+)
+ create mode 100644 .github/workflows/test.yml
+[ok=True exit=0]
+
+> step 23 git push -u origin tool
+To D:/a/_temp/vp0/remote.git
+ * [new branch]      tool -> tool
+branch 'tool' set up to track 'origin/tool'.
+[ok=True exit=0]
+
+> step 25 git switch main
+error: Your local changes to the following files would be overwritten by checkout:
+	TASK.md
+Please commit your changes or stash them before you switch branches.
+Aborting
+[ok=True exit=1]
+
+> step 25 git pull
+From D:/a/_temp/vp0/remote
+   7da5c96..a68b824  main       -> origin/main
+Already up to date.
+[ok=True exit=0]
+
+> where am I
+tool
+aa87fa4 ci
+e7c0af5 page
+f296a26 edge
+ M TASK.md
+[ok=True exit=0]
+
+=== LAB 14-15, fix=True
+
+> git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+[ok=True exit=0]
+
+> git pull
+Already up to date.
+[ok=True exit=0]
+
+> git switch -c tool
+Switched to a new branch 'tool'
+[ok=True exit=0]
+
+> npm.cmd init -y
+Wrote to D:\a\_temp\vp1\vp-app\package.json:
+
+{
+  "name": "vp-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "D:/a/_temp/vp1/remote.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
+
+
+[ok=True exit=0]
+
+> npm.cmd pkg set
+[ok=True exit=0]
+
+> npm.cmd install -D vitest
+
+added 36 packages, and audited 37 packages in 1s
+
+12 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+[ok=True exit=0]
+
+> Add-Content
+[ok=True exit=0]
+
+> mkdir tests -Force
+[ok=True exit=0]
+Thumbs.db
+node_modules/
+{
+  "name": "vp-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "D:/a/_temp/vp1/remote.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
+
+> npm.cmd test (no tests)
+
+> vp-app@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mD:/a/_temp/vp1/vp-app[39m
+
+[31mNo test files found, exiting with code 1
+[39m
+[2minclude: [22m[33m**/*.{test,spec}.?(c|m)[jt]s?(x)[39m
+[2mexclude:  [22m[33m**/node_modules/**[2m, [22m**/.git/**[39m
+System.Management.Automation.RemoteException
+[ok=True exit=1]
+
+> git status
+ M .gitignore
+?? AGENTS.md
+?? TASK.md
+?? package-lock.json
+?? package.json
+?? tests/
+[ok=True exit=0]
+
+> npm.cmd test (no calc.js)
+
+> vp-app@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mD:/a/_temp/vp1/vp-app[39m
+
+ [31m❯[39m tests/calc.test.js [2m([22m[2m0 test[22m[2m)[22m
+System.Management.Automation.RemoteException
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+System.Management.Automation.RemoteException
+[41m[1m FAIL [22m[49m tests/calc.test.js[2m [ tests/calc.test.js ][22m
+[31m[1mError[22m: Cannot find module '../js/calc.js' imported from D:/a/_temp/vp1/vp-app/tests/calc.test.js[39m
+[36m [2m❯[22m tests/calc.test.js:[2m3:1[22m[39m
+    [90m  1|[39m [35mimport[39m { expect[33m,[39m test } [35mfrom[39m [32m"vitest"[39m[33m;[39m
+    [90m  2|[39m [35mimport[39m { menu } [35mfrom[39m [32m"./menu.fixture.js"[39m[33m;[39m
+    [90m  3|[39m [35mimport[39m { f } [35mfrom[39m [32m"../js/calc.js"[39m[33m;[39m
+    [90m   |[39m [31m^[39m
+    [90m  4|[39m [34mtest[39m([32m"sum"[39m[33m,[39m () [33m=>[39m [34mexpect[39m([34mf[39m(menu))[33m.[39m[34mtoBe[39m([34m100[39m))[33m;[39m
+    [90m  5|[39m
+System.Management.Automation.RemoteException
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+System.Management.Automation.RemoteException
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 19:46:43
+[2m   Duration [22m 165ms[2m (worker 94%, environment 6%)[22m
+
+
+::error file=D%3A/a/_temp/vp1/vp-app/tests/calc.test.js,title=tests/calc.test.js,line=3,column=1::Error: Cannot find module '../js/calc.js' imported from D:/a/_temp/vp1/vp-app/tests/calc.test.js%0A ❯ tests/calc.test.js:3:1%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { code: 'ERR_MODULE_NOT_FOUND' }%0A
+[ok=True exit=1]
+
+> step 8 git add
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'TASK.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/calc.test.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/menu.fixture.js', LF will be replaced by CRLF the next time Git touches it
+[ok=True exit=0]
+
+> step 8 commit
+[tool 0fa4fdc] task and tests
+ 7 files changed, 1219 insertions(+), 1 deletion(-)
+ create mode 100644 AGENTS.md
+ create mode 100644 TASK.md
+ create mode 100644 package-lock.json
+ create mode 100644 package.json
+ create mode 100644 tests/calc.test.js
+ create mode 100644 tests/menu.fixture.js
+[ok=True exit=0]
+
+> npm.cmd test (pass)
+
+> vp-app@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mD:/a/_temp/vp1/vp-app[39m
+
+ [32m✓[39m tests/calc.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 19:46:44
+[2m   Duration [22m 222ms[2m (transform 64%, import 22%, worker 8%, tests 6%, environment 1%)[22m
+
+[ok=True exit=0]
+
+> git diff HEAD -- tests package.json
+[ok=True exit=0]
+
+> step 13 FIXED git add js/calc.js TASK.md
+warning: in the working copy of 'TASK.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'js/calc.js', LF will be replaced by CRLF the next time Git touches it
+[ok=True exit=0]
+
+> step 13 commit
+[tool c5b3ca1] function
+ 2 files changed, 2 insertions(+)
+ create mode 100644 js/calc.js
+[ok=True exit=0]
+
+> npm.cmd test (broken)
+
+> vp-app@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mD:/a/_temp/vp1/vp-app[39m
+
+ [31m❯[39m tests/calc.test.js [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 6[2mms[22m[39m
+[31m   [31m×[31m sum[39m[32m 5[2mms[22m[39m
+System.Management.Automation.RemoteException
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+System.Management.Automation.RemoteException
+[41m[1m FAIL [22m[49m tests/calc.test.js[2m > [22msum
+[31m[1mAssertionError[22m: expected +0 to be 100 // Object.is equality[39m
+System.Management.Automation.RemoteException
+[32m- Expected[39m
+[31m+ Received[39m
+System.Management.Automation.RemoteException
+[32m- 100[39m
+[31m+ 0[39m
+System.Management.Automation.RemoteException
+[36m [2m❯[22m tests/calc.test.js:[2m4:35[22m[39m
+    [90m  2|[39m [35mimport[39m { menu } [35mfrom[39m [32m"./menu.fixture.js"[39m[33m;[39m
+    [90m  3|[39m [35mimport[39m { f } [35mfrom[39m [32m"../js/calc.js"[39m[33m;[39m
+    [90m  4|[39m [34mtest[39m([32m"sum"[39m[33m,[39m () [33m=>[39m [34mexpect[39m([34mf[39m(menu))[33m.[39m[34mtoBe[39m([34m100[39m))[33m;[39m
+    [90m   |[39m                                   [31m^[39m
+    [90m  5|[39m
+System.Management.Automation.RemoteException
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+System.Management.Automation.RemoteException
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 19:46:45
+[2m   Duration [22m 169ms[2m (transform 58%, import 21%, tests 13%, worker 7%)[22m
+
+
+::error file=D%3A/a/_temp/vp1/vp-app/tests/calc.test.js,title=tests/calc.test.js > sum,line=4,column=35::AssertionError: expected +0 to be 100 // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- 100%0A+ 0%0A%0A ❯ tests/calc.test.js:4:35%0A%0A
+[ok=True exit=1]
+
+> git restore js/calc.js
+[ok=True exit=0]
+
+> step 16 git add tests
+warning: in the working copy of 'tests/calc.test.js', LF will be replaced by CRLF the next time Git touches it
+[ok=True exit=0]
+
+> step 16 commit
+[tool bf6cfd7] edge
+ 1 file changed, 1 insertion(+)
+[ok=True exit=0]
+
+> step 16 git status (doc: clean)
+On branch tool
+nothing to commit, working tree clean
+[ok=True exit=0]
+
+> step 21 git add
+warning: in the working copy of 'js/tool.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tool.html', LF will be replaced by CRLF the next time Git touches it
+[ok=True exit=0]
+
+> step 21 commit
+[tool 558057d] page
+ 2 files changed, 2 insertions(+)
+ create mode 100644 js/tool.js
+ create mode 100644 tool.html
+[ok=True exit=0]
+
+> git grep innerHTML
+[ok=True exit=1]
+
+> step 23 mkdir
+[ok=True exit=1]
+
+> step 23 git add .github
+warning: in the working copy of '.github/workflows/test.yml', LF will be replaced by CRLF the next time Git touches it
+[ok=True exit=0]
+
+> step 23 commit
+[tool 1ca5f8c] ci
+ 1 file changed, 2 insertions(+)
+ create mode 100644 .github/workflows/test.yml
+[ok=True exit=0]
+
+> step 23 git push -u origin tool
+To D:/a/_temp/vp1/remote.git
+ * [new branch]      tool -> tool
+branch 'tool' set up to track 'origin/tool'.
+[ok=True exit=0]
+
+> step 25 git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+[ok=True exit=0]
+
+> step 25 git pull
+From D:/a/_temp/vp1/remote
+   3318e2f..678b9bb  main       -> origin/main
+Updating 3318e2f..678b9bb
+Fast-forward
+ .github/workflows/test.yml |    2 +
+ .gitignore                 |    3 +-
+ AGENTS.md                  |    1 +
+ TASK.md                    |    2 +
+ js/calc.js                 |    1 +
+ js/tool.js                 |    1 +
+ package-lock.json          | 1190 ++++++++++++++++++++++++++++++++++++++++++++
+ package.json               |   20 +
+ tests/calc.test.js         |    5 +
+ tests/menu.fixture.js      |    1 +
+ tool.html                  |    1 +
+ 11 files changed, 1226 insertions(+), 1 deletion(-)
+ create mode 100644 .github/workflows/test.yml
+ create mode 100644 AGENTS.md
+ create mode 100644 TASK.md
+ create mode 100644 js/calc.js
+ create mode 100644 js/tool.js
+ create mode 100644 package-lock.json
+ create mode 100644 package.json
+ create mode 100644 tests/calc.test.js
+ create mode 100644 tests/menu.fixture.js
+ create mode 100644 tool.html
+[ok=True exit=0]
+
+> where am I
+main
+678b9bb merge
+1ca5f8c ci
+558057d page
+[ok=True exit=0]
+
+=== LAB 12-13 node commands (no package.json)
+
+> step 3 curl.exe (variant 5 command from the lab)
+HTTP/1.1 200 OK
+Server: nginx/1.30.9
+Date: Tue, 29 Dec 2026 19:46:49 GMT
+Content-Type: application/json
+Content-Length: 6125
+Connection: keep-alive
+access-control-allow-origin: *
+access-control-expose-headers: Accept-Ranges, Content-Range, ETag
+vary: Origin, Accept-Encoding
+x-served-by: FastAPI
+content-security-policy-report-only: script-src 'self' https://*.archive.org https://www.recaptcha.net https://www.gstatic.com; object-src 'none'; base-uri 'self'
+server-timing: total;dur=1982.2, solr;dur=1956.0;desc="1 call"
+Referrer-Policy: no-referrer-when-downgrade
+
+[ok=True exit=0]
+
+> step 7 sample
+[ok=True exit=0]
+
+> step 7 empty
+[ok=True exit=0]
+
+> step 12 import
+[ 'buildUrl', 'toItems' ]
+[ok=True exit=0]
+
+=== LAB 12-13 services (status, type, CORS, list size)
+
+-- v1 https://bank.gov.ua/NBUStatService/v1/statdirectory/exchangenew?json
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+array | list  45 | {"r030":12,"txt":"Алжирський динар","rate":0.32209,"cc":"DZD","exchangedate":"30.12.2026","special":null}
+
+-- v1 https://bank.gov.ua/NBUStatService/v1/statdirectory/exchangenew?json&valcode=USD
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+array | list  1 | {"r030":840,"txt":"Долар США","rate":45.1048,"cc":"USD","exchangedate":"30.12.2026","special":"N"}
+
+-- v2 https://api.frankfurter.dev/v2/rates?base=EUR&quotes=USD,EUR,GBP,PLN,CHF,CZK
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+access-control-allow-origin: *
+array | list  6 | {"date":"2026-12-29","base":"EUR","quote":"CHF","rate":0.92343}
+
+-- v2 https://api.frankfurter.dev/v2/rates?base=GBP&quotes=USD,EUR,GBP,PLN,CHF,CZK
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+access-control-allow-origin: *
+array | list  6 | {"date":"2026-12-29","base":"GBP","quote":"CHF","rate":1.1059}
+
+-- v3 https://api.open-meteo.com/v1/forecast?latitude=50.45&longitude=30.52&timezone=auto&daily=temperature_2m_max,temperature_2m_min,precipitation_sum
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+access-control-allow-origin: *
+object latitude,longitude,generationtime_ms,utc_offset_seconds,timezone,timezone_abbreviation,elevation,daily_units,daily | list  7 | "2026-12-29"
+
+-- v4 https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=10&language=uk
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+object results,generationtime_ms | list results 10 | {"id":2950159,"name":"Берлін","latitude":52.52437,"longitude":13.41053,"elevation":74,"feature_code":"PPLC","country_code":"DE","admin1_id":2950157,"admin3_id":6547383,"admin4_id":6547539,"timezone":"Europe/Berlin","popu
+
+-- v4 https://geocoding-api.open-meteo.com/v1/search?name=q&count=10&language=uk
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+object generationtime_ms | list  none | {"generationtime_ms":0.050597}
+
+-- v5 https://openlibrary.org/search.json?q=coffee&limit=10&fields=key,title,author_name,first_publish_year
+HTTP/1.1 200 OK
+Content-Type: application/json
+access-control-allow-origin: *
+object numFound,start,numFoundExact,num_found,documentation_url,q,offset,docs | list docs 10 | {"author_name":["川口俊和","Toshikazu Kawaguchi"],"first_publish_year":2015,"key":"/works/OL20019347W","title":"コーヒーが冷めないうちに"}
+
+-- v5 https://openlibrary.org/search.json?q=zzzqqqxxx&limit=10&fields=key,title,author_name,first_publish_year
+HTTP/1.1 200 OK
+Content-Type: application/json
+access-control-allow-origin: *
+object numFound,start,numFoundExact,num_found,documentation_url,q,offset,docs | list docs 0 | {"numFound":0,"start":0,"numFoundExact":true,"num_found":0,"documentation_url":"https://openlibrary.org/dev/docs/api/search","q":"zzzqqqxxx","offset":null,"docs":[]}
+
+-- v6 https://api.artic.edu/api/v1/artworks/search?q=cat&limit=10&fields=id,title,artist_title,date_display
+HTTP/1.1 200 OK
+Content-Type: application/json
+access-control-allow-origin: *
+object preference,pagination,data,info,config | list data 10 | {"_score":91.68646,"id":656,"title":"Lion (One of a Pair, South Pedestal)","date_display":"1893","artist_title":"Edward Kemeys"}
+
+-- v6 https://api.artic.edu/api/v1/artworks/search?q=zzzqqqxxx&limit=10&fields=id,title,artist_title,date_display
+HTTP/1.1 200 OK
+Content-Type: application/json
+access-control-allow-origin: *
+object preference,pagination,data,info,config | list data 10 | {"_score":0.000021301661,"id":11,"title":"Self-Portrait","date_display":"1878","artist_title":"Walter Shirlaw"}
+
+-- v7 https://api.github.com/search/repositories?q=topic:css&sort=stars&per_page=10
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+object total_count,incomplete_results,items | list items 10 | {"id":2126244,"node_id":"MDEwOlJlcG9zaXRvcnkyMTI2MjQ0","name":"bootstrap","full_name":"twbs/bootstrap","private":false,"owner":{"login":"twbs","id":2918581,"node_id":"MDEyOk9yZ2FuaXphdGlvbjI5MTg1ODE=","avatar_url":"https
+
+-- v7 https://api.github.com/search/repositories?q=zzzqqqxxx&sort=stars&per_page=10
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+object total_count,incomplete_results,items | list items 1 | {"id":360101871,"node_id":"MDEwOlJlcG9zaXRvcnkzNjAxMDE4NzE=","name":"pba-zzzqqqxxx","full_name":"zzzqqqxxx/pba-zzzqqqxxx","private":false,"owner":{"login":"zzzqqqxxx","id":38731512,"node_id":"MDQ6VXNlcjM4NzMxNTEy","avata
+
+-- v8 https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=10&orderby=time&minmagnitude=4.5
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+object type,metadata,features,bbox | list features 10 | {"type":"Feature","properties":{"mag":5,"place":"103 km W of Lata, Solomon Islands","time":1798563713715,"updated":1798564931040,"tz":null,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u983","detail":"ht
+
+-- v8 https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=10&orderby=time&minmagnitude=10
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+object type,metadata,features | list features 0 | {"type":"FeatureCollection","metadata":{"generated":1798573620000,"url":"https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=10&orderby=time&minmagnitude=10","title":"USGS Earthquakes","status":200,"api
+
+-- v9 https://pokeapi.co/api/v2/pokemon?limit=10&offset=0
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+object count,next,previous,results | list results 10 | {"name":"bulbasaur","url":"https://pokeapi.co/api/v2/pokemon/1/"}
+
+-- v9 https://pokeapi.co/api/v2/pokemon?limit=10&offset=100000
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+object count,next,previous,results | list results 0 | {"count":1351,"next":null,"previous":"https://pokeapi.co/api/v2/pokemon?offset=99990&limit=10","results":[]}
+
+-- v10 https://api.github.com/orgs/mdn/repos?sort=updated&per_page=10
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+array | list  10 | {"id":40733543,"node_id":"MDEwOlJlcG9zaXRvcnk0MDczMzU0Mw==","name":"webextensions-examples","full_name":"mdn/webextensions-examples","private":false,"owner":{"login":"mdn","id":7565578,"node_id":"MDEyOk9yZ2FuaXphdGlvbjc1
+
+-- v10 https://api.github.com/orgs/whatwg/repos?sort=updated&per_page=10
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+array | list  10 | {"id":11969507,"node_id":"MDEwOlJlcG9zaXRvcnkxMTk2OTUwNw==","name":"html","full_name":"whatwg/html","private":false,"owner":{"login":"whatwg","id":2226336,"node_id":"MDEyOk9yZ2FuaXphdGlvbjIyMjYzMzY=","avatar_url":"https:
+
+=== http-server
+npm warn deprecated whatwg-encoding@2.0.0: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+=== ubuntu npm ci with the lock file made on Windows
+
+added 35 packages, and audited 36 packages in 2s
+
+12 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> vp-app@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/vp-win-lab/vp-win-lab/out[39m
+
+ [32m✓[39m tests/calc.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 19:47:50
+[2m   Duration [22m 164ms[2m (transform 60%, import 24%, worker 9%, tests 7%)[22m
+
+[exit=0]
