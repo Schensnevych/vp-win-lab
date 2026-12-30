@@ -1,0 +1,90 @@
+shot 01_empty
+ok open
+shot 01_lab01
+ok row
+shot 02_new
+shot 02_name
+ok new
+shot 03_emmet
+shot 04_skeleton
+SKELETON
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+ok emmet
+shot 05_autoclose
+AUTO " \r\n</body>\r\n</html>\r\n<h1></h1>"
+ok autoclose
+shot typed_s4
+shot typed_ul
+TYPED
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня</title>
+</head>
+<body>
+<h1>Кав’ярня</h1>
+<p>Готуємо каву з щойно змеленого зерна.</p>
+<p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>
+<h2>Меню</h2>
+<ul>
+    <li>Еспресо: чорна кава, 45 ₴</li>
+</ul>
+</body>
+</html>
+
+ok typed
+shot code_s3
+ok s3
+shot code_s4
+ok s4
+shot code_s5
+ok s5
+shot code_s6
+ok s6
+shot 06_new
+shot 06_name
+shot code_s7
+shot code_s8b
+ok about
+shot code_s8a
+ok back
+shot 07_golive
+shot 08_port
+ok golive
+ok desktop
+about.html 200
+ok chrome
+shot 14_new
+shot 14_name
+README root: true
+shot 14_readme
+ok readme
+shot 09_termmenu
+shot 10_term
+shot 11_commit
+shot 12_status
+ok terminal
+ok explorer
+commit f89a68eaf1066ed13074c511c11a580dc5c7a119
+Author: olena-dev <12345+olena-dev@users.noreply.github.com>
+Date:   Wed Dec 30 10:30:03 2026 +0000
+
+    ЛР 1: перша HTML-сторінка
+
+ README.md         |  5 +++++
+ lab-01/about.html | 30 ++++++++++++++++++++++++++++++
+ lab-01/index.html | 28 ++++++++++++++++++++++++++++
+ 3 files changed, 63 insertions(+)
+
