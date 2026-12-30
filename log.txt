@@ -1,0 +1,257 @@
+AFTER PASTE .git | lab-01 | lab-01 - Copy | README.md
+AFTER RENAME .git | lab-01 | lab-02 | README.md
+AFTER MERGE about.html | css | images | index.html | js | media :: cappuccino.png | espresso.png | latte.png | logo.svg :: poster.png | promo.mp4
+ok open
+SAME 2
+shot t_2
+ok 2 logo naive
+ok 2 fix
+ok live
+shot 03_new
+shot 03_name
+SKEL
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня: галерея</title>
+</head>
+<body>
+    
+</body>
+</html>
+shot t_3h1
+shot t_3pick
+AFTER WH
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня: галерея</title>
+</head>
+<body>
+    <h1>Кав’ярня: галерея</h1>
+    <figure>
+        <img src="images/espresso.png" width="320" height="240" alt="">
+    </figure>
+</body>
+</html>
+SAME 3
+shot t_3
+ok 3 gallery
+ok 3 fix
+shot t_4sel
+PASTED
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня: галерея</title>
+</head>
+<body>
+    <h1>Кав’ярня: галерея</h1>
+    <figure>
+        <img src="images/espresso.png" width="320" height="240" alt="Маленька чашка темної кави на білому блюдці">
+        <figcaption>Еспресо: чорна кава, 45 ₴</figcaption>
+    </figure>
+
+        <figure>
+        <img src="images/espresso.png" width="320" height="240" alt="Маленька чашка темної кави на білому блюдці">
+        <figcaption>Еспресо: чорна кава, 45 ₴</figcaption>
+    </figure>
+
+        <figure>
+        <img src="images/espresso.png" width="320" height="240" alt="Маленька чашка темної кави на білому блюдці">
+        <figcaption>Еспресо: чорна кава, 45 ₴</figcaption>
+    </figure>
+
+</body>
+</html>
+SAME 4
+shot t_4
+FORMATTED true
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня: галерея</title>
+</head>
+
+<body>
+    <h1>Кав’ярня: галерея</h1>
+    <figure>
+        <img src="images/espresso.png" width="320" height="240" alt="Маленька чашка темної кави на білому блюдці">
+        <figcaption>Еспресо: чорна кава, 45 ₴</figcaption>
+    </figure>
+
+    <figure>
+        <img src="images/cappuccino.png" width="320" height="240" loading="lazy"
+            alt="Чашка кави з колом білої пінки посередині">
+        <figcaption>Капучино: з молоком, 55 ₴</figcaption>
+    </figure>
+
+    <figure>
+        <img src="images/latte.png" width="320" height="240" loading="lazy"
+            alt="Велика чашка кави із серцем із молочної пінки">
+        <figcaption>Лате: велика чашка, 65 ₴</figcaption>
+    </figure>
+
+</body>
+
+</html>
+ok 4 copy
+ok 4 fix
+SAME 5g
+shot t_5g
+SAME 5index
+shot t_5index
+SAME 5about
+shot t_5about
+ok 5 nav
+VIDEO OPEN
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня</title>
+</head>
+<body>
+    <p><a href="index.html">Головна</a> | <a href="gallery.html">Галерея</a> | <a href="about.html">Про нас</a></p>
+    <p><img src="images/logo.svg" width="64" height="64" alt=""></p>
+    <h1>Кав’ярня</h1>
+    <p>Готуємо каву з щойно змеленого зерна.</p>
+    <p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>
+
+    <h2>Меню</h2>
+    <ul>
+        <li>Еспресо: чорна кава, 45 ₴</li>
+        <li>Капучино: з молоком, 55 ₴</li>
+        <li>Лате: велика чашка, 65 ₴</li>
+    </ul>
+
+    <h2>Як замовити</h2>
+    <ol>
+        <li>Виберіть напій у меню.</li>
+        <li>Скажіть бариста розмір чашки.</li>
+        <li>Оплатіть і заберіть каву.</li>
+    </ol>
+
+    <h2>Відео про нас</h2>
+    <video controls preload="metadata" width="480" height="270"
+    poster="media/poster.png"></video>
+</body>
+</html>
+
+shot t_6open
+SAME 6
+shot t_6
+VID FORMATTED
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня</title>
+</head>
+
+<body>
+    <p><a href="index.html">Головна</a> | <a href="gallery.html">Галерея</a> | <a href="about.html">Про нас</a></p>
+    <p><img src="images/logo.svg" width="64" height="64" alt=""></p>
+    <h1>Кав’ярня</h1>
+    <p>Готуємо каву з щойно змеленого зерна.</p>
+    <p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>
+
+    <h2>Меню</h2>
+    <ul>
+        <li>Еспресо: чорна кава, 45 ₴</li>
+        <li>Капучино: з молоком, 55 ₴</li>
+        <li>Лате: велика чашка, 65 ₴</li>
+    </ul>
+
+    <h2>Як замовити</h2>
+    <ol>
+        <li>Виберіть напій у меню.</li>
+        <li>Скажіть бариста розмір чашки.</li>
+        <li>Оплатіть і заберіть каву.</li>
+    </ol>
+
+    <h2>Відео про нас</h2>
+    <video controls preload="metadata" width="480" height="270" poster="media/poster.png">
+        <source src="media/promo.mp4" type="video/mp4">
+        <p><a href="media/promo.mp4">Завантажити відео</a></p>
+    </video>
+</body>
+
+</html>
+ok 6 video
+ok 6 fix
+CLIP <iframe width="425" height="350" src="https://www.openstreetmap.org/export/embed?bbox=34.413986206054695%2C49.526099755490556%2C34.60762023925782%2C49.67962544268843&amp;layer=mapnik" style="border: 1px solid black"></iframe><br/><small><a href="https://www.openstreetmap.org/#map=12/49.6029/34.5108">Переглянути більшу мапу</a></small>
+PASTED MAP
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня: про нас</title>
+</head>
+<body>
+    <p><a href="index.html">Головна</a> | <a href="gallery.html">Галерея</a> | <a href="about.html">Про нас</a></p>
+    <h1>Кав’ярня: про нас</h1>
+
+    <h2>Години роботи</h2>
+    <dl>
+        <dt>Понеділок – п’ятниця</dt>
+        <dd>8:00–21:00</dd>
+        <dt>Субота і неділя</dt>
+        <dd>9:00–20:00</dd>
+    </dl>
+
+    <h2>Адреса</h2>
+    <p>вул. Кавова, 5<br>
+    м. Прикладне</p>
+
+    <h2>Мапа</h2>
+    <iframe width="425" height="350" src="https://www.openstreetmap.org/export/embed?bbox=34.413986206054695%2C49.526099755490556%2C34.60762023925782%2C49.67962544268843&amp;layer=mapnik" style="border: 1px solid black"></iframe><br/><small><a href="https://www.openstreetmap.org/#map=12/49.6029/34.5108">Переглянути більшу мапу</a></small>
+
+    <h2>Контакти</h2>
+    <ul>
+        <li><a href="mailto:cafe@example.com">Написати нам</a></li>
+        <li><a href="https://www.openstreetmap.org/">Мапа</a></li>
+    </ul>
+</body>
+</html>
+
+SAME 7
+shot t_7
+IFRAME <iframe title="Мапа: де нас знайти" loading="lazy" width="425" height="350" src="https://www.openstreetmap.org/export/embed?bbox=34.413986206054695%2C49.526099755490556%2C34.60762023925782%2C49.67962544268843&amp;layer=mapnik" style="border: 1px solid black"></iframe>
+ok 7 osm
+MD LIST "# Web-програмування: лабораторні роботи\n\nВаріант: приклад «Кав’ярня»\n\n- ЛР 1. Перша HTML-сторінка: [код](lab-01), [сайт](https://olena-dev.github.io/web-labs/lab-01/)\n\n"
+README
+# Web-програмування: лабораторні роботи
+
+Варіант: приклад «Кав’ярня»
+
+- ЛР 1. Перша HTML-сторінка: [код](lab-01), [сайт](https://olena-dev.github.io/web-labs/lab-01/)
+- ЛР 2. Зображення, відео та мапа: [код](lab-02), [сайт](https://olena-dev.github.io/web-labs/lab-02/)
+
+Зображення й відео: матеріали викладача, значки Tabler Icons (ліцензія MIT). Мапа: OpenStreetMap.
+
+shot t_8
+ok 8 readme
+shot t_push
+RESTORE "" REMOTE f970ed8 ЛР 2: зображення, відео, мапа
+2482fdd ЛР 1: перша HTML-сторінка
+
+ok 8 git
+PAGE http://127.0.0.1:5500/lab-02/gallery.html [["images/espresso.png",800],["images/cappuccino.png",800],["images/latte.png",800]]
+PAGE http://127.0.0.1:5500/lab-02/about.html []
+PAGE http://127.0.0.1:5500/lab-02/index.html [["images/logo.svg",150]]
+VIDEO [2.0008,1280] BAD []
+ok 9 check
