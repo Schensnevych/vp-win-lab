@@ -1,0 +1,206 @@
+AFTER PASTE .git | lab-01 | lab-02 | lab-03 | README.md
+AFTER RENAME .git | lab-01 | lab-02 | lab-03 | README.md
+FALLBACK COPY
+shot 01_open
+ok 1 open
+ok live
+TREE lab-01 | lab-02 | lab-03 | lab-04 | css | images | js | media | about.html | gallery copy.html | gallery.html | index.html | README.md
+shot 02_copy
+shot 02_ren
+TREE lab-01 | lab-02 | lab-03 | lab-04 | css | images | js | media | about.html | gallery.html | index.html | order.html | README.md
+AFTER DEL
+tle>Кав’ярня: замовлення</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="about.html">Про нас</a></li>
+            </ul>
+        </nav>
+        <p><img src="images/logo.svg" width="64" height="64" alt=""></p>
+    </header>
+    <main>
+        <h1>Кав’ярня: замовлення</h1>
+
+    </main>
+    <footer>
+        <p>Кав’ярня, вул. Кавова, 5, м. Прикладне</p>
+        <p><a href="about.html#hours">Години роботи</a></p>
+    </footer>
+</body>
+
+</html>
+SAME 2
+shot t_2
+ok 2 order
+ok 2 fix
+EMMET form[action=done.html method=get] :: form[action=done.html method=get] Emmet Abbreviation
+EMMET p>label[for=name]+{ }+input#name[type=text name=name] :: p>label[for=name]+{ }+input#name[type=text name=name] Emmet Abbreviation
+shot 03_emmet
+EMMET button[type=submit] :: button[type=submit] Emmet Abbreviation
+SAME 3
+shot t_3
+ok 3 form
+ok 3 fix
+WEB w3 http://127.0.0.1:5500/lab-04/order.html
+ok 3 web
+TREE lab-01 | lab-02 | lab-03 | lab-04 | css | images | js | media | about.html | gallery.html | index.html | order copy.html | order.html | README.md
+TREE lab-01 | lab-02 | lab-03 | lab-04 | css | images | js | media | about.html | done.html | gallery.html | index.html | order.html | README.md
+A1 undefined
+DIFF 4
+--- got
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня: дякуємо</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="order.html">Замовлення</a></li>
+                <li><a href="about.html">Про нас</a></li>
+            </ul>
+        </nav>
+        <p><img src="images/logo.svg" width="64" height="64" alt=""></p>
+    </header>
+    <main>
+        <h1>Дякуємо за замовлення!</h1>
+        <p>Це навчальний сайт, тому замовлення нікуди не надіслано.</p>
+        <p><a href=order.html<>Замовити ще раз/p>
+
+    </main>
+    <footer>
+        <p>Кав’ярня, вул. Кавова, 5, м. Прикладне</p>
+        <p><a href="about.html#hours">Години роботи</a></p>
+    </footer>
+</body>
+
+</html>
+--- end
+shot t_4
+ok 4 done
+FIX 4
+ok 4 fix
+WEB w4 http://127.0.0.1:5500/lab-04/done.html?name=Олена
+ok 4 web
+EMMET p>label[for=phone]+{ }+input#phone[type=tel name=phone] :: p>label[for=phone]+{ }+input#phone[type=tel name=phone] Emmet Abbreviation
+EMMET p>label[for=item]+select#item[name=item]>option*4 :: p>label[for=item]+select#item[name=item]>option*4 Emmet Abbreviation
+shot 05_emmet
+shot 05_sel
+LIST at espresso :: espresso
+LIST at Еспресо :: Еспресо
+LIST at cappuccino :: cappuccino
+LIST at Капучино :: Капучино
+LIST at latte :: latte
+LIST at Лате :: Лате
+SAME 5
+shot t_5
+ok 5 fields
+ok 5 fix
+EMMET fieldset>legend :: fieldset>legend Emmet Abbreviation
+EMMET label>input[type=radio name=option value=small]+{ Малий} :: label>input[type=radio name=option value=small]+{ Малий} Emmet Abbreviation
+shot 06_radio
+DUP
+="radio" name="option" value="small"> Малий</label>
+                <label><input type="radio" name="option" value="small"> Малий</label>
+            </fieldset>
+            <button type="submit">Замовити</button>
+        </form>
+
+    </main>
+    <footer>
+        <p>Кав’ярня, вул. Кавова, 5, м. Прикладне</p>
+        <p><a href="about.html#hours">Години роботи</a></p>
+    </footer>
+</body>
+
+</html>
+EMMET p>label[for=qty]+{ }+input#qty[type=number name=qty value=1] :: p>label[for=qty]+{ }+input#qty[type=number name=qty value=1] Emmet Abbreviation
+EMMET p>label>input[type=checkbox name=extra value=oat]+{ Вівсяне молоко, +10 ₴} :: p>label>input[type=checkbox name=extra value=oat]+{ Вівсяне молоко, +10 ₴} Emmet Abbreviation
+PASTE LIST 0
+shot 06_paste
+CTRLSPACE p>label[for=comment]+{ }+textarea#comment[name=comment rows=3] Emmet Abbreviation
+PASTED             <p><label for="comment"></label> <textarea name="comment" id="comment" rows="3"></textarea></p>
+SAME 6
+shot t_6
+ok 6 fields
+ok 6 fix
+WEB w6 http://127.0.0.1:5500/lab-04/order.html
+ok 6 web
+SLOW             <p><label for="name">Ім’я (обов’язково)</label> <input type="text" id="name" name="name" required minlength="2"></p>
+SAME 7
+shot t_7
+ok 7 rules
+ok 7 fix
+shot 07_code
+ok 7 shot
+WEB w7a http://127.0.0.1:5500/lab-04/order.html
+WEB w7b http://127.0.0.1:5500/lab-04/order.html
+WEB w7c http://127.0.0.1:5500/lab-04/order.html
+WEB w7d http://127.0.0.1:5500/lab-04/order.html
+WEB w7e http://127.0.0.1:5500/lab-04/order.html
+WEB w7f http://127.0.0.1:5500/lab-04/done.html?name=Олена&phone=+380+00+000+00+00&item=latte&option=large&qty=2&comment=Без+цукру
+ok 7 web
+SAME 8i
+shot t_8i
+SAME 8g
+shot t_8g
+SAME 8a
+shot t_8a
+ok 8 menu
+README
+# Web-програмування: лабораторні роботи
+
+Варіант: приклад «Кав’ярня»
+
+- ЛР 1. Перша HTML-сторінка: [код](lab-01), [сайт](https://olena-dev.github.io/web-labs/lab-01/)
+- ЛР 2. Зображення, відео та мапа: [код](lab-02), [сайт](https://olena-dev.github.io/web-labs/lab-02/)
+- ЛР 3. Семантична структура й таблиця: [код](lab-03), [сайт](https://olena-dev.github.io/web-labs/lab-03/)
+- ЛР 4. Форма замовлення: [код](lab-04), [сайт](https://olena-dev.github.io/web-labs/lab-04/)
+
+Зображення й відео: матеріали викладача, значки Tabler Icons (ліцензія MIT). Мапа: OpenStreetMap.
+
+ok 9 readme
+shot 09_commit
+shot 09_push
+GIT ЛР 4: форма замовлення
+
+ README.md                    |   1 +
+ lab-04/about.html            |  58 ++++++++++++++++++++++++++
+ lab-04/done.html             |  33 +++++++++++++++
+ lab-04/gallery.html          |  48 ++++++++++++++++++++++
+ lab-04/images/cappuccino.png | Bin 0 -> 32954 bytes
+ lab-04/images/espresso.png   | Bin 0 -> 24534 bytes
+ lab-04/images/latte.png      | Bin 0 -> 34207 bytes
+ lab-04/images/logo.svg       |   6 +++
+ lab-04/index.html            |  94 +++++++++++++++++++++++++++++++++++++++++++
+ lab-04/media/poster.png      | Bin 0 -> 36479 bytes
+ lab-04/media/promo.mp4       | Bin 0 -> 108571 bytes
+ lab-04/order.html            |  54 +++++++++++++++++++++++++
+ 12 files changed, 294 insertions(+)
+ REMOTE 3b3d5d8 ЛР 4: форма замовлення
+07bd9bd ЛР 3: семантика й таблиця
+4679d14 ЛР 2: зображення, відео, мапа
+c600d2c ЛР 1: перша HTML-сторінка
+
+ok 9 git
+PAGE http://127.0.0.1:5500/lab-04/gallery.html
+PAGE http://127.0.0.1:5500/lab-04/order.html
+PAGE http://127.0.0.1:5500/lab-04/about.html
+PAGE http://127.0.0.1:5500/lab-04/order.html
+SENT http://127.0.0.1:5500/lab-04/done.html?name=Олена&phone=+380+00+000+00+00&item=latte&option=large&qty=2&extra=oat&comment=
+PAGE http://127.0.0.1:5500/lab-04/order.html
+FOCUS name
+BAD []
+ok 10 check
