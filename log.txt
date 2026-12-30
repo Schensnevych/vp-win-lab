@@ -1,0 +1,144 @@
+WP materials | reports | web-labs
+L1 css | images | js
+shot 02_list
+EXT Live Server 85.6M 4.5 Launch a development local Server with live reload feature for static & dynamic pages Ritwick Dey Install
+shot 02_after
+DIALOG Trust Publisher & Install Learn More Cancel Do you trust the publisher "Ritwick Dey"? The extension Live Server is published by Ritwick Dey. This is the first extension you're installing from this publisher. Ritwick Dey is not verified. Visual Studio Code has no control over the behavior of third-party extensions, including how they manage your personal data. Proceed only if you trust the publisher.
+shot 02_done
+EXT2 Live Server 79ms Launch a development local Server with live reload feature for static & dynamic pages Ritwick Dey
+ok 2 ext
+shot 03_row
+FILES css | images | index.html | js
+EMMET ! :: ! Emmet Abbreviation !!!
+shot 03_emmet
+SAME 3
+shot t_3
+SKEL
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня</title>
+</head>
+<body>
+    
+</body>
+</html>
+ok 3 index
+shot 04_h1
+SAME 4
+shot t_4
+F4 true
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня</title>
+</head>
+
+<body>
+    <h1>Кав’ярня</h1>
+    <p>Готуємо каву з щойно змеленого зерна.</p>
+    <p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>
+</body>
+
+</html>
+ok 4 h1
+ok 4 fix
+LIVE 200
+ok live
+SAME 5
+shot t_5
+ok 5 ul
+ok 5 fix
+SAME 6
+shot t_6
+ok 6 ol
+ok 6 fix
+shot 07_row
+FILES about.html | css | images | index.html | js
+EMMET ! :: ! Emmet Abbreviation !!!
+SAME 7
+shot t_7
+ABOUT
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня: про нас</title>
+</head>
+<body>
+    <h1>Кав’ярня: про нас</h1>
+    <h2>Години роботи</h2>
+    <dl>
+        <dt>Понеділок – п’ятниця</dt>
+        <dd>8:00–21:00</dd>
+        <dt>Субота і неділя</dt>
+        <dd>9:00–20:00</dd>
+    </dl>
+    <h2>Адреса</h2>
+    <p>вул. Кавова, 5<br>
+    м. Прикладне</p>
+</body>
+</html>
+ok 7 about
+ok 7 fix
+SAME 8i
+shot t_8i
+NAV PASTE
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня: про нас</title>
+</head>
+<body>
+        <p><a href="index.html">Головна</a> | <a href="about.html">Про нас</a></p>
+
+    <h1>Кав’ярня: про нас</h1>
+    <h2>Години роботи</h2>
+    <dl>
+        <dt>Понеділок – п’ятниця</dt>
+        <dd>8:00–21:00</dd>
+        <dt>Субота і неділя</dt>
+        <dd>9:00–20:00</dd>
+    </dl>
+    <h2>Адреса</h2>
+    <p>вул. Кавова, 5<br>
+    м. Прикладне</p>
+</body>
+</html>
+SAME 8a
+shot t_8a
+ok 8 links
+ok 8 fix
+shot 09_empty
+ROOT lab-01 | README.md :: about.html | css | images | index.html | js
+README
+# Web-програмування: лабораторні роботи
+
+Варіант: приклад «Кав’ярня»
+
+- ЛР 1. Перша HTML-сторінка: [код](lab-01), [сайт](https://olena-dev.github.io/web-labs/lab-01/)
+shot 09_readme
+ok 9 readme
+shot 09_view
+shot 09_commit
+shot 09_push
+GIT ЛР 1: перша HTML-сторінка
+
+ README.md         |  5 +++++
+ lab-01/about.html | 31 +++++++++++++++++++++++++++++++
+ lab-01/index.html | 29 +++++++++++++++++++++++++++++
+ 3 files changed, 65 insertions(+)
+ REMOTE 923dd89 ЛР 1: перша HTML-сторінка
+
+ok 9 git
+PAGE http://127.0.0.1:5500/lab-01/about.html Кав’ярня: про нас
+PAGE http://127.0.0.1:5500/lab-01/index.html Кав’ярня
+ok 10 check
