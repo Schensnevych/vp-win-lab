@@ -1,0 +1,34 @@
+ok live
+shot sel_backgr28
+shot sel_color25
+SAME 3css
+shot t_3css
+ok 3 vars
+ok 3 fix
+ok set6
+shot sel_colo24
+SAME crim
+shot t_crim
+WEB w4x http://127.0.0.1:5500/lab-05/index.html
+Z1
+:root {
+    --color-bg: #FBF7F2;
+    --color-text: #2B211C;
+    --color-accent:
+    --color-dark: #4A2A1B;
+    --color-light: #EFE6DC;
+    --color-muted: #6F5B4E;
+    --color-error: #B3261E;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-tex
+Z 2
+SAME undo
+shot t_undo
+ok 4 crim
+WEB b4 http://127.0.0.1:5500/lab-04/index.html
+WEB a5 http://127.0.0.1:5500/lab-05/index.html
+ok ba
+ok 7 devtools
