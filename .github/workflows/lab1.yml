@@ -43,11 +43,11 @@ jobs:
           fs.writeFileSync(out+'/steps.json',JSON.stringify(S));
           const log=m=>{console.log(m);fs.appendFileSync(out+'/log.txt',m+'\n')};
           const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-          const proj=path.join(os.homedir(),'vp','vp-app');for(const x of ['materials/Матеріали_ЛР_1','reports','pr1-bakery','vp-app/css','vp-app/images','vp-app/js'])fs.mkdirSync(path.join(os.homedir(),'vp',x),{recursive:true});try{execSync('reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced /v HideFileExt /t REG_DWORD /d 0 /f')}catch{}
+          const root=path.join(os.homedir(),'web-programming','web-labs'),proj=path.join(root,'lab-01');for(const x of ['materials/Матеріали_ЛР_1','reports','web-labs/lab-01/css','web-labs/lab-01/images','web-labs/lab-01/js'])fs.mkdirSync(path.join(os.homedir(),'web-programming',x),{recursive:true});try{execSync('reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced /v HideFileExt /t REG_DWORD /d 0 /f')}catch{}
           const code=process.env.CODE,ud=path.resolve('ud');
           fs.mkdirSync(ud+'/User',{recursive:true});
           fs.writeFileSync(ud+'/User/settings.json',JSON.stringify({"workbench.colorTheme":"Default Light Modern","window.autoDetectColorScheme":false,"window.title":"${rootName}","editor.wordWrap":"on","editor.minimap.enabled":false,"workbench.secondarySideBar.defaultVisibility":"hidden","security.workspace.trust.enabled":false,"chat.disableAIFeatures":true,"telemetry.telemetryLevel":"off","update.mode":"none","workbench.startupEditor":"none","liveServer.settings.donotShowInfoMsg":true,"liveServer.settings.donotVerifyTags":true}));
-          const app=await _electron.launch({executablePath:code,args:['--user-data-dir='+ud,'--extensions-dir='+path.resolve('ext'),'--skip-welcome','--skip-release-notes','--force-device-scale-factor=2',proj]});
+          const app=await _electron.launch({executablePath:code,args:['--user-data-dir='+ud,'--extensions-dir='+path.resolve('ext'),'--skip-welcome','--skip-release-notes','--force-device-scale-factor=2',root]});
           const p=await app.firstWindow();
           await app.evaluate(({BrowserWindow})=>{BrowserWindow.getAllWindows()[0].setBounds({x:0,y:0,width:1000,height:660})});
           await sleep(9000);
@@ -62,31 +62,33 @@ jobs:
             await b.click();await sleep(900);await p.keyboard.type(name);await sleep(500);await shot(pre+'_name');await p.keyboard.press('Enter');await sleep(2500)};
           const setText=async t=>{fs.writeFileSync(cur,t);await sleep(2500)};
           await step('open',()=>shot('01_empty'));
-          await step('trap',async()=>{const f=p.locator('.explorer-folders-view .monaco-list-row',{hasText:'css'}).first();await f.click();await sleep(800);await p.locator('.pane-header .codicon-new-file').first().click();await sleep(900);await p.keyboard.type('trap.html');await shot('01_trap');await p.keyboard.press('Enter');await sleep(2000);const inCss=fs.existsSync(path.join(proj,'css','trap.html'));log('TRAP in css: '+inCss+' root: '+fs.existsSync(path.join(proj,'trap.html')));await p.keyboard.press('Control+W');await sleep(500);for(const d of ['css','']){try{fs.unlinkSync(path.join(proj,d,'trap.html'))}catch{}}await sleep(1500);const r=p.locator('.explorer-folders-view .monaco-list-row',{hasText:'css'}).first();await r.click();await sleep(700);const q=await p.locator('.explorer-folders-view').first().boundingBox();await p.mouse.click(q.x+q.width/2,q.y+q.height-60);await sleep(800);await shot('01_blank')});
+          const row=async s=>{await p.keyboard.press('Control+Shift+E');await sleep(500);await p.locator('.explorer-folders-view .monaco-list-row',{hasText:s}).first().click();await sleep(1000)};
+          await step('row',async()=>{await row('lab-01');await box('lab01',p.locator('.explorer-folders-view .monaco-list-row',{hasText:'lab-01'}).first());await shot('01_lab01')});
           await step('new',()=>newFile('index.html','02'));
           await step('emmet',async()=>{await p.keyboard.type('!',{delay:80});await sleep(3000);await shot('03_emmet');await p.keyboard.press('Tab');await sleep(1500);await shot('04_skeleton');await p.keyboard.press('Control+S');await sleep(1000);log('SKELETON\n'+fs.readFileSync(cur,'utf8'))});
           await step('autoclose',async()=>{await p.keyboard.press('Control+End');await p.keyboard.press('Enter');await p.keyboard.type('<h1>',{delay:150});await sleep(1500);await shot('05_autoclose');await p.keyboard.press('Control+S');await sleep(800);log('AUTO '+JSON.stringify(fs.readFileSync(cur,'utf8').slice(-30)))});
           await step('typed',async()=>{await setText(S.s3);await p.locator('.monaco-editor .view-lines').first().click();await p.keyboard.press('Control+Home');for(let i=0;i<8;i++)await p.keyboard.press('ArrowDown');await p.keyboard.press('End');for(const [a,b] of [['<h1>','Кав’ярня'],['<p>','Готуємо каву з щойно змеленого зерна.'],['<p><strong>','Перша чашка для нових гостей безкоштовна.']]){await p.keyboard.type(a,{delay:150});await sleep(700);await p.keyboard.type(b,{delay:30});await sleep(500);await p.keyboard.press('End');await p.keyboard.press('Enter');await sleep(400)}await shot('typed_s4');for(const [a,b] of [['<h2>','Меню'],['<ul>','']]){await p.keyboard.type(a,{delay:150});await sleep(700);if(b){await p.keyboard.type(b);await p.keyboard.press('End')}await p.keyboard.press('Enter');await sleep(500)}await p.keyboard.type('<li>',{delay:150});await sleep(600);await p.keyboard.type('Еспресо: чорна кава, 45 ₴',{delay:30});await sleep(700);await shot('typed_ul');await p.keyboard.press('Control+S');await sleep(900);log('TYPED\n'+fs.readFileSync(cur,'utf8'))});
           for(const k of ['s3','s4','s5','s6'])await step(k,async()=>{await setText(S[k]);await shot('code_'+k)});
-          await step('about',async()=>{await newFile('about.html','06');cur=path.join(proj,'about.html');await setText(S.s7);await shot('code_s7');await setText(S.s8b);await shot('code_s8b')});
-          await step('back',async()=>{await pick('index.html');cur=path.join(proj,'index.html');await setText(S.s8a);await shot('code_s8a')});
+          await step('about',async()=>{await row('lab-01');await newFile('about.html','06');cur=path.join(proj,'about.html');await setText(S.s7);await shot('code_s7');await setText(S.s8b);await shot('code_s8b')});
+          await step('back',async()=>{await pick('lab-01/index.html');cur=path.join(proj,'index.html');await setText(S.s8a);await shot('code_s8a')});
           await step('golive',async()=>{const g=p.locator('.statusbar-item',{hasText:'Go Live'}).first();await g.waitFor({timeout:20000});await box('golive',g);await shot('07_golive');await g.click();await sleep(7000);await shot('08_port')});
           const grab=n=>{try{execSync(`python grab.py "${out}\\${n}.png"`)}catch(e){log('grab '+e.message)}};
           await step('desktop',async()=>grab('08_after_golive'));
           await step('chrome',async()=>{
             for(const [k,f] of [['s4','index'],['s5','index'],['s6','index'],['s7','about'],['s8b','about'],['s8a','index']]){
               fs.writeFileSync(path.join(proj,f+'.html'),S[k]);
-              spawn(process.env.CHROME,['--no-first-run','--no-default-browser-check','--disable-sync','--disable-features=Translate','--user-data-dir='+path.resolve('cr'),'--force-device-scale-factor=1.25','--window-position=0,0','--window-size=900,640',`http://127.0.0.1:5500/${f}.html`],{detached:true,stdio:'ignore'});
+              spawn(process.env.CHROME,['--no-first-run','--no-default-browser-check','--disable-sync','--disable-features=Translate','--user-data-dir='+path.resolve('cr'),'--force-device-scale-factor=1.25','--window-position=0,0','--window-size=900,640',`http://127.0.0.1:5500/lab-01/${f}.html`],{detached:true,stdio:'ignore'});
               await sleep(7000);grab('web_'+k);try{execSync('taskkill /F /IM chrome.exe /T',{stdio:'ignore'})}catch{};await sleep(1500)}
-            log('about.html '+(await fetch('http://127.0.0.1:5500/about.html')).status)});
+            log('about.html '+(await fetch('http://127.0.0.1:5500/lab-01/about.html')).status)});
+          await step('readme',async()=>{await p.keyboard.press('Control+Shift+E');await sleep(500);const q=await p.locator('.explorer-folders-view').first().boundingBox();await p.mouse.click(q.x+q.width/2,q.y+q.height-60);await sleep(900);await newFile('README.md','14');cur=path.join(root,'README.md');log('README root: '+fs.existsSync(cur));await setText('# Web-програмування: лабораторні роботи\n\nВаріант: приклад «Кав’ярня»\n\n- ЛР 1. Перша HTML-сторінка: [код](lab-01), [сайт](https://olena-dev.github.io/web-labs/lab-01/)\n');await shot('14_readme')});
           await step('terminal',async()=>{
             const size=(w,h)=>app.evaluate(({BrowserWindow},b)=>{BrowserWindow.getAllWindows()[0].setBounds(b)},{x:0,y:0,width:w,height:h});
             const m=p.locator('.menubar-menu-button',{hasText:'View'}).first();if(await m.count()){await box('termmenu',m);await m.click();await sleep(1200);await shot('09_termmenu');const it=p.locator('.monaco-menu .action-item',{hasText:'Terminal'}).first();await box('termitem',it);await p.keyboard.press('Escape');await p.keyboard.press('Escape')}
             await size(1000,660);await sleep(1500);
             await p.keyboard.press('Control+Shift+Backquote');await sleep(9000);await shot('10_term');
             const run=async(c,w=3000)=>{await p.keyboard.type(c,{delay:15});await sleep(400);await p.keyboard.press('Enter');await sleep(w)};
-            await run('git init');await run('git add .');await run('git commit -m "Додати сторінки сайту"',4000);await shot('11_commit');await run('git status');await shot('12_status')});
-          await step('explorer',async()=>{spawn('explorer.exe',[path.dirname(proj)],{detached:true});await sleep(6000);grab('13_vp');spawn('explorer.exe',[proj],{detached:true});await sleep(5000);grab('13_explorer')});
+            await run('git init');await run('git add .');await run('git commit -m "ЛР 1: перша HTML-сторінка"',4000);await shot('11_commit');await run('git status');await shot('12_status')});
+          await step('explorer',async()=>{spawn('explorer.exe',[path.dirname(root)],{detached:true});await sleep(6000);grab('13_vp');spawn('explorer.exe',[proj],{detached:true});await sleep(5000);grab('13_explorer')});
           log(execSync('git -C "'+proj+'" log --stat',{encoding:'utf8'}));
           await app.close();
           EOF
