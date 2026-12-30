@@ -1,0 +1,94 @@
+shot 01_lab02
+shot 01_images
+ok open
+shot 02_open
+shot code_logo
+ok logo
+ok golive
+ok edge
+ok w_logo
+shot 03_new
+shot 03_name
+shot 03_img
+EMMET
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня: галерея</title>
+</head>
+<body>
+    <h1>Кав’ярня: галерея</h1>
+    <figure>
+        <img src="" alt="">
+    </figure>
+</body>
+</html>
+
+shot 03_path
+PATH
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня: галерея</title>
+</head>
+<body>
+    <h1>Кав’ярня: галерея</h1>
+    <figure>
+        <img src="images/espresso.png" alt="">
+    </figure>
+</body>
+</html>
+
+shot code_g1
+shot code_g2
+shot code_gn
+ok gallery
+ok nav
+shot code_vid
+VIDEO [9.52,2.4957,1280,720,"http://127.0.0.1:5500/lab-02/media/promo.mp4"]
+ok video
+RESULTS 1
+CODE <iframe width="425" height="350" src="https://www.openstreetmap.org/export/embed?bbox=34.413986206054695%2C49.526099755490556%2C34.60762023925782%2C49.67962544268843&amp;layer=mapnik" style="border: 1px solid black"></iframe><br/><small><a href="https://www.openstreetmap.org/#map=12/49.6029/34.5108">Переглянути більшу мапу</a></small>
+MAP <iframe title="Мапа: де нас знайти" loading="lazy" width="425" height="350" src="https://www.openstreetmap.org/export/embed?bbox=34.413986206054695%2C49.526099755490556%2C34.60762023925782%2C49.67962544268843&amp;layer=mapnik" style="border: 1px solid black"></iframe>
+ok osm
+shot code_map
+ok map
+shot 14_readme
+ok readme
+shot 11_commit
+TABS 4 -> 0
+ok terminal
+ok explorer
+commit c270e56e91f0de849f167e8cf63b7e660e5bc27e
+Author: olena-dev <12345+olena-dev@users.noreply.github.com>
+Date:   Wed Dec 30 10:48:21 2026 +0000
+
+    ЛР 2: зображення, відео, мапа
+
+ README.md                    |   3 +++
+ lab-02/about.html            |  33 +++++++++++++++++++++++++++++++++
+ lab-02/gallery.html          |  30 ++++++++++++++++++++++++++++++
+ lab-02/images/cappuccino.png | Bin 0 -> 32954 bytes
+ lab-02/images/espresso.png   | Bin 0 -> 24534 bytes
+ lab-02/images/latte.png      | Bin 0 -> 34207 bytes
+ lab-02/images/logo.svg       |   6 ++++++
+ lab-02/index.html            |  36 ++++++++++++++++++++++++++++++++++++
+ lab-02/media/poster.png      | Bin 0 -> 36479 bytes
+ lab-02/media/promo.mp4       | Bin 0 -> 108571 bytes
+ 10 files changed, 108 insertions(+)
+
+commit 27cfd0be74984ee5377130f7e64290983263c727
+Author: olena-dev <12345+olena-dev@users.noreply.github.com>
+Date:   Wed Dec 30 10:45:09 2026 +0000
+
+    ЛР 1: перша HTML-сторінка
+
+ README.md         |  5 +++++
+ lab-01/about.html | 30 ++++++++++++++++++++++++++++++
+ lab-01/index.html | 28 ++++++++++++++++++++++++++++
+ 3 files changed, 63 insertions(+)
+
