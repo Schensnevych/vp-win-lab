@@ -251,12 +251,9 @@ jobs:
           const FL=['c:260,155','s:1',...Array(5).fill('tab'),'t:Olena','tab','t:+380000000000','tab','down','down','down','s:1','tab','right','s:1','tab','up','s:1'];
           const X=()=>{for(const [f,n] of [['data/items.json','j3'],['js/api.js','api'],['js/data.js','d'],['js/app.js','a9'],['js/order.js','o'],['js/done.js','n'],['js/weather.js','w'],['index.html','i9']])wr(proj+'/'+f,Z[n])};X();await sleep(2500);
           const NT=['c:1150,600','s:1','ctrl+shift+p','s:1','t:show network','s:1','enter','s:2'];
-          await step('c0',()=>dev('data/items.json',['s:4','P:c0','c:20,100','s:1','P:c0b']));
-          await step('c1',()=>dev('index.html',['ctrl+shift+j',...OO,'P:c1a','c:1150,600','s:1',...TT('const response = await fetch(\\"data/items.json\\")','response.status','await response.json()','const wrong = await fetch(\\"data/nema.json\\")','wrong.ok','fetch(\\"data/items.json\\")'),'s:1','P:c1']));
-          await step('c2',()=>dev('index.html',['ctrl+shift+j',...OO,...NT,'f5','s:4','P:c2','ctrl+shift+p','s:1','t:throttling','s:2','P:c2b','esc','s:1']));
-          await step('c3',()=>{wr(proj+'/js/app.js',Z.a9.replace('data/items.json','data/item.json'));return dev('index.html',['ctrl+shift+j',...OO,'f5','s:4','P:c3']).then(X)});
-          await step('c4',()=>dev('index.html',['s:3','ctrl+l','s:1','t:https://api.open-meteo.com/v1/forecast?latitude=49.59&longitude=34.55&current=temperature_2m','enter','s:5','P:c4','c:20,100','s:1','P:c4b']));
-          await step('c5',()=>dev('index.html',['ctrl+shift+j',...OO,'s:3','P:c5']));
+          const TH=(n,m)=>['ctrl+shift+j',...OO,'c:1118,101','s:2','c:1212,127','s:2','P:'+n+'0',...Array(m).fill('down'),'s:1','P:'+n+'1','enter','s:1','f5','s:3','P:'+n+'a','s:1','P:'+n+'b','s:1','P:'+n+'c','s:1','P:'+n+'d','s:1','P:'+n+'e','s:2','P:'+n+'f','s:4','P:'+n+'g'];
+          await step('t3',()=>dev('index.html',TH('t3',3)));
+          await step('t2',()=>dev('index.html',TH('t2',2)));
           await app.close();
           EOF
           npm init -y >/dev/null; npm i playwright-core >/dev/null; pip install -q pillow imageio-ffmpeg pyautogui pyperclip
