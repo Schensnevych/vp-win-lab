@@ -235,13 +235,13 @@ jobs:
           fs.writeFileSync('keys.py',fs.readFileSync('keys.py','utf8').replace("  else:","  elif a.startswith('d:'):\n    q=list(map(int,a[2:].split(',')));g.moveTo(q[0],q[1]);g.mouseDown();g.moveTo(q[2],q[3],duration=.6);g.mouseUp()\n  else:"));
           const OO=['s:6','c:1366,107','s:1'],TT=(...a)=>a.flatMap(x=>['t:'+x,'s:1','enter','s:1']);
           const put=(o)=>{const m={d:'js/data.js',a:'js/app.js',o:'js/order.js',n:'js/done.js',i:'index.html',p:'order.html',q:'done.html',c:'css/style.css'};for(const x of o)wr(proj+'/'+m[x[0]],Z[x])};
-          const FL=['c:500,150','s:1',...Array(5).fill('tab'),'t:Olena','tab','t:+380000000000','tab','down','down','down','s:1','tab','right','s:1','tab','up','s:1'];
+          const FL=['c:260,155','s:1',...Array(5).fill('tab'),'t:Olena','tab','t:+380000000000','tab','down','down','down','s:1','tab','right','s:1','tab','up','s:1'];
           await step('c1',()=>dev('index.html',['ctrl+shift+j',...OO,'c:1150,400','s:1',...TT('const cup = { id: \\"latte\\", price: 65 }','cup.price','cup.color','const cups = [\\"espresso\\", \\"cappuccino\\", \\"latte\\"]','cups[0]','cups[3]','cups.length'),'P:c1']));
-          await step('c2',()=>{put(['d3','a3','i3']);return dev('index.html',['ctrl+shift+j',...OO,'P:c2'])});
-          await step('e1',()=>{put(['d3','a7','i4']);return dev('index.html',['ctrl+shift+c',...OO,'esc','s:1','end','s:1','home','s:1','ctrl+shift+c','s:1','m:200,600','s:1','m:202,602','s:1','c:202,602','s:2','P:e1'])});
+          await step('c2',()=>{put(['d3','a3','i3']);return dev('index.html',['ctrl+shift+j',...OO,'P:c2a','f5','s:4','P:c2'])});
+          await step('e1',()=>{put(['d3','a7','i4']);return dev('index.html',['ctrl+shift+c',...OO,'esc','s:1','end','s:1','home','s:1','ctrl+shift+c','s:1','m:200,600','s:1','m:202,602','s:1','c:202,602','s:2','P:e1a',...Array(5).fill('up'),'s:1','P:e1'])});
           await step('c3',()=>{put(['d3','a3','i3']);wr(proj+'/js/data.js',Z.d3.replace('export const','const'));return dev('index.html',['ctrl+shift+j',...OO,'P:c3'])});
           await step('c4',()=>{put(['d3','a8','i8','c8','p10','o10']);return dev('order.html',['ctrl+shift+j',...OO,...FL,'P:c4'])});
-          await step('c5',()=>{put(['d14','p12','o14','c12','q14','n14']);return dev('order.html',['ctrl+shift+j',...OO,...FL,'enter','s:3','P:c5a','ctrl+shift+p','s:1','t:show application','s:1','enter','s:3','P:c5b','ctrl+shift+j','s:1','c:1150,600','s:1',...TT('localStorage.getItem(\\"order\\")'),'P:c5c'])});
+          await step('c5',()=>{put(['d14','p12','o14','c12','q14','n14']);return dev('order.html',['ctrl+shift+j',...OO,...FL,'enter','s:3','P:c5a','c:1150,600','s:1','ctrl+shift+p','s:1','t:show application','s:1','enter','s:3','P:c5b','ctrl+shift+j','s:1','c:1150,600','s:1',...TT('localStorage.getItem(\\"order\\")'),'P:c5c'])});
           await app.close();
           EOF
           npm init -y >/dev/null; npm i playwright-core >/dev/null; pip install -q pillow imageio-ffmpeg pyautogui pyperclip
