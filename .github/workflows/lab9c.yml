@@ -204,8 +204,7 @@ jobs:
           const eof=async()=>{await k('Escape');await k('Control+End');await k('Enter',2)};
           const chk=async n=>{await cmp(n,G9[n]);await fix(n,G9[n])};
           wr(proj+'/css/style.css',G9[9]);await sleep(1500);
-          await step('n',()=>dev('index.html',['ctrl+shift+c','s:6','c:1366,107','s:1','esc','ctrl+shift+m','s:3','c:261,100','ctrl+a','t:390','enter','s:2','c:102,63','s:3','m:425,500','s:1','ctrl+shift+c','s:1','m:399,287','s:1','m:400,288','s:2','P:n2','esc','m:425,600','s:1','c:1000,400','s:1','ctrl+shift+m','s:2','c:102,63','s:3','ctrl+shift+c','s:1','m:500,153','s:1','m:501,154','s:2','P:n3']));
-          await step('n4',()=>dev('index.html',['ctrl+shift+c','s:6','c:1366,107','s:1','esc','ctrl+shift+m','s:3','c:261,100','ctrl+a','t:390','enter','s:2','c:821,100','s:1','c:1090,130','s:2','P:n4','esc','s:1','ctrl+shift+c','s:1','m:399,287','s:1','m:400,288','s:2','P:n5']));
+          await step('n',()=>dev('index.html',['ctrl+shift+c','s:6','c:1366,107','s:1','esc','ctrl+shift+m','s:3','c:261,100','ctrl+a','t:390','enter','s:2','ctrl+shift+c','s:1','m:399,287','s:1','m:400,288','s:1','c:400,288','s:2','P:n2','ctrl+shift+m','s:3','P:n3','ctrl+shift+m','s:3','P:n4']));
           await app.close();
           EOF
           npm init -y >/dev/null; npm i playwright-core >/dev/null; pip install -q pillow imageio-ffmpeg pyautogui pyperclip
