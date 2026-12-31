@@ -1,0 +1,102 @@
+ok live
+shot 02_node
+ok 2 node
+shot 04_name
+shot 04_paste
+shot 04_tests
+SAME t
+shot t_t
+ok 4 test
+shot 05_nofile0
+shot 05_nofile
+shot 05_commit
+ok 5 red0
+shot 06_bad
+SAME bad
+shot t_bad
+shot 06_red
+shot 06_red_top
+ok 6 bad
+SAME ok
+shot t_ok
+shot 07_ok
+shot 07_green0
+shot 07_green
+shot 07_status
+ok 7 fix
+EMMET p>label[for=budget]{Ваш бюджет, ₴:}+input#budget[type=number min=0] :: p>label[for=budget]{Ваш бюджет, ₴:}+input#budget[type=number min=0] Emmet Abbreviation
+shot 08_e1
+shot 08_e1b
+H
+<button type="button" id="second-option">Великий</button>
+</p>
+<p><label for="budget">Ваш бюджет, ₴:</label><input type="number" id="budget" min="0"></p>
+<p id="cards-status" role="status"></p>
+<button type="button" id="retry" hidden="hidden">Спробувати ще раз</button>
+<ul class="cards" id="cards"></ul>
+</section><div class="two"><section><h2>Ціни</h2><table><caption>Ціна напою, ₴</caption><thead><tr><th scope="col" rowspan="2">Напій</th><th scope="colgroup" colspan="2">Розмір</th></tr><tr><th scope="col">Малий</th><th scope="col">Великий</th></tr></thead><tbody><tr><th scope="row">Еспресо</th><td>45</td><td>60</td></tr><tr><th scope="row">Капучино</th><td>55</td><td>70</td></tr><tr><th scope="row">Лате</th><td>65</td><td>80</td></tr></tbody><tfoot><tr><td colspan="3" class="note">Вівсяне молоко: +10 ₴</td></tr></tfoot></table></section><section>
+    <h2>Як замовити</h2>
+    <ol>
+        <li>Виберіть напій у меню.</li>
+EMMET p#budget-note[role=status] :: p#budget-note[role=status] Emmet Abbreviation
+shot 08_e2
+shot 08_html
+SAME i15
+shot t_i15
+ok 8 html
+CUT
+function showCards(option) {
+    }
+    firstButton.setAttribute("aria-pressed", option === "small");
+    secondButton.setAttribute("aria-pressed", option === "large");
+}
+
+firstButton.addEventListener("click", () => showCards("small"));
+secondButton.addEventListener("click", () => showCards("large"))
+ok 8 app
+LINE     }
+shot 08_app
+SAME a15
+shot t_a15
+ok 8 app2
+ERR 9 readme locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.explorer-folders-view .monaco-list-row').filter({ hasText: 'README.md' }).first()[22m
+
+CON log Live reload enabled.
+CON log Кав’ярня: у будні з 8:00 до 21:00
+CON log Година: 21, день: 4, зачиняємо о 21:00
+B55 Еспресо чорна кава 45 ₴ Капучино з молоком 55 ₴
+B20 На таку суму напоїв немає. Додайте трохи.
+ok check
+shot 09_commit
+shot 09_push
+GIT ЛР 15: бюджет і тести
+
+ lab-15/index.html   |  2 ++
+ lab-15/js/app.js    | 14 +++++++++++++-
+ lab-15/js/filter.js |  8 ++++++++
+ 3 files changed, 23 insertions(+), 1 deletion(-)
+ REMOTE 05e6003 ЛР 15: бюджет і тести
+86e2879 ЛР 15: критерії функції
+13cc16a ЛР 14: дані з JSON
+839ef44 ЛР 12–13: картки і форма
+1eb26a2 ЛР 11: перші скрипти
+82406db ЛР 10: рух і стани
+570daa6 ЛР 9: сторінка для телефона
+215d630 ЛР 7–8: Flexbox і Grid за макетом
+0fbae11 ЛР 6: відступи й рамки
+ea44718 ЛР 5: перші стилі
+fd86c97 ЛР 4: форма замовлення
+38381b2 ЛР 3: семантика й таблиця
+8fc04e6 ЛР 2: зображення, відео, мапа
+c141e23 ЛР 1: перша HTML-сторінка
+
+ok 9 git
+PAGE index ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(107, 65, 39)","italic","Arial, sans-serif","rgb(239, 230, 220)"]
+PAGE gallery ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(107, 65, 39)",null,null,null]
+PAGE order ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(107, 65, 39)","italic","Arial, sans-serif",null]
+PAGE about ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(74, 42, 27)",null,null,null]
+PAGE done ["rgb(251, 247, 242)","rgb(107, 65, 39)",null,null,"rgb(107, 65, 39)","italic",null,null]
+BAD []
+ok 10 check
