@@ -1,0 +1,8 @@
+ok live
+SPI before 0
+1
+after 1
+
+ok v
+ok a
+ok r
