@@ -1,0 +1,232 @@
+name: lab10c
+on:
+  push:
+    paths: ['.github/workflows/lab10c.yml']
+permissions:
+  contents: write
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+      - shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          mkdir w && cd w
+          cat > grab.py <<'EOF'
+          import sys,ctypes,ctypes.wintypes
+          u=ctypes.windll.user32;u.SetProcessDPIAware()
+          from PIL import ImageGrab
+          h=u.GetForegroundWindow();r=ctypes.wintypes.RECT();ctypes.windll.dwmapi.DwmGetWindowAttribute(h,9,ctypes.byref(r),16)
+          im=ImageGrab.grab((r.left,r.top,r.right,r.bottom));im.save(sys.argv[1]);print(im.size)
+          EOF
+          cat > win.mjs <<'EOF'
+          import {_electron,chromium} from 'playwright-core';
+          import fs from 'fs';import path from 'path';import os from 'os';import {execSync,spawn} from 'child_process';
+          const H=t=>`<!DOCTYPE html>\n<html lang="uk">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>${t}</title>\n</head>\n<body>\n`;
+          const E='</body>\n</html>\n',N='Кав’ярня',li=a=>a.map(x=>`        <li>${x}</li>\n`).join('');
+          const nav='    <p><a href="index.html">Головна</a> | <a href="about.html">Про нас</a></p>\n';
+          const h=`    <h1>${N}</h1>\n    <p>Готуємо каву з щойно змеленого зерна.</p>\n    <p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>\n`;
+          const ul='\n    <h2>Меню</h2>\n    <ul>\n'+li(['Еспресо: чорна кава, 45 ₴','Капучино: з молоком, 55 ₴','Лате: велика чашка, 65 ₴'])+'    </ul>\n';
+          const ol='\n    <h2>Як замовити</h2>\n    <ol>\n'+li(['Виберіть напій у меню.','Скажіть бариста розмір чашки.','Оплатіть і заберіть каву.'])+'    </ol>\n';
+          const ah=`    <h1>${N}: про нас</h1>\n`;
+          const dl='\n    <h2>Години роботи</h2>\n    <dl>\n        <dt>Понеділок – п’ятниця</dt>\n        <dd>8:00–21:00</dd>\n        <dt>Субота і неділя</dt>\n        <dd>9:00–20:00</dd>\n    </dl>\n\n    <h2>Адреса</h2>\n    <p>вул. Кавова, 5<br>\n    м. Прикладне</p>\n';
+          const ct='\n    <h2>Контакти</h2>\n    <ul>\n        <li><a href="mailto:cafe@example.com">Написати нам</a></li>\n        <li><a href="https://www.openstreetmap.org/">Мапа</a></li>\n    </ul>\n';
+          const A=N+': про нас';
+          const S={s3:H(N)+'\n'+E,s4:H(N)+h+E,s5:H(N)+h+ul+E,s6:H(N)+h+ul+ol+E,s7:H(A)+ah+dl+E,s8a:H(N)+nav+h+ul+ol+E,s8b:H(A)+nav+ah+dl+ct+E};
+          const out=path.resolve('out');fs.mkdirSync(out,{recursive:true});
+          fs.writeFileSync(out+'/steps.json',JSON.stringify(S));
+          const log=m=>{console.log(m);fs.appendFileSync(out+'/log.txt',m+'\n')};
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const root=path.join(os.homedir(),'web-programming','web-labs'),L1=path.join(root,'lab-01'),proj=path.join(root,'lab-10');for(const x of ['materials/Матеріали_ЛР_1','reports','web-labs/lab-01/css','web-labs/lab-01/images','web-labs/lab-01/js'])fs.mkdirSync(path.join(os.homedir(),'web-programming',x),{recursive:true});try{execSync('reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced /v HideFileExt /t REG_DWORD /d 0 /f')}catch{}
+          const code=process.env.CODE,ud=path.resolve('ud');
+          fs.mkdirSync(ud+'/User',{recursive:true});
+          fs.writeFileSync(ud+'/User/settings.json',JSON.stringify({"workbench.colorTheme":"Default Light Modern","window.autoDetectColorScheme":false,"window.title":"${rootName}","editor.wordWrap":"on","editor.minimap.enabled":false,"workbench.secondarySideBar.defaultVisibility":"hidden","security.workspace.trust.enabled":false,"chat.disableAIFeatures":true,"telemetry.telemetryLevel":"off","update.mode":"none","workbench.startupEditor":"none","liveServer.settings.donotShowInfoMsg":true,"liveServer.settings.donotVerifyTags":true}));
+          const CH=process.env.CHROME,sh=(c,o={})=>execSync(c,{encoding:'utf8',stdio:'pipe',...o});
+          const wr=(f,s)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s)};
+          wr(L1+'/index.html',S.s8a);wr(L1+'/about.html',S.s8b);wr(root+'/README.md','# Web-програмування: лабораторні роботи\n\nВаріант: приклад «Кав’ярня»\n\n- ЛР 1. Перша HTML-сторінка: [код](lab-01), [сайт](https://olena-dev.github.io/web-labs/lab-01/)\n');
+          sh('git init',{cwd:root});sh('git add .',{cwd:root});sh('git commit -m "ЛР 1: перша HTML-сторінка"',{cwd:root});
+          const mat=path.join(os.homedir(),'web-programming','materials','Матеріали_ЛР_2','приклад');
+          const cup=(r,c,art)=>'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#EFE6DC"/><circle cx="392" cy="310" r="'+(r+62)+'" fill="#D8CCBE"/><circle cx="380" cy="300" r="'+(r+62)+'" fill="#fff"/><rect x="'+(380+r-12)+'" y="275" width="94" height="50" rx="25" fill="#fff" stroke="#8A6F5E" stroke-width="4"/><circle cx="380" cy="300" r="'+r+'" fill="#fff" stroke="#8A6F5E" stroke-width="4"/><circle cx="380" cy="300" r="'+(r-18)+'" fill="'+c+'"/>'+art+'</svg>';
+          const pic={espresso:cup(110,'#4A2A1B','<ellipse cx="370" cy="275" rx="42" ry="32" fill="#6B4127"/>'),cappuccino:cup(145,'#B07B52','<circle cx="380" cy="300" r="78" fill="#FBF3E6"/><circle cx="380" cy="300" r="38" fill="#D9B48A"/>'),latte:cup(165,'#D9B48A','<path d="M380 388C330 345 293 312 293 272C293 214 362 208 380 262C398 208 467 214 467 272C467 312 430 345 380 388Z" fill="#FBF3E6"/>')};
+          const logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">\n  <circle cx="32" cy="32" r="32" fill="#6B4127"/>\n  <path d="M14 26h28v12a14 14 0 0 1-28 0z" fill="#fff"/>\n  <path d="M42 29h3a5 5 0 0 1 0 11h-4" fill="none" stroke="#fff" stroke-width="3"/>\n  <path d="M22 21v-7M28 21v-9M34 21v-7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>\n</svg>\n';
+          wr(mat+'/images/logo.svg',logo);fs.mkdirSync(mat+'/media',{recursive:true});
+          const br=await chromium.launch({executablePath:CH});const pg=await br.newPage({viewport:{width:800,height:600}});
+          for(const [k,s] of Object.entries(pic)){await pg.setContent('<body style="margin:0">'+s);await pg.screenshot({path:mat+'/images/'+k+'.png'})}
+          await pg.setViewportSize({width:1280,height:720});
+          const cap=[['espresso','Еспресо','чорна кава'],['cappuccino','Капучино','з молоком'],['latte','Лате','велика чашка']];
+          for(const [i,[k,a,b]] of cap.entries()){await pg.setContent('<body style="margin:0;background:#EFE6DC;font-family:Segoe UI,Arial">'+pic[k].replace('width="800" height="600">','width="800" height="600" style="position:absolute;left:0;top:60px">')+'<div style="position:absolute;left:760px;top:250px"><div style="font-size:84px;font-weight:700;color:#4A2A1B">'+a+'</div><div style="font-size:44px;color:#6B4127">'+b+'</div></div>');await pg.screenshot({path:'f'+i+'.png'})}
+          fs.copyFileSync('f0.png',mat+'/media/poster.png');await br.close();
+          const ff=sh('python -c "import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())"').trim();
+          sh('"'+ff+'" -y -loop 1 -t 3.5 -i f0.png -loop 1 -t 3.5 -i f1.png -loop 1 -t 3.5 -i f2.png -filter_complex "[0][1]xfade=duration=0.5:offset=3[a];[a][2]xfade=duration=0.5:offset=6,fps=25,format=yuv420p" -c:v libx264 -crf 24 -movflags +faststart "'+mat+'/media/promo.mp4"');
+          fs.cpSync(mat,out+'/mat',{recursive:true});
+          
+          fs.writeFileSync('keys.py',"import sys,time,pyautogui as g\ng.FAILSAFE=False\nfor a in sys.argv[1:]:\n  if a.startswith('t:'): g.write(a[2:],interval=.05)\n  elif a.startswith('s:'): time.sleep(float(a[2:]))\n  elif a.startswith('c:'): g.click(*map(int,a[2:].split(',')))\n  elif a.startswith('r:'): g.rightClick(*map(int,a[2:].split(',')))\n  elif a.startswith('m:'): g.moveTo(*map(int,a[2:].split(',')))\n  elif a.startswith('c:'): g.click(*map(int,a[2:].split(',')))\n  elif a.startswith('p:'): g.screenshot(a[2:])\n  else: g.hotkey(*a.split('+'))\n");
+          const K=(...a)=>sh('python keys.py '+a.map(x=>'"'+x+'"').join(' ')),zz=ms=>new Promise(r=>setTimeout(r,ms));
+          const ls=d=>fs.readdirSync(d).join(' | ');
+          const G=H(N).replace('</title>',': галерея</title>');
+          const nav3='    <p><a href="index.html">Головна</a> | <a href="gallery.html">Галерея</a> | <a href="about.html">Про нас</a></p>\n';
+          const lg='    <p><img src="images/logo.svg" width="64" height="64" alt=""></p>\n';
+          const fig=(f,a,c,z)=>'\n    <figure>\n        <img src="images/'+f+'" width="320" height="240"'+(z?' loading="lazy"':'')+'\n             alt="'+a+'">\n        <figcaption>'+c+'</figcaption>\n    </figure>\n';
+          const g0='    <h1>'+N+': галерея</h1>\n',g1=fig('espresso.png','Маленька чашка темної кави на білому блюдці','Еспресо: чорна кава, 45 ₴'),g2=fig('cappuccino.png','Чашка кави з колом білої пінки посередині','Капучино: з молоком, 55 ₴',1)+fig('latte.png','Велика чашка кави із серцем із молочної пінки','Лате: велика чашка, 65 ₴',1);
+          const vid='\n    <h2>Відео про нас</h2>\n    <video controls preload="metadata" width="480" height="270"\n           poster="media/poster.png">\n        <source src="media/promo.mp4" type="video/mp4">\n        <p><a href="media/promo.mp4">Завантажити відео</a></p>\n    </video>\n';
+          let MAP='<iframe title="Мапа: де нас знайти" width="425" height="350" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=34.4537%2C49.5483%2C34.6537%2C49.6283&amp;layer=mapnik" style="border: 1px solid black"></iframe>';
+          const mp=()=>'\n    <h2>Мапа</h2>\n    '+MAP+'\n';
+          const T={logo:H(N)+nav+lg+h+ul+ol+E,g1:G+g0+g1+E,g2:G+g0+g1+g2+E,gn:G+nav3+g0+g1+g2+E,ix:H(N)+nav3+lg+h+ul+ol+E,vid:H(N)+nav3+lg+h+ul+ol+vid+E,abn:H(A)+nav3+ah+dl+ct+E};
+                    const L2=path.join(root,'lab-02'),ct1=T.abn.indexOf('\n    <h2>Контакти'),ab2=T.abn.slice(0,ct1)+mp()+T.abn.slice(ct1);
+          fs.cpSync(L1,L2,{recursive:true});fs.cpSync(mat,L2,{recursive:true});wr(L2+'/index.html',T.vid);wr(L2+'/gallery.html',T.gn);wr(L2+'/about.html',ab2);
+          fs.appendFileSync(root+'/README.md','- ЛР 2. Зображення, відео та мапа: [код](lab-02), [сайт](https://olena-dev.github.io/web-labs/lab-02/)\n\nЗображення й відео: матеріали викладача, значки Tabler Icons (ліцензія MIT). Мапа: OpenStreetMap.\n');
+          sh('git add .',{cwd:root});sh('git commit -m "ЛР 2: зображення, відео, мапа"',{cwd:root});
+          const HD='<header><nav><ul><li><a href="index.html">Головна</a></li><li><a href="gallery.html">Галерея</a></li><li><a href="about.html">Про нас</a></li></ul></nav>'+lg+'</header>';
+          const FT='<footer><p>'+N+', вул. Кавова, 5, м. Прикладне</p><p><a href="about.html#hours">Години роботи</a></p></footer>';
+          const vs=vid,sc=(x,i)=>'<section'+(i?' id="'+i+'"':'')+'>'+x+'</section>',MN=x=>'<main>'+x+'</main>';
+          const rowT=(a,b,d)=>'<tr><th scope="row">'+a+'</th><td>'+b+'</td><td>'+d+'</td></tr>',TB='<tbody>'+rowT('Еспресо',45,60)+rowT('Капучино',55,70)+rowT('Лате',65,80)+'</tbody>',thc=x=>'<th scope="col">'+x+'</th>';
+          const tab=x=>sc('<h2>Ціни</h2><table><caption>Ціна напою, ₴</caption>'+x+'</table>');
+          const t1=tab('<thead><tr>'+thc('Напій')+thc('Малий')+thc('Великий')+'</tr></thead>'+TB),t2=tab('<thead><tr><th scope="col" rowspan="2">Напій</th><th scope="colgroup" colspan="2">Розмір</th></tr><tr>'+thc('Малий')+thc('Великий')+'</tr></thead>'+TB+'<tfoot><tr><td colspan="3">Вівсяне молоко: +10 ₴</td></tr></tfoot>');
+          const ap=dl.split('\n\n'),idx=(x,f)=>H(N)+HD+MN(h+sc(ul)+x+sc(ol)+sc(vs))+f+E;
+          const R={h:H(N)+HD+h+ul+ol+vs+E,m:idx('',''),f:idx('',FT),t1:idx(t1,FT),t2:idx(t2,FT),g:G+HD+MN(g0+g1+g2)+FT+E,a:H(A)+HD+MN(ah+sc(ap[0],'hours')+sc(ap[1])+sc(mp())+sc(ct))+FT+E};
+          const LI='<li><a href="order.html">Замовлення</a></li>',ad=s=>s.replace('Галерея</a></li>','Галерея</a></li>'+LI);
+          const PG=(w,h1,b)=>H(N).replace('</title>',': '+w+'</title>')+ad(HD)+MN('<h1>'+h1+'</h1>'+b)+FT+E;
+          const fld=(i,t,x)=>'<p><label for="'+i+'">'+t+'</label> '+x+'</p>',opt=(v,t)=>'<option value="'+v+'">'+t+'</option>',rad=(v,t,c)=>'<label><input type="radio" name="option" value="'+v+'"'+c+'> '+t+'</label>';
+          const OR=n=>{const r=x=>n>6?x:'';let b='<p>Заповніть форму. Поля з позначкою «обов’язково» пропускати не можна.</p>';if(n>2){b+='<form action="done.html" method="get">'+fld('name','Ім’я (обов’язково)','<input type="text" id="name" name="name"'+r(' required minlength="2"')+'>');if(n>4)b+=fld('phone','Телефон, +380 і 9 цифр (обов’язково)','<input type="tel" id="phone" name="phone"'+r(' required pattern="\\+380( ?[0-9]){9}"')+'>')+fld('item','Напій (обов’язково)','<select name="item" id="item"'+r(' required')+'>'+opt('','Не вибрано')+opt('espresso','Еспресо')+opt('cappuccino','Капучино')+opt('latte','Лате')+'</select>');if(n>5)b+='<fieldset><legend>Розмір</legend>'+rad('small','Малий',' checked')+rad('large','Великий','')+'</fieldset>'+fld('qty','Кількість чашок','<input type="number" id="qty" name="qty" value="1"'+r(' min="1" max="10"')+'>')+'<p><label><input type="checkbox" name="extra" value="oat"> Вівсяне молоко, +10 ₴</label></p>'+fld('comment','Коментар','<textarea name="comment" id="comment" rows="3"></textarea>');b+='<button type="submit">Замовити</button></form>'}return PG('замовлення',N+': замовлення',b)};
+          const D={i:ad(R.t2),g:ad(R.g),a:ad(R.a),s2:OR(2),s3:OR(3),s5:OR(5),s6:OR(6),s7:OR(7),done:PG('дякуємо','Дякуємо за замовлення!','<p>Це навчальний сайт, тому замовлення нікуди не надіслано.</p><p><a href="order.html">Замовити ще раз</a></p>')};
+          const L3=path.join(root,'lab-03');fs.cpSync(L2,L3,{recursive:true});wr(L3+'/index.html',R.t2);wr(L3+'/gallery.html',R.g);wr(L3+'/about.html',R.a);
+          wr(root+'/README.md',fs.readFileSync(root+'/README.md','utf8').replace('lab-02/)\n','lab-02/)\n- ЛР 3. Семантична структура й таблиця: [код](lab-03), [сайт](https://olena-dev.github.io/web-labs/lab-03/)\n'));
+          sh('git add .',{cwd:root});sh('git commit -m "ЛР 3: семантика й таблиця"',{cwd:root});
+          const L4=path.join(root,'lab-04');fs.cpSync(L3,L4,{recursive:true});wr(L4+'/index.html',D.i);wr(L4+'/gallery.html',D.g);wr(L4+'/about.html',D.a);wr(L4+'/order.html',D.s7);wr(L4+'/done.html',D.done);
+          wr(root+'/README.md',fs.readFileSync(root+'/README.md','utf8').replace('lab-03/)\n','lab-03/)\n- ЛР 4. Форма замовлення: [код](lab-04), [сайт](https://olena-dev.github.io/web-labs/lab-04/)\n'));
+          sh('git add .',{cwd:root});sh('git commit -m "ЛР 4: форма замовлення"',{cwd:root});fs.cpSync(L4,proj,{recursive:true});
+          const LK='<link rel="stylesheet" href="css/style.css">',lk=s=>s.replace('</title>','</title>\n'+LK),cu=(s,f)=>s.replace('<a href="'+f+'"','<a class="current" href="'+f+'"');
+          const P1={'index.html':lk(D.i),'gallery.html':lk(D.g),'order.html':lk(D.s7),'about.html':lk(D.a),'done.html':lk(D.done)};
+          const P2={};for(const [f,s] of Object.entries(P1))P2[f]=cu(s,f==='done.html'?'-':f).replace('<td colspan="3">','<td colspan="3" class="note">').replace('<p>Заповніть','<p class="note">Заповніть').replace('<p>Це навч','<p class="note">Це навч');
+          const vr=x=>'var(--color-'+x+')',ru=(s,d)=>s+' {\n    '+d.join(';\n    ')+';\n}\n';
+          const RT=ru(':root',['--color-bg: #FBF7F2','--color-text: #2B211C','--color-accent: #6B4127','--color-dark: #4A2A1B','--color-light: #EFE6DC','--color-muted: #6F5B4E']);
+          const C4=[['h1, h2',['color: '+vr('accent')]],['header, footer',['background: '+vr('light')]],['a',['color: '+vr('accent')]]];
+          const C5=[['.current',['color: '+vr('dark'),'font-weight: bold']],['.note',['color: '+vr('muted'),'font-style: italic']]];
+          const C6=[['a:hover',['background: '+vr('accent'),'color: white']],['tbody tr:nth-child(even)',['background: '+vr('light')]],['button',['background: '+vr('accent'),'color: white','font: inherit']],['button:hover',['background: '+vr('dark')]],['input:user-invalid, select:user-invalid',['border: 2px solid '+vr('error')]]];
+          const B2=ru('body',['background: #FBF7F2','color: #2B211C']),bd=x=>ru('body',['background: '+vr('bg'),'color: '+vr('text'),...x]),jn=a=>a.map(x=>ru(...x)).join('\n');
+          const FF=['font-family: Arial, sans-serif'],RE=RT.replace('\n}','\n    --color-error: #B3261E;\n}');
+          const S3=RT+'\n'+bd([]),S4=RT+'\n'+bd(FF)+'\n'+jn(C4),S5=S4+'\n'+jn(C5),S6=RE+'\n'+bd(FF)+'\n'+jn([...C4,...C5,...C6]);
+          const L5=path.join(root,'lab-05');fs.cpSync(L4,L5,{recursive:true});for(const [f,s] of Object.entries(P2))wr(L5+'/'+f,s);wr(L5+'/css/style.css',S6);
+          wr(root+'/README.md',fs.readFileSync(root+'/README.md','utf8').replace('lab-04/)\n','lab-04/)\n- ЛР 5. Перші стилі: [код](lab-05), [сайт](https://olena-dev.github.io/web-labs/lab-05/)\n'));
+          sh('git add .',{cwd:root});sh('git commit -m "ЛР 5: перші стилі"',{cwd:root});fs.rmSync(proj,{recursive:true,force:true});fs.cpSync(L5,proj,{recursive:true});
+          const VL=['--page: 800px;','--space: 16px;','--radius: 12px;'],BD=['max-width: var(--page)','margin: 0 auto','padding: var(--space)','line-height: 1.5'],BT=['padding: 10px 20px','border: 0','border-radius: var(--radius)'],RR='border-radius: var(--radius)',BM='border: 1px solid var(--color-muted)';
+          const N2=[['*',['box-sizing: border-box']]],N3=[['header',['background: linear-gradient(to right, var(--color-light), white)']],['h1',['font-size: 2rem','line-height: 1.2','margin: 24px 0 8px']],['h2',['font-size: 1.5rem','margin: 0 0 8px']],['p',['max-width: 65ch']]];
+          const N4=[['section, figure, form',['background: white','border: 1px solid var(--color-light)',RR,'padding: var(--space)','margin: 0 0 24px','box-shadow: 0 2px 8px rgb(0 0 0 / 10%)']],['figure img',[RR]]];
+          const N6=[['nav ul',['list-style: none','margin: 0','padding: 0']],['nav li',['display: inline-block']],['nav a',['display: block','padding: 8px 12px',RR,'text-decoration: none']]];
+          const N7=[['table',['border-collapse: collapse']],['th, td',['padding: 8px 12px',BM]],['input, select, textarea',['padding: 8px',BM,'border-radius: 4px','font: inherit']],['textarea',['width: 100%']]];
+          const N8=[[':focus-visible',['outline: 3px solid var(--color-accent)','outline-offset: 2px']]];
+          const aa=(s,a,l)=>{if(!s.includes(a))throw Error('aa '+a);return s.replace(a,a+l.map(x=>'\n    '+x.replace(/;$/,'')+';').join(''))};
+          const Q2=aa(aa(aa(S6,'--color-error: #B3261E;',VL),'font-family: Arial, sans-serif;',BD),'header, footer {\n    background: var(--color-light);',['padding: var(--space)'])+'\n'+jn(N2),Q3=Q2+'\n'+jn(N3),Q4=Q3+'\n'+jn(N4),Q6=Q4+'\n'+jn(N6),Q7=aa(Q6,'font: inherit;',BT)+'\n'+jn(N7),Q8=Q7+'\n'+jn(N8);
+          const L6=path.join(root,'lab-06');fs.rmSync(L6,{recursive:true,force:true});fs.cpSync(L5,L6,{recursive:true});wr(L6+'/css/style.css',Q8);
+          wr(root+'/README.md',fs.readFileSync(root+'/README.md','utf8').replace('lab-05/)\n','lab-05/)\n- ЛР 6. Відступи, шрифти, фон, рамки: [код](lab-06), [сайт](https://olena-dev.github.io/web-labs/lab-06/)\n'));
+          sh('git add .',{cwd:root});sh('git commit -m "ЛР 6: відступи й рамки"',{cwd:root});fs.cpSync(L6,proj,{recursive:true});
+          const GP='gap: var(--gap)',FX='display: flex',M0='margin: 0',M24='margin: 0 0 24px',WF=['width: 100%','height: auto'];
+          const Z3=Q8.replace('--page: 800px','--page: 1000px').replace('--radius: 12px;','--radius: 12px;\n    --gap: 24px;');
+          const Y5=[['header, footer',[FX,'justify-content: space-between','align-items: center']],['header p, footer p',[M0]]],Z5=Z3+'\n'+jn(Y5);
+          const NA=['display: flex;','gap: 8px;'],Z6=aa(Z5.replace('nav li {\n    display: inline-block;\n}\n',''),'nav ul {\n    list-style: none;\n    margin: 0;\n    padding: 0;',NA);
+          const Y8=[['.cards',['list-style: none',M0,'padding: 0',FX,GP]],['.cards li',['flex: 1','padding: var(--space)','background: var(--color-bg)',RR]],['.cards img',[...WF,RR]]],Z8=Z6+'\n'+jn(Y8);
+          const CA=['display: flex;','flex-direction: column;','gap: 8px;'],Y9=[['.cards h3, .cards p',[M0]],['.cards .price',['margin-top: auto','color: var(--color-accent)','font-weight: bold']]];
+          const LB='background: var(--color-bg);\n    border-radius: var(--radius);',Z9=aa(Z8,LB,CA)+'\n'+jn(Y9);
+          const Y10=[['.two',['display: grid','grid-template-columns: 3fr 2fr',GP,M24]],['.two section',[M0]]],Z10=Z9+'\n'+jn(Y10);
+          const Y11=[['.gallery',['display: grid','grid-template-columns: 2fr 1fr',GP,M24]],['.gallery figure',[M0]],['.gallery img',WF]],Z11=Z10+'\n'+jn(Y11);
+          const FA=['flex: 1;','min-height: 0;','object-fit: cover;'],Y12=[['.big',['grid-row: span 2']]],Z12=aa(aa(Z11,'.gallery figure {\n    margin: 0;',CA),'.gallery img {\n    width: 100%;\n    height: auto;',FA)+'\n'+jn(Y12);
+          const lgx=lg.trim(),lo=s=>s.replace(lgx,'').replace('<nav>',lgx+'<nav>'),V3={};for(const [f,s] of Object.entries(P2))V3[f]=lo(s);
+          const CD=[['espresso.png','Маленька чашка темної кави на білому блюдці','Еспресо','чорна кава','45 ₴'],['cappuccino.png','Чашка кави з колом білої пінки посередині','Капучино','з молоком','55 ₴'],['latte.png','Велика чашка кави із серцем із молочної пінки','Лате','велика чашка','65 ₴']];
+          const CU='<ul class="cards">'+CD.map(c=>'<li><img src="images/'+c[0]+'" alt="'+c[1]+'" width="800" height="600"><h3>'+c[2]+'</h3><p>'+c[3]+'</p><p class="price">'+c[4]+'</p></li>').join('')+'</ul>';
+          const X7=V3['index.html'].replace(/(<h2>Меню<\/h2>\s*)<ul>[\s\S]*?<\/ul>/,(m,a)=>a+CU),wd=(s,a,b,c)=>{const i=s.indexOf(a),j=s.indexOf(b,i)+b.length;if(i<0||j<i)throw Error('wd '+a);return s.slice(0,i)+'<div class="'+c+'">'+s.slice(i,j)+'</div>'+s.slice(j)};
+          const X10=wd(X7,X7.match(/<section>\s*<h2>Ціни/)[0],'</ol></section>'.replace('</ol>',X7.includes('</ol></section>')?'</ol>':'</ol>\n'),'two');
+          const g3=V3['gallery.html'],X11=wd(g3,'<figure>','</figure>\n</main>'.slice(0,9),'gallery'),i11=g3.indexOf('<figure>'),j11=g3.lastIndexOf('</figure>')+9,XG=g3.slice(0,i11)+'<div class="gallery">'+g3.slice(i11,j11)+'</div>'+g3.slice(j11),XB=XG.replace('<figure>','<figure class="big">');
+          const a3=V3['about.html'],XA=wd(a3,'<section id="hours">',a3.slice(a3.indexOf('<h2>Адреса'),a3.indexOf('</section>',a3.indexOf('<h2>Адреса'))+10),'two');
+          const L7=path.join(root,'lab-07-08');fs.rmSync(L7,{recursive:true,force:true});fs.cpSync(L6,L7,{recursive:true});for(const f of Object.keys(V3))wr(L7+'/'+f,V3[f]);wr(L7+'/index.html',X10);wr(L7+'/gallery.html',XB);wr(L7+'/about.html',XA);wr(L7+'/css/style.css',Z12);
+          wr(root+'/README.md',fs.readFileSync(root+'/README.md','utf8').replace('lab-06/)\n','lab-06/)\n- ЛР 7–8. Сторінка за макетом Figma: [код](lab-07-08), [сайт](https://olena-dev.github.io/web-labs/lab-07-08/)\n'));
+          fs.rmSync(proj,{recursive:true,force:true});sh('git add .',{cwd:root});sh('git commit -m "ЛР 7–8: Flexbox і Grid за макетом"',{cwd:root});fs.cpSync(L7,proj,{recursive:true});
+          const ap9=(s,x)=>s.trimEnd()+'\n\n'+x+'\n',rp9=(s,a,b)=>{if(!s.includes(a))throw Error('rp9 '+a);return s.replace(a,()=>b)},G9={2:Z12};G9[3]=ap9(ap9(Z12,'img, video, iframe {\n    max-width: 100%;\n}'),'img, video {\n    height: auto;\n}');G9[4]=rp9(rp9(G9[3],'align-items: center;','align-items: center;\n    flex-wrap: wrap;\n    gap: 8px;'),'gap: 8px;','gap: 8px;\n    flex-wrap: wrap;');G9[5]=ap9(rp9(G9[4],'gap: var(--gap);\n}\n\n.cards li','gap: var(--gap);\n    flex-direction: column;\n}\n\n.cards li'),'@media (width >= 40em) {\n    .cards {\n        flex-direction: row;\n    }\n}');G9[6]=rp9(rp9(rp9(G9[5],'    grid-template-columns: 2fr 1fr;\n',''),'.big {\n    grid-row: span 2;\n}\n',''),'        flex-direction: row;\n    }\n','        flex-direction: row;\n    }\n\n    .gallery {\n        grid-template-columns: 2fr 1fr;\n    }\n\n    .big {\n        grid-row: span 2;\n    }\n');G9[7]=ap9(rp9(G9[6],'    grid-template-columns: 3fr 2fr;\n',''),'@media (width >= 64em) {\n    .two {\n        grid-template-columns: 3fr 2fr;\n    }\n}');G9[8]=ap9(G9[7],'@media (pointer: coarse) {\n    nav a, select {\n        min-height: 44px;\n    }\n}');G9[9]=rp9(G9[8],'.two section {\n    margin: 0;','.two section {\n    margin: 0;\n    min-width: 0;\n    overflow-x: auto;');
+          const L9=path.join(root,'lab-09');fs.rmSync(L9,{recursive:true,force:true});fs.cpSync(L7,L9,{recursive:true});wr(L9+'/css/style.css',G9[9]);
+          wr(root+'/README.md',fs.readFileSync(root+'/README.md','utf8').replace('lab-07-08/)\n','lab-07-08/)\n- ЛР 9. Сторінка для телефона й комп’ютера: [код](lab-09), [сайт](https://olena-dev.github.io/web-labs/lab-09/)\n'));
+          fs.rmSync(proj,{recursive:true,force:true});sh('git add .',{cwd:root});sh('git commit -m "ЛР 9: сторінка для телефона"',{cwd:root});fs.cpSync(L9,proj,{recursive:true});
+          const DD={"3": [[264, 264, ["a, button {", "    transition-property: background-color, color;", "    transition-duration: var(--fast);", "    transition-timing-function: ease-out;", "}", ""]], [12, 12, ["    --fast: 150ms;", "    --slow: 400ms;"]]], "4": [[272, 272, ["button:active {", "    scale: 0.96;", "}", ""]], [267, 268, ["    transition-property: background-color, color, scale;"]]], "5": [[276, 276, [".cards a::after {", "    content: \"\";", "    position: absolute;", "    inset: 0;", "}", "", "@media (hover: hover) {", "    .cards li:hover {", "        box-shadow: 0 8px 24px rgb(0 0 0 / 20%);", "    }", "}", ""]], [181, 181, ["    position: relative;", "    transition: box-shadow var(--fast) ease-out;"]]], "6": [[288, 288, ["", "    .cards li:hover img {", "        scale: 1.05;", "    }"]], [189, 189, ["    transition: scale var(--fast) ease-out;"]]], "7": [[295, 295, ["@keyframes card-in {", "    from {", "        opacity: 0;", "        translate: 0 12px;", "    }", "}", "", ".cards li:nth-child(2) {", "    animation-delay: 150ms;", "}", "", ".cards li:nth-child(3) {", "    animation-delay: 300ms;", "}", ""]], [183, 183, ["    animation: card-in var(--slow) ease-out backwards;"]]], "9": [[311, 311, ["@media (prefers-reduced-motion: reduce) {", "    .cards li {", "        animation: none;", "    }", "", "    .cards li:hover img, button:active {", "        scale: none;", "    }", "}", ""]]]},G10={2:G9[9].trimEnd()+'\n'};let g0_=2;for(const n of [3,4,5,6,7,9]){const a=G10[g0_].split('\n');for(const [i,j,b] of DD[n])a.splice(i,j-i,...b);G10[n]=a.join('\n');g0_=n}
+          const IXL=X10.replace(/<h3>(.*?)<\/h3>/g,'<h3><a href="order.html">$1</a></h3>');
+          const app=await _electron.launch({executablePath:code,args:['--user-data-dir='+ud,'--extensions-dir='+path.resolve('ext'),'--skip-welcome','--skip-release-notes','--force-device-scale-factor=2',root]});
+          const p=await app.firstWindow();
+          await app.evaluate(({BrowserWindow})=>{BrowserWindow.getAllWindows()[0].setBounds({x:0,y:0,width:1000,height:660})});
+          await sleep(9000);
+          const shot=async n=>{try{await p.addStyleTag({content:'.notifications-toasts{display:none!important}'})}catch{};await sleep(600);await p.screenshot({path:`${out}/${n}.png`});log('shot '+n)};
+          const step=async(n,f)=>{try{await f();log('ok '+n)}catch(e){log('ERR '+n+' '+e.message.slice(0,500));await p.screenshot({path:`${out}/err_${n}.png`}).catch(()=>{});await p.keyboard.press('Escape')}};
+          const boxes={};const box=async(n,l)=>{boxes[n]=await l.boundingBox();fs.writeFileSync(out+'/boxes.json',JSON.stringify(boxes))};
+          const pick=async t=>{await p.keyboard.press('Control+P');await sleep(700);await p.keyboard.type(t);await sleep(1200);await p.keyboard.press('Enter');await sleep(1500)};
+          let cur=path.join(proj,'index.html');
+          const newFile=async(name,pre)=>{await p.keyboard.press('Control+Shift+E');await sleep(800);
+            await p.locator('.explorer-folders-view').first().hover();await sleep(500);
+            const b=p.locator('.pane-header .codicon-new-file').first();await box(pre+'_newfile',b);await shot(pre+'_new');
+            await b.click();await sleep(900);await p.keyboard.type(name);await sleep(500);await shot(pre+'_name');await p.keyboard.press('Enter');await sleep(2500)};
+          const setText=async t=>{fs.writeFileSync(cur,t);await sleep(2500)};
+          const grab=n=>{try{execSync('python grab.py "'+out+'\\'+n+'.png"')}catch(e){log('grab '+e.message)}};
+          const row=async(s,i=0)=>{await p.keyboard.press('Control+Shift+E');await sleep(500);await p.locator('.explorer-folders-view .monaco-list-row',{hasText:s}).nth(i).click();await sleep(1200)};
+          const web=async(n,u,w=900,hh=640,ms=7000,sc=1.25)=>{spawn(CH,['--no-first-run','--hide-crash-restore-bubble','--no-default-browser-check','--disable-sync','--disable-features=Translate','--lang=uk','--user-data-dir='+path.resolve('cr'),'--force-device-scale-factor='+sc,'--window-position=0,0','--window-size='+w+','+hh,u],{detached:true,stdio:'ignore'});await sleep(ms);grab(n);try{execSync('taskkill /F /IM chrome.exe /T',{stdio:'ignore'})}catch{};await sleep(1500)};
+          const U='http://127.0.0.1:5500/lab-10/';
+          const ty=async s=>{for(const x of s.match(/<\/\w+>|>|[^<>]+|</g)||[]){if(x.startsWith('</')){for(let i=0;i<x.length;i++)await p.keyboard.press('ArrowRight')}else{await p.keyboard.type(x,{delay:45});if(x==='>')await sleep(900)}}await sleep(300)};const k=async(x,n=1)=>{for(let i=0;i<n;i++){await p.keyboard.press(x);await sleep(60)}};
+          const save=async()=>{await k('Control+S');await sleep(900);return fs.readFileSync(cur,'utf8').replace(/\r/g,'')};
+          const go=async(l,col=1)=>{await k('Escape');await k('Control+G');await sleep(400);await p.keyboard.type(l+':'+col);await k('Enter');await sleep(400)};
+          const norm=s=>s.replace(/\s+/g,' ').replace(/> </g,'><').trim();
+          const cmp=async(n,want)=>{const g=await save();const ok=norm(g)===norm(want);log((ok?'SAME ':'DIFF ')+n);if(!ok)log('--- got\n'+g+'\n--- end');await shot('t_'+n)};
+          const at=(g,s,from=0)=>{const i=g.indexOf(s,from);const h=g.slice(0,i).split('\n');return [h.length,h.at(-1).length+1]};
+          const swap=async(oldS,newS,nth=0)=>{const g=await save();let i=-1;for(let j=0;j<=nth;j++)i=g.indexOf(oldS,i+1);const [l,cc]=at(g,oldS,i);await go(l,cc);await k('Shift+ArrowRight',oldS.length);await ty(newS);await k('Escape')};
+                    const ln=n=>p.locator('.margin-view-overlays .line-numbers').filter({hasText:new RegExp('^'+n+'$')}).first();
+          const vis=async n=>{for(let i=0;i<60;i++){const l=ln(n);if(await l.count()){const b=await l.boundingBox();if(b&&b.y>190&&b.y<600)return l;await p.mouse.move(700,400);await p.mouse.wheel(0,b&&b.y<=190?-80:80)}else{await p.mouse.move(700,400);await p.mouse.wheel(0,100)}await sleep(150)}throw Error('line '+n)};
+          const sel=async(a,b)=>{await go(a);await (await vis(a)).click();await sleep(300);if(b>a)await (await vis(b)).click({modifiers:['Shift']});await sleep(300)};
+          const raw=async s=>{await p.keyboard.type(s,{delay:70});await sleep(1300)};
+          const em=async(s,n)=>{await raw(s);const w=p.locator('.suggest-widget.visible');log('EMMET '+s+' :: '+(await w.count()?(await w.innerText()).replace(/\s+/g,' ').slice(0,120):'no list'));if(n)await shot(n);await k('Tab');await sleep(700)};
+          const fill=async a=>{for(const [i,x] of a.entries()){await p.keyboard.type(x,{delay:60});await sleep(900);const w=p.locator('.suggest-widget.visible');if(await w.count()){log('LIST at '+x+' :: '+(await w.innerText()).replace(/\s+/g,' ').slice(0,80));await k('Escape')}if(i<a.length-1)if(x!==a.at(-1)||a.indexOf(x)!==a.length-1)await k('Tab');await sleep(250)}};
+          const wrap=async(a,b,ab,n)=>{await sel(a,b);if(n)await shot(n+'_sel');await k('F1');await sleep(900);await p.keyboard.type('Wrap with',{delay:50});await sleep(1300);if(n)await shot(n+'_cmd');await k('Enter');await sleep(1200);await p.keyboard.type(ab,{delay:60});await sleep(900);if(n)await shot(n+'_abbr');await k('Enter');await sleep(1000)};
+          const L=(g,s,f=0)=>at(g,s,f)[0],end=(g,h2,tag)=>{const i=g.indexOf(h2);if(i<0)throw Error('no '+h2);return [L(g,h2),L(g,tag,i)]};
+          const fix=async(n,w)=>{if(norm(await save())!==norm(w)){log('FIX '+n);await setText(w);await k('Shift+Alt+F');await sleep(1200);await save()}};
+          const opn=async f=>{await pick('lab-10/'+f);cur=proj+'/'+f};
+          const rows=async()=>log('TREE '+(await p.locator('.explorer-folders-view .monaco-list-row').allInnerTexts()).join(' | '));
+          const dup=async(a,b,n)=>{await k('Control+Shift+E');await sleep(500);await p.locator('.explorer-folders-view .monaco-list-row',{hasText:new RegExp('^'+a.replace('.','\\.')+'$')}).first().click();await sleep(1200);await k('Control+C');await sleep(500);await k('Control+V');await sleep(2500);await rows();if(n)await shot(n+'_copy');await k('F2');await sleep(900);await k('Control+A');await p.keyboard.type(b,{delay:60});await sleep(500);if(n)await shot(n+'_ren');await k('Enter');await sleep(2000);await rows();await opn(b)};
+          const nl=async s=>{const g=await save();const i=typeof s==='number'?s:L(g,s);await go(i);await k('End',2);await k('Enter');await sleep(200)};
+          const after=async(s,n=0)=>{const g=await save();let i=-1;for(let j=0;j<=n;j++)i=g.indexOf(s,i+1);if(i<0)throw Error('no '+s);const [l,c]=at(g,s,i);await go(l,c+s.length)};
+          const clip=t=>app.evaluate(({clipboard},t)=>clipboard.writeText(t),t);const slow=async s=>{for(const c of s){await p.keyboard.type(c);await sleep(c==='='||c==='>'?1200:170)}await sleep(400)};const val=async(a,x)=>{await slow(a+'=');await slow(x);await k('Escape');await k('ArrowRight')};
+          const F_NAME='p>label[for=name]+{ }+input#name[type=text name=name]';
+          const W=async(n,u,f,w=1000,h=1000,sc=1.25)=>{const b=await chromium.launch({executablePath:CH,headless:false,ignoreDefaultArgs:['--enable-automation'],args:['--lang=uk','--disable-features=Translate','--no-default-browser-check','--no-first-run','--window-position=0,0','--window-size='+w+','+h,'--force-device-scale-factor='+sc]});try{const c=await b.newContext({viewport:null,locale:'uk-UA'});const q=await c.newPage();await q.goto(U+u);await sleep(1500);await f(q);await sleep(1500);grab(n);log('WEB '+n+' '+decodeURIComponent(q.url()))}finally{await b.close();await sleep(800)}};
+          const cssr=async(s,d)=>{await slow(s+' {');await k('Enter');await sleep(300);for(const [i,x] of d.entries()){await slow(x+';');const w=p.locator('.suggest-widget.visible');if(await w.count())log('LIST after '+x+' :: '+(await w.innerText()).replace(/\s+/g,' ').slice(0,80));if(i<d.length-1)await k('Enter')}await sleep(300)};
+          const addr=async a=>{for(const x of a){await k('Control+End');await k('Enter',2);await cssr(...x)}};
+          const CSS='css/style.css';
+          await step('live',async()=>{await p.locator('.statusbar-item',{hasText:'Go Live'}).first().click();await sleep(6000);try{execSync('taskkill /F /IM msedge.exe /T',{stdio:'ignore'})}catch{}});
+          const add=async(a,ls)=>{await nl(a);for(const [i,x] of ls.entries()){await slow(x.replace(/;$/,'')+';');await k('Escape');if(i<ls.length-1)await k('Enter')}};
+          const dl0=async(a,b)=>{await sel(a,b);await k('Delete');await sleep(400)},repl=async(a,t)=>{const g=await save();await go(L(g,a));await k('End');await k('Shift+Home');await slow(t);await k('Escape')};
+          const inr=async(r,a,ls)=>{const g=await save(),i=g.lastIndexOf('\n'+r+' {');if(i<0)throw Error('inr '+r);await go(L(g,a,i));await k('End');await k('Enter');for(const [j,x] of ls.entries()){await slow(x.replace(/;$/,'')+';');await k('Escape');if(j<ls.length-1)await k('Enter')}};
+          const css=async()=>{await opn(CSS)},IX=['index.html','gallery.html','order.html','about.html','done.html'];
+          const dev=async(u,a)=>{fs.rmSync('cr',{recursive:true,force:true});spawn(CH,['--no-first-run','--hide-crash-restore-bubble','--no-default-browser-check','--disable-sync','--disable-features=Translate','--lang=uk','--user-data-dir='+path.resolve('cr'),'--window-position=0,0','--window-size=1400,800',U+u],{detached:true,stdio:'ignore'});await sleep(7000);K(...a.map(x=>x.startsWith('P:')?'p:'+out+'\\'+x.slice(2)+'.png':x));try{execSync('taskkill /F /IM chrome.exe /T',{stdio:'ignore'})}catch{};await sleep(1500)};
+          const M=async(n,u,w,h,full=false)=>{const b=await chromium.launch({executablePath:CH});try{const c=await b.newContext(w<600?{viewport:{width:w,height:h},isMobile:true,hasTouch:true,deviceScaleFactor:2}:{viewport:{width:w,height:h}});const q=await c.newPage();await q.goto(U+u);await sleep(1200);if(full)await q.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=300){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)});await q.screenshot({path:out+'/'+n+'.png',fullPage:full});log('M '+n+' '+await q.evaluate(()=>document.documentElement.scrollWidth+'/'+innerWidth+' touch '+matchMedia('(pointer: coarse)').matches))}finally{await b.close()}};
+          const med=async(w,s,d)=>{await slow('@media (width >= '+w+') {');await k('Enter');await blk(s,d)};
+          const blk=async(s,d)=>{await slow(s+' {');await k('Enter');for(const [i,x] of d.entries()){await slow(x+';');await k('Escape');if(i<d.length-1)await k('Enter')}};
+          const eof=async()=>{await k('Escape');await k('Control+End');await k('Enter',2)};
+          const chk=async n=>{await cmp(n,G9[n]);await fix(n,G9[n])};
+          wr(proj+'/css/style.css',G10[9]);wr(proj+'/index.html',IXL);
+          fs.writeFileSync('keys.py',fs.readFileSync('keys.py','utf8').replace("  else:","  elif a.startswith('d:'):\n    q=list(map(int,a[2:].split(',')));g.moveTo(q[0],q[1]);g.mouseDown();g.moveTo(q[2],q[3],duration=.6);g.mouseUp()\n  else:"));
+          await step('h',()=>dev('order.html',['ctrl+shift+c','s:6','c:1366,107','s:1','esc','c:600,450','end','s:1','ctrl+shift+c','s:1','m:95,654','s:1','m:96,655','s:1','c:96,655','s:2','c:1235,503','s:2','c:1125,587','s:2','P:h1','c:1125,587','s:1','c:850,623','s:2','P:h2']));
+          await step('v',()=>dev('index.html',['s:3','m:400,500','s:1','m:402,503','s:1','m:405,506','s:2','P:v1']));
+          await step('a',()=>dev('index.html',['ctrl+shift+c','s:6','c:1366,107','s:1','esc','ctrl+shift+p','s:1','t:show animations','s:1','enter','s:2','d:1000,597,1000,250','s:1','P:a1','c:102,63','s:4','c:891,325','s:2','P:a2','c:998,287','s:1','c:102,63','s:3','P:a3','s:4','c:891,325','s:2','P:a4','c:955,361','s:3','P:a5']));
+          await step('r',()=>dev('index.html',['ctrl+shift+c','s:6','c:1366,107','s:1','esc','ctrl+shift+p','s:1','t:reduced-motion','s:2','enter','s:2','c:102,63','s:3','c:600,250','s:1','m:400,500','s:1','m:402,503','s:1','m:405,506','s:2','P:r1']));
+          await app.close();
+          EOF
+          npm init -y >/dev/null; npm i playwright-core >/dev/null; pip install -q pillow imageio-ffmpeg pyautogui pyperclip
+          curl -sL -o vs.zip "https://update.code.visualstudio.com/latest/win32-x64-archive/stable"
+          mkdir vsc && (cd vsc && 7z x -y ../vs.zip >/dev/null)
+          export CODE="$(cygpath -w "$PWD/vsc/Code.exe")"
+          export CHROME='C:\Program Files\Google\Chrome\Application\chrome.exe'
+          powershell -c "Set-DisplayResolution -Width 1600 -Height 900 -Force" || true
+          ./vsc/bin/code --extensions-dir "$(cygpath -w "$PWD/ext")" --user-data-dir "$(cygpath -w "$PWD/ud")" --install-extension ritwickdey.LiveServer 2>&1 | tee inst.txt || true
+          git config --global user.name olena-dev
+          git config --global user.email "12345+olena-dev@users.noreply.github.com"
+          git config --global init.defaultBranch main
+          mkdir -p out; ./vsc/bin/code --version > out/ver.txt || true
+          timeout 1100 node win.mjs 2>&1 | tee out/run.txt || true
+          cp inst.txt out/; cd out && git init -q && git add -A && git commit -qm shots
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/results-lab10c
