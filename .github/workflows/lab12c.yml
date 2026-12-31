@@ -241,7 +241,7 @@ jobs:
           await step('e1',()=>{put(['d3','a7','i4']);return dev('index.html',['ctrl+shift+c',...OO,'esc','s:1','end','s:1','home','s:1','ctrl+shift+c','s:1','m:200,600','s:1','m:202,602','s:1','c:202,602','s:2','P:e1a',...Array(5).fill('up'),'s:1','P:e1'])});
           await step('c3',()=>{put(['d3','a3','i3']);wr(proj+'/js/data.js',Z.d3.replace('export const','const'));return dev('index.html',['ctrl+shift+j',...OO,'P:c3'])});
           await step('c4',()=>{put(['d3','a8','i8','c8','p10','o10']);return dev('order.html',['ctrl+shift+j',...OO,...FL,'P:c4'])});
-          await step('c5',()=>{put(['d14','p12','o14','c12','q14','n14']);return dev('order.html',['ctrl+shift+j',...OO,...FL,'enter','s:3','P:c5a','c:1150,600','s:1','ctrl+shift+p','s:1','t:show application','s:1','enter','s:3','P:c5b','ctrl+shift+j','s:1','c:1150,600','s:1',...TT('localStorage.getItem(\\"order\\")'),'P:c5c'])});
+          await step('c5',()=>{put(['d14','p12','o14','c12','q14','n14']);return dev('order.html',['ctrl+shift+j',...OO,...FL,'enter','s:3','P:c5a','c:1150,600','s:1','ctrl+shift+p','s:1','t:show application','s:1','enter','s:3','c:922,295','s:1','right','s:1','down','s:2','P:c5b','c:1200,190','s:2','P:c5d','ctrl+shift+j','s:1','c:1150,600','s:1',...TT('localStorage.getItem(\\"order\\")'),'P:c5c'])});
           await app.close();
           EOF
           npm init -y >/dev/null; npm i playwright-core >/dev/null; pip install -q pillow imageio-ffmpeg pyautogui pyperclip
