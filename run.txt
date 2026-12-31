@@ -1,0 +1,392 @@
+ok live
+shot 02_name
+shot 02_paste
+JSON
+[
+    {
+        "id": "espresso",
+        "name": "Еспресо",
+        "note": "чорна кава",
+        "alt": "Маленька чашка темної кави на білому блюдці",
+        "small": 45,
+        "large": 60
+    },
+    {
+        "id": "cappuccino",
+        "name": "Капучино",
+        "note": "з молоком",
+        "alt": "Чашка кави з колом білої пінки посередині",
+        "small": 55,
+        "large": 70
+    },
+    {
+        "id": "latte",
+        "name": "Лате",
+        "note": "велика чашка",
+        "alt": "Велика чашка кави із серцем із молочної пінки",
+        "small": 65,
+        "large": 80
+    }
+]
+SAME j3
+shot t_j3
+shot 02_ok
+shot 02_err
+SAME j3
+shot t_j3
+ok 2 json
+shot 04_api
+SAME api
+shot t_api
+SAME a4
+shot t_a4
+ok 4
+ERR 5 line 1
+EMMET p#cards-status[role=status] :: p#cards-status[role=status] Emmet Abbreviation
+shot 06_e1
+EMMET button[type=button]#retry[hidden.] :: button[type=button]#retry[hidden.] Emmet Abbreviation
+shot 06_e2
+shot 06_html
+DIFF i6
+--- got
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/logo.svg">
+    <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+    <header>
+        <p><img src="images/logo.svg" width="64" height="64" alt=""></p>
+        <nav>
+            <ul>
+                <li><a class="current" href="index.html">Головна</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="order.html">Замовлення</a></li>
+                <li><a href="about.html">Про нас</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Кав’ярня</h1>
+        <p class="greeting" id="greeting">Вітаємо!</p>
+        <p class="status" id="status">Години роботи є на сторінці «Про нас».</p>
+        <p>Готуємо каву з щойно змеленого зерна.</p>
+        <p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>
+        <section>
+            <h2>Меню</h2>
+            <p class="choice">Розмір:
+                <button type="button" id="first-option">Малий</button>
+                <button type="button" id="second-option">Великий</button>
+            </p>
+            <p id="cards-status" role="status"></p>
+            <button type="button" id="retry" hidden="hidden">Спробувати ще раз</button>
+            <ul class="cards" id="cards"></ul>
+        </section>
+        <div class="two">
+            <section>
+                <h2>Ціни</h2>
+                <table>
+                    <caption>Ціна напою, ₴</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" rowspan="2">Напій</th>
+                            <th scope="colgroup" colspan="2">Розмір</th>
+                        </tr>
+                        <tr>
+                            <th scope="col">Малий</th>
+                            <th scope="col">Великий</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Еспресо</th>
+                            <td>45</td>
+                            <td>60</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Капучино</th>
+                            <td>55</td>
+                            <td>70</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Лате</th>
+                            <td>65</td>
+                            <td>80</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="note">Вівсяне молоко: +10 ₴</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </section>
+            <section>
+                <h2>Як замовити</h2>
+                <ol>
+                    <li>Виберіть напій у меню.</li>
+                    <li>Скажіть бариста розмір чашки.</li>
+                    <li>Оплатіть і заберіть каву.</li>
+                </ol>
+            </section>
+        </div>
+        <section>
+            <h2>Відео про нас</h2>
+            <video controls preload="metadata" width="480" height="270" poster="media/poster.png">
+                <source src="media/promo.mp4" type="video/mp4">
+                <p><a href="media/promo.mp4">Завантажити відео</a></p>
+            </video>
+        </section>
+    </main>
+    <footer>
+        <p>Кав’ярня, вул. Кавова, 5, м. Прикладне</p>
+        <p><a href="about.html#hours">Години роботи</a></p>
+    </footer>
+</body>
+
+</html>
+--- end
+shot t_i6
+FIX i6
+ok 6
+LAST showCards("small");
+TAIL st.replaceChildren();
+    for (const item of items) {
+        cardList.append(createCard(item, option));
+    }
+    firstButton.setAttribute("aria-pressed", option === "small");
+    secondButton.setAttribute("aria-pressed", option === "large");
+}
+
+firstButton.addEventListener("click", () => showCards("small"));
+secondButton.addEventListener("click", () => showCards("large"));
+
+// Завантажуємо список і повідомляємо, що відбувається
+async function loadCards() {
+    cardStatus.textContent = "Завантажуємо список…";
+    retryButton.hidden = true;
+    try {
+        items = await loadJSON("data/items.json");
+        showCards("small");
+        cardStatus.textContent = "";
+    } catch (error) {
+        console.error(error);
+        cardStatus.textContent = "Не вдалося завантажити список.";
+        retryButton.hidden = false;
+    }
+}
+
+retryButton.addEventListener("click", loadCards);
+loadCards();
+
+shot 06
+ok 6b
+SAME a6
+shot t_a6
+ok 6c
+shot 09_w
+SAME w
+shot t_w
+E "ener(\"click\", loadCards);\nloadCards();\n\n"
+SAME a9
+shot t_a9
+EMMET p#weather-box[hidden.]>span#weather+{ Дані: }+a[href=https://open-meteo.com/]{Open-Meteo} :: p#weather-box[hidden.]>span#weather+{ Дані: }+a[href=https://open-meteo.com/]{Open-Meteo} Emmet Abbreviation
+shot 09_e
+shot 09_html
+DIFF i9
+--- got
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/logo.svg">
+    <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+    <header>
+        <p><img src="images/logo.svg" width="64" height="64" alt=""></p>
+        <nav>
+            <ul>
+                <li><a class="current" href="index.html">Головна</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="order.html">Замовлення</a></li>
+                <li><a href="about.html">Про нас</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Кав’ярня</h1>
+        <p class="greeting" id="greeting">Вітаємо!</p>
+        <p class="status" id="status">Години роботи є на сторінці «Про нас».</p>
+        <p id="weather-box" hidden="hidden"><span id="weather"></span> Дані: <a
+                href="https://open-meteo.com/">Open-Meteo</a></p>
+        <p>Готуємо каву з щойно змеленого зерна.</p>
+        <p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>
+        <section>
+            <h2>Меню</h2>
+            <p class="choice">Розмір:
+                <button type="button" id="first-option">Малий</button>
+                <button type="button" id="second-option">Великий</button>
+            </p>
+            <p id="cards-status" role="status"></p>
+            <button type="button" id="retry" hidden>Спробувати ще раз</button>
+            <ul class="cards" id="cards"></ul>
+        </section>
+        <div class="two">
+            <section>
+                <h2>Ціни</h2>
+                <table>
+                    <caption>Ціна напою, ₴</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" rowspan="2">Напій</th>
+                            <th scope="colgroup" colspan="2">Розмір</th>
+                        </tr>
+                        <tr>
+                            <th scope="col">Малий</th>
+                            <th scope="col">Великий</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Еспресо</th>
+                            <td>45</td>
+                            <td>60</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Капучино</th>
+                            <td>55</td>
+                            <td>70</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Лате</th>
+                            <td>65</td>
+                            <td>80</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="note">Вівсяне молоко: +10 ₴</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </section>
+            <section>
+                <h2>Як замовити</h2>
+                <ol>
+                    <li>Виберіть напій у меню.</li>
+                    <li>Скажіть бариста розмір чашки.</li>
+                    <li>Оплатіть і заберіть каву.</li>
+                </ol>
+            </section>
+        </div>
+        <section>
+            <h2>Відео про нас</h2>
+            <video controls preload="metadata" width="480" height="270" poster="media/poster.png">
+                <source src="media/promo.mp4" type="video/mp4">
+                <p><a href="media/promo.mp4">Завантажити відео</a></p>
+            </video>
+        </section>
+    </main>
+    <footer>
+        <p>Кав’ярня, вул. Кавова, 5, м. Прикладне</p>
+        <p><a href="about.html#hours">Години роботи</a></p>
+    </footer>
+</body>
+
+</html>
+--- end
+shot t_i9
+FIX i9
+ok 9
+README
+# Web-програмування: лабораторні роботи
+
+Варіант: приклад «Кав’ярня»
+
+- ЛР 1. Перша HTML-сторінка: [код](lab-01), [сайт](https://olena-dev.github.io/web-labs/lab-01/)
+- ЛР 2. Зображення, відео та мапа: [код](lab-02), [сайт](https://olena-dev.github.io/web-labs/lab-02/)
+- ЛР 3. Семантична структура й таблиця: [код](lab-03), [сайт](https://olena-dev.github.io/web-labs/lab-03/)
+- ЛР 4. Форма замовлення: [код](lab-04), [сайт](https://olena-dev.github.io/web-labs/lab-04/)
+- ЛР 5. Перші стилі: [код](lab-05), [сайт](https://olena-dev.github.io/web-labs/lab-05/)
+- ЛР 6. Відступи, шрифти, фон, рамки: [код](lab-06), [сайт](https://olena-dev.github.io/web-labs/lab-06/)
+- ЛР 7–8. Сторінка за макетом Figma: [код](lab-07-08), [сайт](https://olena-dev.github.io/web-labs/lab-07-08/)
+- ЛР 9. Сторінка для телефона й комп’ютера: [код](lab-09), [сайт](https://olena-dev.github.io/web-labs/lab-09/)
+- ЛР 10. Наведення, переходи та проста анімація: [код](lab-10), [сайт](https://olena-dev.github.io/web-labs/lab-10/)
+- ЛР 11. Перші скрипти: змінні, умови, функції: [код](lab-11), [сайт](https://olena-dev.github.io/web-labs/lab-11/)
+- ЛР 12–13. Картки з масиву та перевірка форми: [код](lab-12-13), [сайт](https://olena-dev.github.io/web-labs/lab-12-13/)
+- ЛР 14. Дані з файлу JSON і з відкритого сервісу: [код](lab-14), [сайт](https://olena-dev.github.io/web-labs/lab-14/)
+
+Зображення й відео: матеріали викладача, значки Tabler Icons (ліцензія MIT). Мапа: OpenStreetMap.
+
+ok 10 readme
+CON log Live reload enabled.
+CON log Кав’ярня: у будні з 8:00 до 21:00
+CON log Година: 20, день: 4, зачиняємо о 21:00
+REQ http://127.0.0.1:5500/lab-14/data/items.json 200
+REQ https://api.open-meteo.com/v1/forecast?latitude=49.59&longitude=34.55&current=temperature_2m 200
+WX Зараз у Полтаві 1 °C. Зігрійтеся гарячим лате. Дані: Open-Meteo hidden false
+CARDS Еспресо чорна кава 45 ₴ Капучино з молоком 55 ₴ Лате велика чашка 65 ₴
+TOT Разом: 130 ₴
+DONE Олена, ваше замовлення: Лате, Малий, кількість: 2. Разом: 130 ₴.
+API [200,"application/json; charset=utf-8","{\"latitude\":49.593502,\"longitude\":34.548855,\"generationtime_ms\":0.03218650817871094,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":170.0,\"current_units\":{\"time\":\"iso8601\",\"interval\":\"seconds\",\"temperature_2m\":\"°C\"},\"current\":{\"time\":\"2026-12-31T20:00\",\"interval\":900,\"temperature_2m\":1.4}}"]
+REQ https://api.open-meteo.com/v1/forecast?latitude=49.59&longitude=34.55&current=temperature_2m 200
+ok check
+shot 09_commit
+shot 09_push
+GIT ЛР 14: дані з JSON
+
+ README.md                    |   1 +
+ lab-14/about.html            |  32 ++++
+ lab-14/css/style.css         | 353 +++++++++++++++++++++++++++++++++++++++++++
+ lab-14/data/items.json       |  26 ++++
+ lab-14/done.html             |  15 ++
+ lab-14/gallery.html          |  31 ++++
+ lab-14/images/cappuccino.png | Bin 0 -> 32954 bytes
+ lab-14/images/espresso.png   | Bin 0 -> 24534 bytes
+ lab-14/images/latte.png      | Bin 0 -> 34207 bytes
+ lab-14/images/logo.svg       |   6 +
+ lab-14/index.html            | 104 +++++++++++++
+ lab-14/js/api.js             |   8 +
+ lab-14/js/app.js             | 116 ++++++++++++++
+ lab-14/js/data.js            |  33 ++++
+ lab-14/js/done.js            |  12 ++
+ lab-14/js/order.js           |  86 +++++++++++
+ lab-14/js/weather.js         |  25 +++
+ lab-14/media/poster.png      | Bin 0 -> 36479 bytes
+ lab-14/media/promo.mp4       | Bin 0 -> 108571 bytes
+ lab-14/order.html            |  19 +++
+ 20 files changed, 867 insertions(+)
+ REMOTE 36f6bf6 ЛР 14: дані з JSON
+e4a1216 ЛР 12–13: картки і форма
+9b855a2 ЛР 11: перші скрипти
+f95b945 ЛР 10: рух і стани
+db49bd5 ЛР 9: сторінка для телефона
+a412c5b ЛР 7–8: Flexbox і Grid за макетом
+2353122 ЛР 6: відступи й рамки
+e7fd9d5 ЛР 5: перші стилі
+81c0f7c ЛР 4: форма замовлення
+a0b811b ЛР 3: семантика й таблиця
+7c818bd ЛР 2: зображення, відео, мапа
+d12e2fa ЛР 1: перша HTML-сторінка
+
+ok 9 git
+PAGE index ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(107, 65, 39)","italic","Arial, sans-serif","rgb(239, 230, 220)"]
+PAGE gallery ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(107, 65, 39)",null,null,null]
+PAGE order ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(107, 65, 39)","italic","Arial, sans-serif",null]
+PAGE about ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(74, 42, 27)",null,null,null]
+PAGE done ["rgb(251, 247, 242)","rgb(107, 65, 39)",null,null,"rgb(107, 65, 39)","italic",null,null]
+BAD []
+ok 10 check
