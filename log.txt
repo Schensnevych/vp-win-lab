@@ -1,0 +1,352 @@
+ok live
+INDEX0
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a class="current" href="index.html">Головна</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="order.html">Замовлення</a></li>
+                <li><a href="about.html">Про нас</a></li>
+            </ul>
+        </nav>
+        <p><img src="images/logo.svg" width="64" height="64" alt=""></p>
+    </header>
+    <main>
+        <h1>Кав’ярня</h1>
+        <p>Готуємо каву з щойно змеленого зерна.</p>
+        <p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>
+        <section>
+            <h2>Меню</h2>
+            <ul>
+                <li>Еспресо: чорна кава, 45 ₴</li>
+                <li>Капучино: з молоком, 55 ₴</li>
+                <li>Лате: велика чашка, 65 ₴</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Ціни</h2>
+            <table>
+                <caption>Ціна напою, ₴</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" rowspan="2">Напій</th>
+                        <th scope="colgroup" colspan="2">Розмір</th>
+                    </tr>
+                    <tr>
+                        <th scope="col">Малий</th>
+                        <th scope="col">Великий</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Еспресо</th>
+                        <td>45</td>
+                        <td>60</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Капучино</th>
+                        <td>55</td>
+                        <td>70</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Лате</th>
+                        <td>65</td>
+                        <td>80</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="note">Вівсяне молоко: +10 ₴</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+        <section>
+            <h2>Як замовити</h2>
+            <ol>
+                <li>Виберіть напій у меню.</li>
+                <li>Скажіть бариста розмір чашки.</li>
+                <li>Оплатіть і заберіть каву.</li>
+            </ol>
+        </section>
+        <section>
+            <h2>Відео про нас</h2>
+            <video controls preload="metadata" width="480" height="270" poster="media/poster.png">
+                <source src="media/promo.mp4" type="video/mp4">
+                <p><a href="media/promo.mp4">Завантажити відео</a></p>
+            </video>
+        </section>
+    </main>
+    <footer>
+        <p>Кав’ярня, вул. Кавова, 5, м. Прикладне</p>
+        <p><a href="about.html#hours">Години роботи</a></p>
+    </footer>
+</body>
+
+</html>
+ok 0 fmt
+SAME 3
+shot t_3
+shot 03_vars
+ok 3 vars
+shot 04_cut
+SAME 4 index.html
+shot t_4 index.html
+shot 04_logo
+SAME 4 gallery.html
+shot t_4 gallery.html
+SAME 4 order.html
+shot t_4 order.html
+SAME 4 about.html
+shot t_4 about.html
+SAME 4 done.html
+shot t_4 done.html
+ok 4 logo
+SAME 5
+shot t_5
+ok 5 css
+WEB w5 http://127.0.0.1:5500/lab-07-08/index.html
+ok 5 web
+shot 06_sel
+SAME 6
+shot t_6
+ok 6 css
+WEB w6 http://127.0.0.1:5500/lab-07-08/index.html
+ok 6 web
+shot 07_sel
+EMMET ul.cards>li*3>img[width=800 height=600]+h3+p+p.price :: ul.cards>li*3>img[width=800 height=600]+h3+p+p.price Emmet Abbreviation
+shot 07_emmet
+shot 07_tpl
+TPL
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кав’ярня</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <p><img src="images/logo.svg" width="64" height="64" alt=""></p>
+        <nav>
+            <ul>
+                <li><a class="current" href="index.html">Головна</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="order.html">Замовлення</a></li>
+                <li><a href="about.html">Про нас</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Кав’ярня</h1>
+        <p>Готуємо каву з щойно змеленого зерна.</p>
+        <p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>
+        <section>
+            <h2>Меню</h2>
+<ul class="cards">
+    <li>
+        <img src="" alt="" width="800" height="600">
+        <h3></h3>
+        <p></p>
+        <p class="price"></p>
+    </li>
+    <li>
+        <img src="" alt="" width="800" height="600">
+        <h3></h3>
+        <p></p>
+        <p class="price"></p>
+    </li>
+    <li>
+        <img src="" alt="" width="800" height="600">
+        <h3></h3>
+        <p></p>
+        <p class="price"></p>
+    </li>
+</ul>        </section>
+        <section>
+            <h2>Ціни</h2>
+            <table>
+                <caption>Ціна напою, ₴</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" rowspan="2">Напій</th>
+                        <th scope="colgroup" colspan="2">Розмір</th>
+                    </tr>
+                    <tr>
+                        <th scope="col">Малий</th>
+                        <th scope="col">Великий</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Еспресо</th>
+                        <td>45</td>
+                        <td>60</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Капучино</th>
+                        <td>55</td>
+                        <td>70</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Лате</th>
+                        <td>65</td>
+                        <td>80</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="note">Вівсяне молоко: +10 ₴</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+        <section>
+            <h2>Як замовити</h2>
+            <ol>
+                <li>Виберіть напій у меню.</li>
+                <li>Скажіть бариста розмір чашки.</li>
+                <li>Оплатіть і заберіть каву.</li>
+            </ol>
+        </section>
+        <section>
+            <h2>Відео про нас</h2>
+            <video controls preload="metadata" width="480" height="270" poster="media/poster.png">
+                <source src="media/promo.mp4" type="video/mp4">
+                <p><a href="media/promo.mp4">Завантажити відео</a></p>
+            </video>
+        </section>
+    </main>
+    <footer>
+        <p>Кав’ярня, вул. Кавова, 5, м. Прикладне</p>
+        <p><a href="about.html#hours">Години роботи</a></p>
+    </footer>
+</body>
+
+</html>
+LIST at images/espresso.png :: espresso.png
+LIST at Маленька чашка темної кави на білому блюдці :: блюдці
+LIST at Еспресо :: Еспресо
+LIST at чорна кава :: кава Кавова
+LIST at images/cappuccino.png :: cappuccino.png
+LIST at Чашка кави з колом білої пінки посередині :: посередині
+LIST at Капучино :: Капучино
+LIST at з молоком :: молоком
+LIST at images/latte.png :: latte.png
+LIST at Велика чашка кави із серцем із молочної пінки :: пінки
+LIST at Лате :: Лате
+LIST at велика чашка :: чашка Чашка
+shot 07_done
+SAME 7
+shot t_7
+ok 7 html
+WEB w7 http://127.0.0.1:5500/lab-07-08/index.html
+ok 7 web
+SAME 8
+shot t_8
+ok 8 css
+WEB w8 http://127.0.0.1:5500/lab-07-08/index.html
+ok 8 web
+SAME 9
+shot t_9
+ok 9 css
+WEB w9 http://127.0.0.1:5500/lab-07-08/index.html
+WEB w9n http://127.0.0.1:5500/lab-07-08/index.html
+ok 9 web
+ok 9 dev
+ok 9 dev2
+shot 10_sel
+shot 10_cmd
+shot 10_abbr
+SAME 10h
+shot t_10h
+ok 10 html
+SAME 10
+shot t_10
+ok 10 css
+WEB w10 http://127.0.0.1:5500/lab-07-08/index.html
+ok 10 web
+SAME 11h
+shot t_11h
+ok 11 html
+SAME 11
+shot t_11
+ok 11 css
+WEB w11 http://127.0.0.1:5500/lab-07-08/gallery.html
+ok 11 web
+SAME 12h
+shot t_12h
+ok 12 html
+WEB w12a http://127.0.0.1:5500/lab-07-08/gallery.html
+SAME 12
+shot t_12
+ok 12 css
+WEB w12 http://127.0.0.1:5500/lab-07-08/gallery.html
+ok 12 web
+ok 13 dev
+SAME 14
+shot t_14
+ok 14 html
+WEB w14 http://127.0.0.1:5500/lab-07-08/about.html
+ok 14 web
+SIZE index BODY 1000.0x1533.0 | HEADER 968.0x103.0 | UL 397.8x40.0 | LI 295.3x329.6 | LI 295.3x329.6 | LI 295.3x329.6 | SECTION 566.4x349.0 | SECTION 377.6x349.0
+SIZE gallery BODY 1000.0x862.4 | HEADER 968.0x103.0 | UL 396.1x40.0 | FIGURE 629.3x577.0 | FIGURE 314.7x276.5 | FIGURE 314.7x276.5
+ok 15 size
+README
+# Web-програмування: лабораторні роботи
+
+Варіант: приклад «Кав’ярня»
+
+- ЛР 1. Перша HTML-сторінка: [код](lab-01), [сайт](https://olena-dev.github.io/web-labs/lab-01/)
+- ЛР 2. Зображення, відео та мапа: [код](lab-02), [сайт](https://olena-dev.github.io/web-labs/lab-02/)
+- ЛР 3. Семантична структура й таблиця: [код](lab-03), [сайт](https://olena-dev.github.io/web-labs/lab-03/)
+- ЛР 4. Форма замовлення: [код](lab-04), [сайт](https://olena-dev.github.io/web-labs/lab-04/)
+- ЛР 5. Перші стилі: [код](lab-05), [сайт](https://olena-dev.github.io/web-labs/lab-05/)
+- ЛР 6. Відступи, шрифти, фон, рамки: [код](lab-06), [сайт](https://olena-dev.github.io/web-labs/lab-06/)
+- ЛР 7–8. Сторінка за макетом Figma: [код](lab-07-08), [сайт](https://olena-dev.github.io/web-labs/lab-07-08/)
+
+Зображення й відео: матеріали викладача, значки Tabler Icons (ліцензія MIT). Мапа: OpenStreetMap.
+
+ok 15 readme
+shot 09_commit
+shot 09_push
+GIT ЛР 7–8: Flexbox і Grid за макетом
+
+ README.md               |   1 +
+ lab-07-08/about.html    |  77 +++++++++++++++-------
+ lab-07-08/css/style.css | 171 ++++++++++++++++++++++++++++++++++++++++++++++++
+ lab-07-08/done.html     |  30 +++++++--
+ lab-07-08/gallery.html  |  61 +++++++++++------
+ lab-07-08/index.html    | 135 ++++++++++++++++++++++++++++++--------
+ lab-07-08/order.html    |  50 ++++++++++++--
+ 7 files changed, 444 insertions(+), 81 deletions(-)
+ REMOTE 0c7ce9a ЛР 7–8: Flexbox і Grid за макетом
+7103efc ЛР 6: відступи й рамки
+52b3df1 ЛР 5: перші стилі
+3188c66 ЛР 4: форма замовлення
+5e0ae62 ЛР 3: семантика й таблиця
+1daecf2 ЛР 2: зображення, відео, мапа
+83081fb ЛР 1: перша HTML-сторінка
+
+ok 9 git
+PAGE index ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(107, 65, 39)","italic",null,"rgb(239, 230, 220)"]
+PAGE gallery ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(107, 65, 39)",null,null,null]
+PAGE order ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(107, 65, 39)","italic","Arial, sans-serif",null]
+PAGE about ["rgb(251, 247, 242)","rgb(107, 65, 39)","rgb(74, 42, 27)","700","rgb(74, 42, 27)",null,null,null]
+PAGE done ["rgb(251, 247, 242)","rgb(107, 65, 39)",null,null,"rgb(107, 65, 39)","italic",null,null]
+BAD []
+ok 10 check
