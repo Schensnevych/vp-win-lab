@@ -1,0 +1,5 @@
+BOX menu {"x":176.4296875,"y":0,"width":43.421875,"height":35}
+BOX item {"x":177.5,"y":389.5,"width":293.7890625,"height":24}
+shot menu
+shot opened
+ok menu
