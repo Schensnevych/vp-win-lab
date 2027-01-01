@@ -1,0 +1,181 @@
+name: pr2
+on:
+  push:
+    paths: ['.github/workflows/pr2.yml']
+permissions:
+  contents: write
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+      - shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          mkdir w && cd w
+          cat > ex.js <<'EOF'
+          const fs=require('fs');const t=fs.readFileSync('../.github/workflows/pr1.yml','utf8').replace(/\r/g,'').split('\n').map(l=>l.replace(/^ {10}/,''));
+          const g=f=>{const i=t.findIndex(l=>l.startsWith('cat > '+f));return t.slice(i+1,t.findIndex((l,k)=>k>i&&l==='EOF'))};
+          fs.writeFileSync('w.py',g('w.py').join('\n'));const s=g('win.mjs');
+          const b=s.findIndex(l=>l.startsWith('const ud=')),c=s.findIndex(l=>l.startsWith('const box='));
+          fs.writeFileSync('win.mjs',[fs.readFileSync('head.txt','utf8'),...s.slice(b,c+1),fs.readFileSync('tail.txt','utf8')].join('\n'));
+          EOF
+          cat > gen.mjs <<'EOF'
+          import fs from 'fs';import path from 'path';import {execSync} from 'child_process';
+          const [root,mat,login]=process.argv.slice(2);const N='Кав’ярня';
+          const I=(n,s)=>s.split('\n').map(x=>x?' '.repeat(4*n)+x:x).join('\n');
+          const nav=c=>I(1,`<header>
+              <nav>
+                  <ul>
+                      <li><a href="index.html">Головна</a></li>
+                      <li><a href="gallery.html">Галерея</a></li>
+                      <li><a href="order.html">Замовлення</a></li>
+                      <li><a href="about.html">Про нас</a></li>
+                  </ul>
+              </nav>
+              <p><img src="images/logo.svg" width="64" height="64" alt=""></p>
+          </header>`);
+          const pg=(t,b)=>`<!DOCTYPE html>
+          <html lang="uk">
+          <head>
+              <meta charset="UTF-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <title>${t}</title>
+          </head>
+          <body>
+          ${nav()}
+              <main>
+          ${I(2,b)}
+              </main>
+              <footer>
+                  <p>${N}, вул. Кавова, 5, м. Прикладне</p>
+                  <p><a href="about.html#hours">Години роботи</a></p>
+              </footer>
+          </body>
+          </html>
+          `;
+          const sec=(h,b,i)=>`\n<section${i?` id="${i}"`:''}>\n    <h2>${h}</h2>\n${I(1,b)}\n</section>`;
+          const li=(t,a)=>`<${t}>\n${a.map(x=>`    <li>${x}</li>`).join('\n')}\n</${t}>`;
+          const tr=(a,b,c)=>I(2,`<tr>\n    <th scope="row">${a}</th>\n    <td>${b}</td>\n    <td>${c}</td>\n</tr>`);
+          const index=pg(N,`<h1>${N}</h1>
+          <p>Готуємо каву з щойно змеленого зерна.</p>
+          <p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>
+          `+[sec('Меню',li('ul',['Еспресо: чорна кава, 45 ₴','Капучино: з молоком, 55 ₴','Лате: велика чашка, 65 ₴'])),
+          sec('Ціни',`<table>
+              <caption>Ціна напою, ₴</caption>
+              <thead>
+                  <tr>
+                      <th scope="col" rowspan="2">Напій</th>
+                      <th scope="colgroup" colspan="2">Розмір</th>
+                  </tr>
+                  <tr>
+                      <th scope="col">Малий</th>
+                      <th scope="col">Великий</th>
+                  </tr>
+              </thead>
+              <tbody>
+          ${tr('Еспресо',45,60)}
+          ${tr('Капучино',55,70)}
+          ${tr('Лате',65,80)}
+              </tbody>
+              <tfoot>
+                  <tr>
+                      <td colspan="3">Вівсяне молоко: +10 ₴</td>
+                  </tr>
+              </tfoot>
+          </table>`),
+          sec('Як замовити',li('ol',['Виберіть напій у меню.','Скажіть бариста розмір чашки.','Оплатіть і заберіть каву.'])),
+          sec('Відео про нас',`<video controls preload="metadata" width="480" height="270"
+                 poster="media/poster.png">
+              <source src="media/promo.mp4" type="video/mp4">
+              <p><a href="media/promo.mp4">Завантажити відео</a></p>
+          </video>`)].join('\n'));
+          const about=pg(N+': про нас',`<h1>${N}: про нас</h1>
+          `+[sec('Години роботи',`<dl>
+              <dt>Понеділок – п’ятниця</dt>
+              <dd>8:00–21:00</dd>
+              <dt>Субота і неділя</dt>
+              <dd>9:00–20:00</dd>
+          </dl>`,'hours'),
+          sec('Адреса',`<p>вул. Кавова, 5<br>\nм. Прикладне</p>`),
+          sec('Мапа',`<iframe title="Мапа: де нас знайти" loading="lazy" width="425" height="350" src="https://www.openstreetmap.org/export/embed?bbox=34.4514%2C49.5483%2C34.6514%2C49.6283&amp;layer=mapnik" style="border: 1px solid black"></iframe>`),
+          sec('Контакти',li('ul',['<a href="mailto:cafe@example.com">Написати нам</a>','<a href="https://www.openstreetmap.org/">Мапа</a>']))].join('\n'));
+          const fig=(f,a,c,l)=>`\n<figure>\n    <img src="images/${f}.png" width="320" height="240"${l?' loading="lazy"':''}\n         alt="${a}">\n    <figcaption>${c}</figcaption>\n</figure>`;
+          const gallery=pg(N+': галерея',`<h1>${N}: галерея</h1>\n`+[fig('espresso','Маленька чашка темної кави на білому блюдці','Еспресо: чорна кава, 45 ₴'),fig('cappuccino','Чашка кави з круглою молочною піною','Капучино: з молоком, 55 ₴',1),fig('latte','Велика чашка кави з малюнком на піні','Лате: велика чашка, 65 ₴',1)].join('\n'));
+          const order=pg(N+': замовлення','<h1>Замовлення</h1>\n<p>Форму додано в лабораторній роботі № 4.</p>');
+          const done=pg(N+': дякуємо','<h1>Дякуємо за замовлення!</h1>\n<p>Це навчальний сайт, тому замовлення нікуди не надіслано.</p>');
+          if(!root){fs.writeFileSync('/tmp/g_i.html',index);fs.writeFileSync('/tmp/g_a.html',about);process.exit()}
+          const sh=c=>execSync(c,{cwd:root,encoding:'utf8',stdio:'pipe'});
+          const T=['Перша HTML-сторінка','Зображення, відео та мапа','Семантична структура й таблиця','Форма замовлення'],M=['перша HTML-сторінка','зображення, відео, мапа','семантика й таблиця','форма замовлення'];
+          fs.mkdirSync(root,{recursive:true});let R='# Web-програмування: лабораторні роботи\n\nВаріант: приклад «Кав’ярня»\n\n';
+          for(let n=1;n<5;n++){const d=path.join(root,'lab-0'+n);fs.mkdirSync(d);if(n>1)fs.cpSync(mat,d,{recursive:true});
+           const P={'index.html':index,'about.html':about};if(n>1)P['gallery.html']=gallery;if(n>3){P['order.html']=order;P['done.html']=done}
+           for(const f in P)fs.writeFileSync(path.join(d,f),P[f]);
+           R+=`- ЛР ${n}. ${T[n-1]}: [код](lab-0${n}), [сайт](https://${login}.github.io/web-labs/lab-0${n}/)\n`;fs.writeFileSync(root+'/README.md',R);
+           if(n==1)sh('git init -b main');sh('git add .');sh(`git commit -m "ЛР ${n}: ${M[n-1]}"`)}
+          EOF
+          cat > head.txt <<'EOF'
+          import {_electron,chromium} from 'playwright-core';
+          import fs from 'fs';import path from 'path';import os from 'os';import http from 'http';import {execSync,spawn} from 'child_process';
+          const out=path.resolve('out');const log=m=>{console.log(m);fs.appendFileSync(out+'/log.txt',m+'\n')};
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));const sh=(c,o={})=>execSync(c,{encoding:'utf8',stdio:'pipe',...o});
+          const wp=path.join(os.homedir(),'web-programming'),root=path.join(wp,'web-labs'),PD=path.join(root,'practice-02');
+          sh('git config --global user.name "olena-dev"');sh('git config --global user.email "olena-dev@example.com"');sh('git config --global init.defaultBranch main');sh('git config --global core.autocrlf true');sh('git config --global core.safecrlf false');
+          fs.mkdirSync(wp,{recursive:true});sh('node gen.mjs "'+root+'" "'+path.resolve('mat')+'" olena-dev');
+          const U='https://github.com/olena-dev/web-labs.git',rg=path.resolve('remote.git');sh('git init --bare -b main "'+rg+'"');sh('git config --global url."'+rg.replace(/\\/g,'/')+'".insteadOf '+U);
+          sh('git remote add origin '+U,{cwd:root});sh('git push -u origin main',{cwd:root});
+          const merge=(b,n)=>{const d=path.resolve('m'+n);sh('git clone "'+rg+'" "'+d+'"');sh('git merge --no-ff origin/'+b+' -m "Merge pull request #'+n+' from olena-dev/'+b+'"',{cwd:d});sh('git push origin main',{cwd:d});sh('git push origin --delete '+b,{cwd:d})};
+          const py=(...a)=>{try{return sh('python w.py '+a.map(x=>'"'+x+'"').join(' '))}catch(e){log('PY '+e.message.slice(-400))}};
+          const ex=async(d,n,w=900,h=420)=>{spawn('explorer.exe',[d],{detached:true,stdio:'ignore'});await sleep(4000);log(py('ex',out+'\\'+n+'.png',w,h)||'')};
+          http.createServer((q,r)=>{try{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));const g=fs.statSync(f).isDirectory()?f+'/index.html':f;r.setHeader('content-type',{'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.mp4':'video/mp4'}[path.extname(g)]||'text/plain');r.end(fs.readFileSync(g))}catch{r.statusCode=404;r.end()}}).listen(5500);
+          const CH=process.env.CHROME;
+          const web=async(u,n,h=620)=>{spawn(CH,['--no-first-run','--no-default-browser-check','--disable-features=Translate','--lang=uk','--user-data-dir='+path.resolve('cr'),'--window-position=0,0','--window-size=1000,'+h,'http://127.0.0.1:5500/'+u],{detached:true,stdio:'ignore'});await sleep(7000);py('grab',out+'\\'+n+'.png');try{sh('taskkill /F /IM chrome.exe /T')}catch{};await sleep(1500)};
+          let p;const step=async(n,f)=>{try{await f();log('ok '+n)}catch(e){log('ERR '+n+' '+e.message.slice(0,500));try{await p.screenshot({path:out+'/err_'+n+'.png'})}catch{}}};
+          try{sh('reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced /v HideFileExt /t REG_DWORD /d 0 /f')}catch{}
+          fs.cpSync(root+'/lab-04',PD,{recursive:true});await step('exp',async()=>{await ex(root,'e_wl')});
+          const R='- ПР 2. Гілки та pull request: [код](practice-02), [сайт](https://olena-dev.github.io/web-labs/practice-02/)\n';fs.appendFileSync(root+'/README.md',R);
+          EOF
+          cat > tail.txt <<'EOF'
+          const row=async(s)=>{await k('Control+p');await sleep(700);await p.keyboard.type(s,{delay:20});await sleep(1300);await k('Enter');await sleep(1800)};
+          const F={i:PD+'/index.html',a:PD+'/about.html'},rd=f=>fs.readFileSync(f,'utf8').replace(/\r/g,'');
+          const goto=async(f,s)=>{const t=rd(f).split('\n'),n=t.findIndex(l=>l.includes(s))+1;if(!n)throw Error('no '+s);await k('Control+g');await sleep(500);await p.keyboard.type(String(n));await k('Enter');await sleep(400);return n};
+          const hour=async(a,b)=>{await row('practice-02/about.html');await goto(F.a,a);await k('End');await k('ArrowLeft',5);for(let i=0;i<a.length;i++)await p.keyboard.press('Shift+ArrowLeft');await p.keyboard.insertText(b);await k('Control+s');await sleep(1200);await k('ArrowRight')};
+          const big=async f=>{await focus();await mx();await cl();await f();await mx()};
+          await step('1 start',async()=>{await row('README.md');await shot('v_readme');await row('practice-02/index.html');await k('Control+Shift+Backquote');await sleep(9000);await mx();await cl();await run('git status');await run('git add .');await run('git commit -m "ПР 2: копія сайту для роботи з гілками"');await run('git push',4000);await shot('t_start');await mx()});
+          await step('2 branch',async()=>{await big(async()=>{await run('git switch -c news');await run('git branch');await shot('t_branch')});await shot('v_branch')});
+          await step('3 news',async()=>{await row('practice-02/index.html');await goto(F.i,'</strong>');await k('End');await k('Enter');await p.keyboard.insertText('<p>Нове цього тижня: какао з корицею.</p>');await k('Control+s');await sleep(1500);await shot('v_news');log('NEWS '+JSON.stringify(rd(F.i).split('\n').slice(21,27)));await web('practice-02/','b_news');
+           await big(async()=>{await run('git add .');await run('git commit -m "Додати новину тижня"');await shot('t_news')});
+           await focus();await cl();await run('git switch main');await sleep(1500);await row('practice-02/index.html');await goto(F.i,'</strong>');await shot('v_main');await web('practice-02/','b_main');
+           await big(async()=>{await run('git switch news');await run('git push -u origin news',4000);await shot('t_pushnews')});await row('practice-02/index.html');await shot('v_back')});
+          merge('news',1);
+          await step('5 pull',async()=>{await big(async()=>{await run('git switch main');await run('git pull',4000);await run('git branch -d news');await run('git branch');await shot('t_pull')})});
+          await step('6 two',async()=>{await big(async()=>{await run('git switch -c early-open')});await hour('8:00–21:00','7:00–21:00');await shot('v_early');await big(async()=>{await run('git add .');await run('git commit -m "Відкривати на годину раніше"');await run('git push -u origin early-open',4000);await shot('t_early')});
+           await big(async()=>{await run('git switch main')});await sleep(1500);await hour('8:00–21:00','8:00–22:00');await shot('v_late');await big(async()=>{await run('git add .');await run('git commit -m "Зачиняти на годину пізніше"');await run('git push',4000);await shot('t_late')})});
+          await step('8 conflict',async()=>{await big(async()=>{await run('git switch early-open');await run('git merge main',3000);await run('git status');await shot('t_conf')});await sleep(2000);await row('practice-02/about.html');await goto(F.a,'=======');await sleep(1500);await shot('v_conf');log('CONF\n'+rd(F.a).split('\n').slice(24,36).join('\n'));await web('practice-02/about.html','b_conf');
+           const t=rd(F.a).split('\n'),a=t.findIndex(l=>l.startsWith('<<<<<<<'))+1,b=t.findIndex(l=>l.startsWith('>>>>>>>'))+1;
+           const del=async n=>{await k('Control+g');await sleep(500);await p.keyboard.type(String(n));await k('Enter');await sleep(400);await k('Control+Shift+k');await sleep(400)};
+           await del(b);await del(b-1);await del(b-2);await del(a);await shot('v_half');await k('Control+s');await sleep(800);await hour('7:00–21:00','7:00–22:00');await goto(F.a,'7:00–22:00');await sleep(800);await shot('v_fixed');log('FIX\n'+rd(F.a).split('\n').slice(24,34).join('\n'));await web('practice-02/about.html','b_fixed');
+           await big(async()=>{await run('git add .');await run('git status');await run('git commit -m "Об’єднати години роботи"');await run('git push',4000);await shot('t_fix')})});
+          try{merge('early-open',2)}catch(e){log('M '+e.message)}
+          await step('9 end',async()=>{await big(async()=>{await run('git switch main');await run('git pull',4000);await run('git branch -d early-open');await shot('t_pull2');await cl();await run('git log --oneline --graph',2500);await shot('t_log')})});
+          log(sh('git log --graph --stat=80 --format=%s',{cwd:root}).slice(0,3000));log(sh('git status',{cwd:root})+sh('git branch -a',{cwd:root}));
+          await app.close().catch(()=>{});process.exit(0)
+          EOF
+          node ex.js; git clone -q --depth 1 -b results-lab4 https://github.com/$GITHUB_REPOSITORY.git r4 && mv r4/mat mat
+          npm init -y >/dev/null; npm i playwright-core >/dev/null; pip install -q pillow pyautogui
+          curl -sL -o vs.zip "https://update.code.visualstudio.com/latest/win32-x64-archive/stable"
+          mkdir vsc && (cd vsc && 7z x -y ../vs.zip >/dev/null)
+          export CODE="$(cygpath -w "$PWD/vsc/Code.exe")"
+          export CHROME='C:\Program Files\Google\Chrome\Application\chrome.exe'
+          powershell -c "Set-DisplayResolution -Width 1600 -Height 900 -Force" || true
+          export -n TOKEN
+          mkdir -p out
+          timeout 900 env -u TOKEN node win.mjs 2>&1 | tee out/run.txt || true
+          cd out && git init -q && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -qm shots
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/results-pr2
