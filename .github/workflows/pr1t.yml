@@ -1,0 +1,42 @@
+name: pr1t
+on:
+  push:
+    paths: ['.github/workflows/pr1t.yml']
+permissions:
+  contents: write
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+      - shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir w && cd w
+          cat > ex.js <<'EOF'
+          const fs=require('fs');const t=fs.readFileSync('../.github/workflows/pr1.yml','utf8').replace(/\r/g,'').split('\n').map(l=>l.replace(/^ {10}/,''));
+          const g=f=>{const i=t.findIndex(l=>l.startsWith('cat > '+f));const j=t.findIndex((l,k)=>k>i&&l==='EOF');return t.slice(i+1,j)};
+          fs.writeFileSync('site.json',g('site.json').join('\n'));
+          const s=g('win.mjs');const a=s.findIndex(l=>l.startsWith("await step('exp'")),b=s.findIndex(l=>l.startsWith('const ud=')),c=s.findIndex(l=>l.startsWith('const box='));
+          const n=s.slice(0,a).concat(s.slice(b,c+1),fs.readFileSync('tail.txt','utf8'));fs.writeFileSync('win.mjs',n.join('\n'));
+          EOF
+          cat > tail.txt <<'EOF'
+          await step('menu',async()=>{await p.locator('.monaco-list-row',{hasText:'index.html'}).first().dblclick();await sleep(1500);
+          let m=p.locator('.menubar-menu-button',{hasText:'View'}).first();await box('menu',m);await m.click();await sleep(1200);
+          const it=p.locator('.monaco-menu .action-item',{hasText:/^\s*Terminal/}).first();await box('item',it);await shot('menu');await it.click();await sleep(7000);await shot('opened');});
+          await app.close().catch(()=>{});process.exit(0)
+          EOF
+          node ex.js; npm init -y >/dev/null; npm i playwright-core >/dev/null
+          curl -sL -o vs.zip "https://update.code.visualstudio.com/latest/win32-x64-archive/stable"
+          mkdir vsc && (cd vsc && 7z x -y ../vs.zip >/dev/null)
+          export CODE="$(cygpath -w "$PWD/vsc/Code.exe")"
+          export -n TOKEN
+          mkdir -p out
+          timeout 240 env -u TOKEN node win.mjs 2>&1 | tee out/run.txt || true
+          cd out && git init -q && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -qm shots
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/results-pr1t
