@@ -1,0 +1,123 @@
+name: pr1
+on:
+  push:
+    paths: ['.github/workflows/pr1.yml']
+permissions:
+  contents: write
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+      - shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          mkdir w && cd w
+          cat > w.py <<'EOF'
+          import sys,ctypes,ctypes.wintypes as W,time
+          u=ctypes.windll.user32;u.SetProcessDPIAware()
+          from PIL import ImageGrab
+          import pyautogui as g
+          g.FAILSAFE=False
+          def grab(h,f):
+              r=W.RECT();ctypes.windll.dwmapi.DwmGetWindowAttribute(h,9,ctypes.byref(r),16);im=ImageGrab.grab((r.left,r.top,r.right,r.bottom));im.save(f);return im.size
+          def title(h):
+              b=ctypes.create_unicode_buffer(300);u.GetWindowTextW(h,b,300);return b.value
+          def cls(h):
+              b=ctypes.create_unicode_buffer(300);u.GetClassNameW(h,b,300);return b.value
+          def wins():
+              L=[]
+              @ctypes.WINFUNCTYPE(ctypes.c_bool,W.HWND,W.LPARAM)
+              def f(h,l):
+                  if u.IsWindowVisible(h):L.append(h)
+                  return True
+              u.EnumWindows(f,0);return L
+          a=sys.argv[1]
+          def front(h):
+              g.press('alt');u.ShowWindow(h,5);u.SetForegroundWindow(h);time.sleep(.8)
+          if a=='ex':
+              h=[x for x in wins() if cls(x)=='CabinetWClass'][0];u.MoveWindow(h,40,40,int(sys.argv[3]),int(sys.argv[4]),True);front(h);time.sleep(1.5);print(grab(h,sys.argv[2]));u.PostMessageW(h,16,0,0);time.sleep(1)
+          elif a=='inst':
+              L=[x for x in wins() if 'Git' in title(x) and 'Setup' in title(x) and cls(x).startswith('TWizard')]
+              if not L:print('STOP',[ (title(x),cls(x)) for x in wins() if title(x)]);sys.exit()
+              h=L[0];front(h);T=[]
+              @ctypes.WINFUNCTYPE(ctypes.c_bool,W.HWND,W.LPARAM)
+              def f(c,l):
+                  if u.IsWindowVisible(c) and title(c):T.append((title(c)[:60],cls(c)))
+                  return True
+              u.EnumChildWindows(h,f,0);print(grab(h,sys.argv[2]),[t for t in T][:14])
+              if any(t[0].replace('&','')=='Install' for t in T):print('STOP')
+              else:g.hotkey('alt','n')
+          elif a=='grab':print(grab(u.GetForegroundWindow(),sys.argv[2]),title(u.GetForegroundWindow()))
+          elif a=='full':ImageGrab.grab().save(sys.argv[2])
+          elif a=='key':g.press(sys.argv[2])
+          EOF
+          cat > site.json <<'EOF'
+          {"p0":"<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Назва закладу</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <h1>Назва закладу</h1>\n    <p>Одне речення про заклад.</p>\n    <p class=\"hours\">Години роботи уточнюємо.</p>\n</body>\n</html>\n","p1":"<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Кав’ярня</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <h1>Кав’ярня</h1>\n    <p>Готуємо каву з щойно змеленого зерна.</p>\n    <p class=\"hours\">Години роботи уточнюємо.</p>\n</body>\n</html>\n","p2":"<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Кав’ярня</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <h1>Кав’ярня</h1>\n    <p>Готуємо каву з щойно змеленого зерна.</p>\n    <p class=\"hours\">Працюємо: Пн–Пт 8:00–21:00, Сб–Нд 9:00–20:00.</p>\n</body>\n</html>\n","css":"body {\n    max-width: 600px;\n    margin: 48px auto;\n    padding: 32px;\n    border-radius: 16px;\n    background: #ffffff;\n    color: #222222;\n    font-family: \"Segoe UI\", Arial, sans-serif;\n    font-size: 20px;\n    line-height: 1.5;\n}\n\nhtml {\n    background: #e8eef5;\n}\n\nh1 {\n    margin-top: 0;\n    color: #1f4e9b;\n}\n\n.hours {\n    padding: 12px 16px;\n    border-left: 4px solid #1f4e9b;\n    background: #f3f6fa;\n}\n","a":["Назва закладу","Одне речення про заклад.","Години роботи уточнюємо."],"b":["Кав’ярня","Готуємо каву з щойно змеленого зерна.","Працюємо: Пн–Пт 8:00–21:00, Сб–Нд 9:00–20:00."]}
+          EOF
+          cat > win.mjs <<'EOF'
+          import {_electron,chromium} from 'playwright-core';
+          import fs from 'fs';import path from 'path';import os from 'os';import {execSync,spawn} from 'child_process';
+          const out=path.resolve('out');const log=m=>{console.log(m);fs.appendFileSync(out+'/log.txt',m+'\n')};
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));const sh=(c,o={})=>execSync(c,{encoding:'utf8',stdio:'pipe',...o});
+          const S=JSON.parse(fs.readFileSync('site.json','utf8'));
+          const wp=path.join(os.homedir(),'web-programming'),root=path.join(wp,'first-site');
+          for(const x of ['materials/Матеріали_ПР_1/first-site','reports'])fs.mkdirSync(path.join(wp,x),{recursive:true});
+          const M=path.join(wp,'materials','Матеріали_ПР_1');
+          fs.writeFileSync(M+'/first-site/index.html',S.p0);fs.writeFileSync(M+'/first-site/style.css',S.css);
+          for(let i=1;i<=10;i++)fs.writeFileSync(M+'/варіант_'+String(i).padStart(2,'0')+'.txt','x');fs.writeFileSync(M+'/Звіт_ПР_1_шаблон.docx','x');
+          fs.cpSync(M+'/first-site',root,{recursive:true});
+          try{sh('reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced /v HideFileExt /t REG_DWORD /d 0 /f')}catch{}
+          const py=(...a)=>{try{return sh('python w.py '+a.map(x=>'"'+x+'"').join(' '))}catch(e){log('PY '+e.message.slice(-400))}};
+          const ex=async(d,n,w=900,h=420)=>{spawn('explorer.exe',[d],{detached:true,stdio:'ignore'});await sleep(4000);log(py('ex',out+'\\'+n+'.png',w,h)||'')};
+          const step=async(n,f)=>{try{await f();log('ok '+n)}catch(e){log('ERR '+n+' '+e.message.slice(0,500));try{await p.screenshot({path:out+'/err_'+n+'.png'})}catch{}}};
+          let p;
+          await step('exp',async()=>{await ex(wp,'e_wp');await ex(root,'e_site');await ex(M,'e_mat',900,560);fs.mkdirSync(path.join(wp,'web-labs'));await ex(wp,'e_wp1');fs.rmdirSync(path.join(wp,'web-labs'))});
+          await step('inst',async()=>{spawn('gitsetup.exe',['/LANG=english'],{detached:true,stdio:'ignore'});await sleep(9000);for(let i=0;i<20;i++){const r=py('inst',out+'\\g'+String(i).padStart(2,'0')+'.png')||'';log(i+' '+r.trim());if(/STOP/.test(r))break;await sleep(1300)}try{sh('taskkill /F /IM gitsetup.tmp')}catch{};try{sh('taskkill /F /IM gitsetup.exe')}catch{}});
+          const CH=process.env.CHROME;
+          await step('web0',async()=>{const c=spawn(CH,['--no-first-run','--no-default-browser-check','--disable-features=Translate','--lang=uk','--user-data-dir='+path.resolve('cr'),'--window-position=0,0','--window-size=1000,560','file:///'+root.replace(/\\/g,'/')+'/index.html'],{detached:true,stdio:'ignore'});await sleep(8000);py('grab',out+'\\b_local0.png');try{sh('taskkill /F /IM chrome.exe /T')}catch{}});
+          const ud=path.resolve('ud');fs.mkdirSync(ud+'/User',{recursive:true});
+          fs.writeFileSync(ud+'/User/settings.json',JSON.stringify({"workbench.colorTheme":"Default Light Modern","window.autoDetectColorScheme":false,"window.title":'$'+'{rootName}',"editor.wordWrap":"on","editor.minimap.enabled":false,"workbench.secondarySideBar.defaultVisibility":"hidden","security.workspace.trust.enabled":false,"chat.disableAIFeatures":true,"telemetry.telemetryLevel":"off","update.mode":"none","workbench.startupEditor":"none"}));
+          const app=await _electron.launch({executablePath:process.env.CODE,args:['--user-data-dir='+ud,'--skip-welcome','--skip-release-notes','--force-device-scale-factor=2',root]});
+          p=await app.firstWindow();await sleep(3000);
+          await app.evaluate(({BrowserWindow})=>{BrowserWindow.getAllWindows()[0].setBounds({x:0,y:0,width:1100,height:680})});await sleep(7000);
+          const shot=async n=>{try{await p.addStyleTag({content:'.notifications-toasts{display:none!important}'})}catch{};await sleep(600);await p.screenshot({path:out+'/'+n+'.png'});log('shot '+n)};
+          const k=async(x,n=1)=>{for(let i=0;i<n;i++){await p.keyboard.press(x);await sleep(60)}};
+          const run=async(c,w=3000)=>{await p.keyboard.type(c,{delay:25});await sleep(400);await k('Enter');await sleep(w)};
+          const focus=async()=>{await p.locator('.terminal-wrapper').first().click({position:{x:400,y:30}});await sleep(400)};
+          const cl=async()=>{await run('cls',900)};
+          const mx=async()=>{await k('F1');await sleep(800);await p.keyboard.type('Toggle Maximized Panel');await sleep(1200);await k('Enter');await sleep(1500)};
+          const box=async(n,l)=>log('BOX '+n+' '+JSON.stringify(await l.boundingBox()));
+          const row=async s=>{await k('Control+Shift+E');await sleep(600);await p.locator('.explorer-folders-view .monaco-list-row',{hasText:s}).first().dblclick();await sleep(1800)};
+          const rep=async(ln,tail,len,t)=>{await k('Control+g');await sleep(500);await p.keyboard.type(String(ln));await k('Enter');await sleep(400);await k('End');await k('ArrowLeft',tail);for(let i=0;i<len;i++)await p.keyboard.press('Shift+ArrowLeft');await sleep(200);await p.keyboard.insertText(t);await sleep(400)};
+          await step('3 open',async()=>{await row('index.html');await shot('c_open')});
+          await step('4 term',async()=>{await k('Control+Shift+Backquote');await sleep(9000);await mx();await cl();
+           await run('git --version');await run('git config --global user.name "olena-dev"');await run('git config --global user.email "12345+olena-dev@users.noreply.github.com"');await run('git config --global init.defaultBranch main');await run('git config --global --list');await shot('t_config')});
+          await step('5 commit',async()=>{await cl();await run('git init');await run('git status');await shot('t_init');await cl();await run('git add .');await run('git status');await run('git commit -m "Перша версія сторінки"');await shot('t_commit1')});
+          await step('6 edit',async()=>{await mx();await shot('c_term');await row('index.html');await rep(6,8,S.a[0].length,S.b[0]);await rep(10,5,S.a[0].length,S.b[0]);await rep(11,4,S.a[1].length,S.b[1]);await shot('c_unsaved');await k('Control+s');await sleep(1500);await k('Control+Home');await shot('c_edit');log('SAME1 '+(fs.readFileSync(root+'/index.html','utf8').replace(/\r/g,'')===S.p1));
+           await k('Control+Shift+G');await sleep(2500);await shot('c_scm0');const r=p.locator('.scm-view .monaco-list-row',{hasText:'index.html'}).first();await box('scmrow',r);await r.click();await sleep(3000);await shot('c_diff');
+           await focus();await mx();await cl();await run('git diff',2500);await shot('t_diffraw');await k('q');await sleep(800);await cl();await run('git status');await run('git add .');await run('git commit -m "Додати назву закладу"');await run('git log --oneline');await shot('t_commit2')});
+          await step('7 gcm',async()=>{await cl();await run('git remote add origin https://github.com/olena-dev/first-site.git');await run('git push -u origin main',12000);await shot('t_gcm');py('full',out+'\\gcm_full.png');py('grab',out+'\\gcm.png');log(sh('git config --show-origin --get-all credential.helper || echo none'));py('key','esc');await sleep(3000);py('full',out+'\\gcm_full2.png');try{sh('taskkill /F /IM git-credential-manager.exe')}catch{};await sleep(3000);await k('Control+c');await sleep(1500)});
+          await step('7 push',async()=>{const rg=path.resolve('remote.git');sh('git init --bare "'+rg+'"');sh('git config --global url."'+rg.replace(/\\/g,'/')+'".insteadOf https://github.com/olena-dev/first-site.git');await focus();await cl();await run('git push -u origin main',5000);await shot('t_push')});
+          await step('9 upd',async()=>{await mx();await row('index.html');await rep(12,4,S.a[2].length,S.b[2]);await k('Control+s');await sleep(1200);await shot('c_hours');log('SAME2 '+(fs.readFileSync(root+'/index.html','utf8').replace(/\r/g,'')===S.p2));await focus();await mx();await cl();await run('git add .');await run('git commit -m "Додати години роботи"');await run('git push',4000);await shot('t_push2');await cl();await run('git log --oneline');await run('git status');await shot('t_final');log(sh('git log --stat --format=%s',{cwd:root}))});
+          await app.close();
+          EOF
+          npm init -y >/dev/null; npm i playwright-core >/dev/null; pip install -q pillow pyautogui
+          curl -sL -o vs.zip "https://update.code.visualstudio.com/latest/win32-x64-archive/stable"
+          mkdir vsc && (cd vsc && 7z x -y ../vs.zip >/dev/null)
+          URL=$(curl -s -H "Authorization: Bearer $TOKEN" https://api.github.com/repos/git-for-windows/git/releases/latest | grep -o 'https://[^"]*64-bit.exe' | grep -v Portable | head -1)
+          curl -sL -o gitsetup.exe "$URL"
+          export CODE="$(cygpath -w "$PWD/vsc/Code.exe")"
+          export CHROME='C:\Program Files\Google\Chrome\Application\chrome.exe'
+          powershell -c "Set-DisplayResolution -Width 1600 -Height 900 -Force" || true
+          unset GCM_INTERACTIVE
+          export -n TOKEN
+          mkdir -p out; echo "$URL" > out/ver.txt
+          timeout 900 env -u TOKEN node win.mjs 2>&1 | tee out/run.txt || true
+          cd out && git init -q && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -qm shots
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/results-pr1
