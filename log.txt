@@ -1,0 +1,67 @@
+(886, 413)
+
+(886, 413)
+
+(886, 553)
+
+(886, 413)
+
+ok exp
+0 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Information', 'TNewStaticText'), ('Please read the following important information before conti', 'TNewStaticText'), ('When you are ready to continue with Setup, click Next.', 'TNewStaticText'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+1 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Select Components', 'TNewStaticText'), ('Which components should be installed?', 'TNewStaticText'), ('Select the components you want to install; clear the compone', 'TNewStaticText'), ('Current selection requires at least 381.2 MB of disk space.', 'TNewStaticText'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+2 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Choosing the default editor used by Git', 'TNewStaticText'), ('Which editor would you like Git to use?', 'TNewStaticText'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+3 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Adjusting the name of the initial branch in new repositories', 'TNewStaticText'), ('What would you like Git to name the initial branch after "gi', 'TNewStaticText'), ('main', 'TEdit'), ('Override the default branch name for new repositories', 'TRadioButton'), ('Let Git decide', 'TRadioButton'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+4 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Adjusting your PATH environment', 'TNewStaticText'), ('How would you like to use Git from the command line?', 'TNewStaticText'), ('Use Git and optional Unix tools from the Command Prompt', 'TRadioButton'), ('Git from the command line and also from 3rd-party software', 'TRadioButton'), ('Use Git from Git Bash only', 'TRadioButton'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+5 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Choosing the SSH executable', 'TNewStaticText'), ('Which Secure Shell client program would you like Git to use?', 'TNewStaticText'), ('Use external OpenSSH', 'TRadioButton'), ('Use bundled OpenSSH', 'TRadioButton'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+6 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Choosing HTTPS transport backend', 'TNewStaticText'), ('Which SSL/TLS library would you like Git to use for HTTPS co', 'TNewStaticText'), ('Use the native Windows Secure Channel library', 'TRadioButton'), ('Use the OpenSSL library', 'TRadioButton'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+7 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Configuring the line ending conversions', 'TNewStaticText'), ('How should Git treat line endings in text files?', 'TNewStaticText'), ('Checkout as-is, commit as-is', 'TRadioButton'), ('Checkout as-is, commit Unix-style line endings', 'TRadioButton'), ('Checkout Windows-style, commit Unix-style line endings', 'TRadioButton'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+8 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Configuring the terminal emulator to use with Git Bash', 'TNewStaticText'), ('Which terminal emulator do you want to use with your Git Bas', 'TNewStaticText'), ("Use Windows' default console window", 'TRadioButton'), ('Use MinTTY (the default terminal of MSYS2)', 'TRadioButton'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+9 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Choose the default behavior of `git pull`', 'TNewStaticText'), ('Pulling always attempts a fast-forward first.', 'TNewStaticText'), ('Fast-forward only', 'TRadioButton'), ('Rebase', 'TRadioButton'), ('Merge', 'TRadioButton'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+10 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Choose a credential helper', 'TNewStaticText'), ('Which credential helper should be configured?', 'TNewStaticText'), ('None', 'TRadioButton'), ('Git Credential Manager', 'TRadioButton'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+11 (598, 464) [('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Configuring extra options', 'TNewStaticText'), ('Which features would you like to enable?', 'TNewStaticText'), ('Enable symbolic links', 'TCheckBox'), ('Enable file system caching', 'TCheckBox'), ('&Back', 'TNewButton'), ('&Next', 'TNewButton'), ('Cancel', 'TNewButton')]
+12 (598, 464) [('&Refresh', 'TNewButton'), ('&Only show new options', 'TCheckBox'), (' https://gitforwindows.org/ ', 'TNewStaticText'), ('Replacing in-use files', 'TNewStaticText'), ('The following applications use files that need to be replace', 'TNewStaticText'), ('&Back', 'TNewButton'), ('&Install', 'TNewButton'), ('Cancel', 'TNewButton')]
+STOP
+ok inst
+ok web0
+shot c_open
+ok 3 open
+shot t_config
+ok 4 term
+shot t_init
+shot t_commit1
+ok 5 commit
+shot c_term
+shot c_unsaved
+shot c_edit
+SAME1 true
+shot c_scm0
+BOX scmrow {"x":53,"y":188,"width":189,"height":22}
+shot c_diff
+shot t_diffraw
+shot t_commit2
+ok 6 edit
+shot t_gcm
+file:C:/Program Files/Git/etc/gitconfig	manager
+
+ok 7 gcm
+shot t_push
+ok 7 push
+shot c_hours
+SAME2 true
+shot t_push2
+shot t_final
+Додати години роботи
+
+ index.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Додати назву закладу
+
+ index.html | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+Перша версія сторінки
+
+ index.html | 14 ++++++++++++++
+ style.css  | 26 ++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+
+ok 9 upd
