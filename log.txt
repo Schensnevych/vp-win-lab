@@ -1,0 +1,146 @@
+(886, 633)
+
+ok exp
+shot v_readme
+shot t_zero
+shot t_start
+ok 1 start
+shot t_branch
+shot v_place
+shot v_draft
+DRAFT
+                <li><a href="mailto:cafe@example.com">Написати нам</a></li>
+                <li><a href="https://www.openstreetmap.org/">Мапа</a></li>
+            </ul>
+        </section>
+        <section>
+            <h3>Добре знати</h3>
+            <ul>
+                <li>Приймаємо картку й готівку.</li>
+                <li>Столик тримаємо 50 хвилин.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>Кав’ярня, вул. Кавова, 5, м. Прикладне</p>
+        <p><a href="about.html#hours">Години роботи</a></p>
+    </footer>
+</body>
+shot t_draft
+ok 3 draft
+shot t_pull
+shot v_pulled
+shot v_fixed
+FIX
+        </section>
+        <section>
+            <h2>Добре знати</h2>
+            <ul>
+                <li>Приймаємо картку й готівку.</li>
+                <li>Столик тримаємо 15 хвилин.</li>
+                <li>Є безкоштовний Wi-Fi.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>Кав’ярня, вул. Кавова, 5, м. Прикладне</p>
+        <p><a href="about.html#hours">Години роботи</a></p>
+shot t_diff
+shot t_fix
+ok 6 fix
+shot t_merge
+ok 7 merge
+BOX newfile {"x":146,"y":72,"width":20,"height":20}
+shot v_new0
+shot v_new
+shot v_changelog
+shot t_log
+ok 8 log
+shot t_tag
+ok 9 tag
+* Додати журнал змін, версія 1.0.0 (HEAD -> main, tag: v1.0.0, origin/main, origin/HEAD)
+| 
+|  CHANGELOG.md | 8 ++++++++
+|  1 file changed, 8 insertions(+)
+*   Merge pull request #4 from olena-dev/good-to-know
+|\  
+| * Виправити за рецензією (origin/good-to-know)
+| | 
+| |  practice-03/about.html | 3 ++-
+| |  1 file changed, 2 insertions(+), 1 deletion(-)
+| * Update practice-03/about.html
+| | 
+| |  practice-03/about.html | 2 +-
+| |  1 file changed, 1 insertion(+), 1 deletion(-)
+| * Додати розділ «Добре знати»
+|/  
+|   
+|    practice-03/about.html | 7 +++++++
+|    1 file changed, 7 insertions(+)
+* ПР 3: копія сайту для командної роботи
+| 
+|  README.md                         |   1 +
+|  practice-03/about.html            |  56 ++++++
+|  practice-03/css/style.css         | 353 ++++++++++++++++++++++++++++++++++++++
+|  practice-03/data/items.json       |  26 +++
+|  practice-03/done.html             |  34 ++++
+|  practice-03/gallery.html          |  43 +++++
+|  practice-03/images/cappuccino.png | Bin 0 -> 32954 bytes
+|  practice-03/images/espresso.png   | Bin 0 -> 24534 bytes
+|  practice-03/images/latte.png      | Bin 0 -> 34207 bytes
+|  practice-03/images/logo.svg       |   6 +
+|  practice-03/index.html            | 101 +++++++++++
+|  practice-03/js/api.js             |   8 +
+|  practice-03/js/app.js             | 115 +++++++++++++
+|  practice-03/js/data.js            |   5 +
+|  practice-03/js/done.js            |  15 ++
+|  practice-03/js/order.js           |  90 ++++++++++
+|  practice-03/js/weather.js         |  25 +++
+|  practice-03/media/poster.png      | Bin 0 -> 36479 bytes
+|  practice-03/media/promo.mp4       | Bin 0 -> 108571 bytes
+|  practice-03/order.html            |  54 ++++++
+|  20 files changed, 932 insertions(+)
+* ПР 2: копія сайту
+| 
+|  README.md                         |   1 +
+|  lab-01/about.html                 |   5 +-
+|  lab-01/index.html                 |   2 -
+|  lab-02/about.html                 |   6 +-
+|  lab-02/gallery.html               |  12 +---
+|  lab-02/index.html                 |   6 +-
+|  lab-03/about.html                 |  65 ++++++++++++-------
+|  lab-03/gallery.html               |  51 ++++++++-------
+|  lab-03/index.html                 | 107 +++++++++++++++++++++++--------
+|  lab-04/about.html                 |  66 +++++++++++++-------
+|  lab-04/done.html                  |  23 ++++++-
+|  lab-04/gallery.html               |  52 +++++++++-------
+|  lab-04/index.html                 | 108 ++++++++++++++++++++++++--------
+|  lab-04/order.html                 |  38 ++++++++++-
+|  lab-05/about.html                 |  68 +++++++++++++-------
+|  lab-05/done.html                  |  25 +++++++-
+|  lab-05/gallery.html               |  54 +++++++++-------
+|  lab-05/index.html                 | 110 ++++++++++++++++++++++++--------
+|  lab-05/order.html                 |  40 +++++++++++-
+|  lab-06/about.html                 |  68 +++++++++++++-------
+|  lab-06/done.html                  |  25 +++++++-
+|  lab-06/gallery.html  
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/good-to-know
+  remotes/origin/main
+
+CON error Failed to load resource: the server responded with a status of 404 (Not Found)
+CON warning [.WebGL-0x1fa400607600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+CON warning [.WebGL-0x1fa400607600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+CON warning [.WebGL-0x1fa400607600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+CON warning [.WebGL-0x1fa400607600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+CON log Кав’ярня: у будні з 8:00 до 21:00
+CON log Година: 11, день: 5, зачиняємо о 21:00
+index 200
+gallery 200
+order 200
+about 200
