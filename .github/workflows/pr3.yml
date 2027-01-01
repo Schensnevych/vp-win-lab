@@ -1,0 +1,100 @@
+name: pr3
+on:
+  push:
+    paths: ['.github/workflows/pr3.yml']
+permissions:
+  contents: write
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+      - shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          mkdir w && cd w
+          cat > ex.js <<'EOF'
+          const fs=require('fs');const t=fs.readFileSync('../.github/workflows/pr1.yml','utf8').replace(/\r/g,'').split('\n').map(l=>l.replace(/^ {10}/,''));
+          const g=f=>{const i=t.findIndex(l=>l.startsWith('cat > '+f));return t.slice(i+1,t.findIndex((l,k)=>k>i&&l==='EOF'))};
+          fs.writeFileSync('w.py',g('w.py').join('\n'));const s=g('win.mjs');
+          const b=s.findIndex(l=>l.startsWith('const ud=')),c=s.findIndex(l=>l.startsWith('const box='));
+          fs.writeFileSync('win.mjs',[fs.readFileSync('head.txt','utf8'),...s.slice(b,c+1),fs.readFileSync('tail.txt','utf8')].join('\n'));
+          EOF
+          cat > mk.js <<'EOF'
+          const fs=require('fs');const [src,login]=process.argv.slice(2);const t=fs.readFileSync(src,'utf8').replace(/\r/g,'').split('\n').map(l=>l.replace(/^ {10}/,''));
+          const i=t.indexOf("cat > win.mjs <<'EOF'"),j=t.findIndex(l=>l.startsWith('Object.assign(Z,{"bad"'));
+          fs.writeFileSync('site.mjs',t.slice(i+1,j).filter(l=>!l.includes('_electron.launch')).join('\n').replaceAll('olena-dev',login)+"\nfs.rmSync(proj,{recursive:true,force:true});\nprocess.exit(0)\n");
+          EOF
+          cat > nice.js <<'EOF'
+          const fs=require('fs'),path=require('path'),b=require('js-beautify').html;const r=process.argv[2];
+          for(const d of fs.readdirSync(r).filter(x=>x.startsWith('lab-')))for(const f of fs.readdirSync(path.join(r,d)).filter(x=>x.endsWith('.html'))){const p=path.join(r,d,f);fs.writeFileSync(p,b(fs.readFileSync(p,'utf8').replace(/\r/g,''),{indent_size:4,wrap_line_length:0}).replace(/\n{2,}/g,'\n').trim()+'\n')}
+          EOF
+          cat > z.json <<'EOF'
+          {"draft": "<section>\n            <h3>Добре знати</h3>\n            <ul>\n                <li>Приймаємо картку й готівку.</li>\n                <li>Столик тримаємо 50 хвилин.</li>\n            </ul>\n        </section>", "cl": "# Журнал змін\n\n## [1.0.0] - 2027-01-01\n\n### Added\n- Сайт закладу: головна, галерея, замовлення, «Про нас».\n- Картки з даними з файлу JSON і погода в місті.\n- Розділ «Добре знати» на сторінці «Про нас».\n", "third": "Є безкоштовний Wi-Fi.", "bad": "Столик тримаємо 50 хвилин.", "ok": "Столик тримаємо 15 хвилин."}
+          EOF
+          cat > head.txt <<'EOF'
+          import {_electron,chromium} from 'playwright-core';
+          import fs from 'fs';import path from 'path';import os from 'os';import http from 'http';import {execSync,spawn} from 'child_process';
+          const out=path.resolve('out');const log=m=>{console.log(m);fs.appendFileSync(out+'/log.txt',m+'\n')};
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));const sh=(c,o={})=>execSync(c,{encoding:'utf8',stdio:'pipe',...o});
+          const Z=JSON.parse(fs.readFileSync('z.json','utf8'));
+          const wp=path.join(os.homedir(),'web-programming'),root=path.join(wp,'web-labs'),PD=path.join(root,'practice-03');
+          sh('git config --global user.name "olena-dev"');sh('git config --global user.email "olena-dev@example.com"');sh('git config --global init.defaultBranch main');sh('git config --global core.autocrlf true');sh('git config --global core.safecrlf false');
+          sh('node site.mjs');sh('node nice.js "'+root+'"');
+          const SU=(d,t)=>'- '+t+': [код]('+d+'), [сайт](https://olena-dev.github.io/web-labs/'+d+'/)\n',RM=root+'/README.md',add=(a,l)=>{const s=fs.readFileSync(RM,'utf8').replace(/\r/g,'');const e='web-labs/'+a+'/)\n';if(!s.includes(e))throw Error('readme');fs.writeFileSync(RM,s.replace(e,e+l))};
+          fs.cpSync(root+'/lab-04',root+'/practice-02',{recursive:true});add('lab-04',SU('practice-02','ПР 2. Гілки та pull request'));sh('git add .',{cwd:root});sh('git commit -m "ПР 2: копія сайту"',{cwd:root});
+          const U='https://github.com/olena-dev/web-labs.git',rg=path.resolve('remote.git');sh('git init --bare -b main "'+rg+'"');sh('git config --global url."'+rg.replace(/\\/g,'/')+'".insteadOf '+U);
+          sh('git remote add origin '+U,{cwd:root});sh('git push -u origin main',{cwd:root});
+          const clone=n=>{const d=path.resolve('m'+n);sh('git clone "'+rg+'" "'+d+'"');return d};
+          const py=(...a)=>{try{return sh('python w.py '+a.map(x=>'"'+x+'"').join(' '))}catch(e){log('PY '+e.message.slice(-400))}};
+          const ex=async(d,n,w=900,h=420)=>{spawn('explorer.exe',[d],{detached:true,stdio:'ignore'});await sleep(4000);log(py('ex',out+'\\'+n+'.png',w,h)||'')};
+          http.createServer((q,r)=>{try{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));const g=fs.statSync(f).isDirectory()?f+'/index.html':f;r.setHeader('content-type',{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.mp4':'video/mp4'}[path.extname(g)]||'text/plain');r.end(fs.readFileSync(g))}catch{r.statusCode=404;r.end()}}).listen(5500);
+          const CH=process.env.CHROME;
+          const web=async(u,n,h=620)=>{spawn(CH,['--no-first-run','--no-default-browser-check','--disable-features=Translate','--lang=uk','--user-data-dir='+path.resolve('cr'),'--window-position=0,0','--window-size=1000,'+h,'http://127.0.0.1:5500/'+u],{detached:true,stdio:'ignore'});await sleep(7000);py('grab',out+'\\'+n+'.png');try{sh('taskkill /F /IM chrome.exe /T')}catch{};await sleep(1500)};
+          let p;const step=async(n,f)=>{try{await f();log('ok '+n)}catch(e){log('ERR '+n+' '+e.message.slice(0,500));try{await p.screenshot({path:out+'/err_'+n+'.png'})}catch{}}};
+          try{sh('reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced /v HideFileExt /t REG_DWORD /d 0 /f')}catch{}
+          fs.cpSync(root+'/lab-14',PD,{recursive:true});await step('exp',async()=>{await ex(root,'e_wl',900,640)});
+          add('lab-14',SU('practice-03','ПР 3. Завдання, рецензія, версія 1.0.0'));
+          EOF
+          cat > tail.txt <<'EOF'
+          const row=async(s)=>{await k('Control+p');await sleep(700);await p.keyboard.type(s,{delay:20});await sleep(1300);await k('Enter');await sleep(1800)};
+          const F={i:PD+'/index.html',a:PD+'/about.html'},rd=f=>fs.readFileSync(f,'utf8').replace(/\r/g,'');
+          const goto=async(f,s)=>{const t=rd(f).split('\n'),n=t.findIndex(l=>l.includes(s))+1;if(!n)throw Error('no '+s);await k('Control+g');await sleep(500);await p.keyboard.type(String(n));await k('Enter');await sleep(400);return n};
+          const big=async f=>{await focus();await mx();await cl();await f();await mx()};
+          const clip=t=>app.evaluate(({clipboard},t)=>clipboard.writeText(t),t);
+          await step('1 start',async()=>{await row('README.md');await goto(root+'/README.md','ПР 3');await shot('v_readme');await row('practice-03/about.html');await k('Control+Shift+Backquote');await sleep(9000);await mx();await cl();await run('git switch main');await run('git status');await run('git pull',4000);await shot('t_zero');await cl();await run('git add .');await run('git commit -m "ПР 3: копія сайту для командної роботи"');await run('git push',4000);await shot('t_start');await mx()});
+          await step('3 draft',async()=>{await big(async()=>{await run('git switch -c good-to-know');await shot('t_branch')});await row('practice-03/about.html');const n=await goto(F.a,'</main>');await k('ArrowUp');await k('End');await shot('v_place');await k('Enter');await clip(Z.draft);await k('Control+v');await sleep(1200);await k('Control+s');await sleep(1500);await k('Escape');await shot('v_draft');log('DRAFT\n'+rd(F.a).split('\n').slice(n-5,n+12).join('\n'));await web('practice-03/about.html#hours','b_draft0',860);
+           await big(async()=>{await run('git add .');await run('git commit -m "Додати розділ «Добре знати»"');await run('git push -u origin good-to-know',4000);await shot('t_draft')})});
+          {const d=clone(1);sh('git switch good-to-know',{cwd:d});const f=d+'/practice-03/about.html';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(Z.bad,Z.ok));sh('git commit -am "Update practice-03/about.html"',{cwd:d});sh('git push',{cwd:d})}
+          await step('6 fix',async()=>{await big(async()=>{await run('git pull',4000);await shot('t_pull')});await sleep(1500);await row('practice-03/about.html');await goto(F.a,'Добре знати');await shot('v_pulled');
+           const n=await goto(F.a,'<h3>Добре знати</h3>');await k('End');await k('Shift+Home');await p.keyboard.insertText('<h2>Добре знати</h2>');await goto(F.a,Z.ok);await k('End');await k('Enter');await p.keyboard.insertText('<li>'+Z.third+'</li>');await k('Control+s');await sleep(1500);await shot('v_fixed');log('FIX\n'+rd(F.a).split('\n').slice(n-3,n+10).join('\n'));await web('practice-03/about.html','b_fixed0',860);
+           await big(async()=>{await run('git diff',3000);await shot('t_diff');await k('q');await sleep(800);await cl();await run('git add .');await run('git commit -m "Виправити за рецензією"');await run('git push',4000);await shot('t_fix')})});
+          {const d=clone(2);sh('git merge --no-ff origin/good-to-know -m "Merge pull request #4 from olena-dev/good-to-know"',{cwd:d});sh('git push origin main',{cwd:d});sh('git push origin --delete good-to-know',{cwd:d})}
+          await step('7 merge',async()=>{await big(async()=>{await run('git switch main');await run('git pull',4000);await run('git branch -d good-to-know');await shot('t_merge')})});
+          await step('8 log',async()=>{await p.locator('.explorer-folders-view .monaco-list-row',{hasText:'README.md'}).first().click();await sleep(1500);const a=p.locator('.action-label[aria-label^="New File"]').first();await p.locator('.explorer-folders-view').first().hover();await sleep(500);await box('newfile',a);await shot('v_new0');await a.click();await sleep(1200);await p.keyboard.type('CHANGELOG.md',{delay:20});await shot('v_new');await k('Enter');await sleep(2000);await clip(Z.cl);await k('Control+v');await sleep(1000);await k('Control+s');await sleep(1200);await shot('v_changelog');
+           await big(async()=>{await run('git add .');await run('git commit -m "Додати журнал змін, версія 1.0.0"');await run('git push',4000);await shot('t_log')})});
+          await step('9 tag',async()=>{await big(async()=>{await run('git tag -a v1.0.0 -m "Перша версія сайту"');await run('git push origin v1.0.0',4000);await run('git log --oneline -4',2500);await shot('t_tag')})});
+          log(sh('git log --graph --stat=80 --format=%s%d -8',{cwd:root}).slice(0,3000));log(sh('git status',{cwd:root})+sh('git branch -a',{cwd:root}));
+          {const b=await chromium.launch({executablePath:CH});const q=await b.newPage({viewport:{width:900,height:700},deviceScaleFactor:1.5});q.on('console',m=>log('CON '+m.type()+' '+m.text()));await q.goto('http://127.0.0.1:5500/practice-03/about.html');await sleep(2500);await q.evaluate(()=>scrollTo(0,1e5));await sleep(800);await q.screenshot({path:out+'/p_fixed.png'});for(const f of ['index','gallery','order','about']){const r=await q.goto('http://127.0.0.1:5500/practice-03/'+f+'.html');log(f+' '+r.status())}
+          const dr=fs.readFileSync(F.a,'utf8').replace('<h2>Добре знати','<h3>Добре знати').replace('Добре знати</h2>','Добре знати</h3>').replace(Z.ok,Z.bad).replace(new RegExp('\\s*<li>'+Z.third.replace(/[.]/g,'\\.')+'</li>'),'');fs.writeFileSync(PD+'/zz.html',dr);await q.goto('http://127.0.0.1:5500/practice-03/zz.html');await sleep(2500);await q.evaluate(()=>scrollTo(0,1e5));await sleep(800);await q.screenshot({path:out+'/p_draft.png'});await b.close()}
+          await app.close().catch(()=>{});process.exit(0)
+          EOF
+          cp ../.github/workflows/lab15.yml l.yml; node mk.js l.yml olena-dev
+          node ex.js
+          npm init -y >/dev/null; npm i playwright-core js-beautify >/dev/null; pip install -q pillow pyautogui imageio-ffmpeg
+          curl -sL -o vs.zip "https://update.code.visualstudio.com/latest/win32-x64-archive/stable"
+          mkdir vsc && (cd vsc && 7z x -y ../vs.zip >/dev/null)
+          export CODE="$(cygpath -w "$PWD/vsc/Code.exe")"
+          export CHROME='C:\Program Files\Google\Chrome\Application\chrome.exe'
+          powershell -c "Set-DisplayResolution -Width 1600 -Height 900 -Force" || true
+          export -n TOKEN
+          mkdir -p out
+          timeout 900 env -u TOKEN node win.mjs 2>&1 | tee out/run.txt || true
+          cd out && git init -q && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -qm shots
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/results-pr3
