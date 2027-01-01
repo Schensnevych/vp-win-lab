@@ -1,0 +1,139 @@
+(886, 413)
+
+ok exp
+shot v_readme
+shot t_start
+ok 1 start
+shot t_branch
+shot v_branch
+ok 2 branch
+shot v_news
+NEWS ["        <p>Готуємо каву з щойно змеленого зерна.</p>","        <p><strong>Перша чашка для нових гостей безкоштовна.</strong></p>","        <p>Нове цього тижня: какао з корицею.</p>","","        <section>","            <h2>Меню</h2>"]
+shot t_news
+shot v_main
+shot t_pushnews
+shot v_back
+ok 3 news
+shot t_pull
+ok 5 pull
+shot v_early
+shot t_early
+shot v_late
+shot t_late
+ok 6 two
+shot t_conf
+shot v_conf
+CONF
+            <dl>
+                <dt>Понеділок – п’ятниця</dt>
+<<<<<<< HEAD
+                <dd>7:00–21:00</dd>
+=======
+                <dd>8:00–22:00</dd>
+>>>>>>> main
+                <dt>Субота і неділя</dt>
+                <dd>9:00–20:00</dd>
+            </dl>
+        </section>
+
+shot v_half
+shot v_fixed
+FIX
+            <dl>
+                <dt>Понеділок – п’ятниця</dt>
+                <dd>7:00–22:00</dd>
+                <dt>Субота і неділя</dt>
+                <dd>9:00–20:00</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Адреса</h2>
+shot t_fix
+ok 8 conflict
+shot t_pull2
+shot t_log
+ok 9 end
+*   Merge pull request #2 from olena-dev/early-open
+|\  
+| *   Об’єднати години роботи
+| |\  
+| |/  
+|/|   
+* | Зачиняти на годину пізніше
+| | 
+| |  practice-02/about.html | 2 +-
+| |  1 file changed, 1 insertion(+), 1 deletion(-)
+| * Відкривати на годину раніше
+|/  
+|   
+|    practice-02/about.html | 2 +-
+|    1 file changed, 1 insertion(+), 1 deletion(-)
+*   Merge pull request #1 from olena-dev/news
+|\  
+| * Додати новину тижня
+|/  
+|   
+|    practice-02/index.html | 1 +
+|    1 file changed, 1 insertion(+)
+* ПР 2: копія сайту для роботи з гілками
+| 
+|  README.md                         |   1 +
+|  practice-02/about.html            |  57 ++++++++++++++++++++++
+|  practice-02/done.html             |  29 ++++++++++++
+|  practice-02/gallery.html          |  46 ++++++++++++++++++
+|  practice-02/images/cappuccino.png | Bin 0 -> 32954 bytes
+|  practice-02/images/espresso.png   | Bin 0 -> 24534 bytes
+|  practice-02/images/latte.png      | Bin 0 -> 34207 bytes
+|  practice-02/images/logo.svg       |   6 +++
+|  practice-02/index.html            |  96 ++++++++++++++++++++++++++++++++++++++
+|  practice-02/media/poster.png      | Bin 0 -> 36479 bytes
+|  practice-02/media/promo.mp4       | Bin 0 -> 108571 bytes
+|  practice-02/order.html            |  29 ++++++++++++
+|  12 files changed, 264 insertions(+)
+* ЛР 4: форма замовлення
+| 
+|  README.md                    |   1 +
+|  lab-04/about.html            |  57 +++++++++++++++++++++++++
+|  lab-04/done.html             |  29 +++++++++++++
+|  lab-04/gallery.html          |  46 +++++++++++++++++++++
+|  lab-04/images/cappuccino.png | Bin 0 -> 32954 bytes
+|  lab-04/images/espresso.png   | Bin 0 -> 24534 bytes
+|  lab-04/images/latte.png      | Bin 0 -> 34207 bytes
+|  lab-04/images/logo.svg       |   6 +++
+|  lab-04/index.html            |  96 +++++++++++++++++++++++++++++++++++++++++++
+|  lab-04/media/poster.png      | Bin 0 -> 36479 bytes
+|  lab-04/media/promo.mp4       | Bin 0 -> 108571 bytes
+|  lab-04/order.html            |  29 +++++++++++++
+|  12 files changed, 264 insertions(+)
+* ЛР 3: семантика й таблиця
+| 
+|  README.md                    |   1 +
+|  lab-03/about.html            |  57 +++++++++++++++++++++++++
+|  lab-03/gallery.html          |  46 +++++++++++++++++++++
+|  lab-03/images/cappuccino.png | Bin 0 -> 32954 bytes
+|  lab-03/images/espresso.png   | Bin 0 -> 24534 bytes
+|  lab-03/images/latte.png      | Bin 0 -> 34207 bytes
+|  lab-03/images/logo.svg       |   6 +++
+|  lab-03/index.html            |  96 +++++++++++++++++++++++++++++++++++++++++++
+|  lab-03/media/poster.png      | Bin 0 -> 36479 bytes
+|  lab-03/media/promo.mp4       | Bin 0 -> 108571 bytes
+|  10 files changed, 206 insertions(+)
+* ЛР 2: зображення, відео, мапа
+| 
+|  README.md                    |   1 +
+|  lab-02/about.html            |  57 +++++++++++++++++++++++++
+|  lab-02/gallery.html          |  46 +++++++++++++++++++++
+|  lab-02/images/cappuccino.png | Bin 0 -> 32954 bytes
+|  lab-02/images/espresso.png   | Bin 0 -> 24534 bytes
+|  lab-02/i
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/early-open
+  remotes/origin/main
+  remotes/origin/news
+
